@@ -24,8 +24,8 @@ Prove your answers.
 - **A.** Find $\langle s_i s_j \rangle$ exactly, for all $i<j$.
 - **B.** Call $m$ the gap if $\langle s_i s_j\rangle = e^{-m|i-j|}$. For which finite $\beta > 0$ is $m$ above zero? What happens to $m$ as $\beta\to\infty$?
 - **C.** For $n = 8$, find $\langle s_1 s_3 s_4 s_8\rangle$.
-- **D.** Join the ends to make a ring of $L$ magnets. Find $\langle s_i s_{i+r}\rangle$, and explain $m$ using the two eigenvalues of a $2\times 2$ matrix.
-- **E.** Put the magnets a distance $a$ apart and let $a\to 0$. We want the gap per unit of real length, $M = m/a$, to stay fixed. How must $\beta$ change with $a$? Give the leading behavior of $e^{-2\beta}$.
+- **D.** Join the ends to make a ring of $L\ge3$ magnets. Find $\langle s_i s_{i+r}\rangle$ for $0\le r\le L$. Then let $L\to\infty$ and explain $m$ using the two eigenvalues of a $2\times 2$ matrix.
+- **E.** Put the magnets a distance $a$ apart and let $a\to 0$. We want the gap per unit of real length, $M = m/a$, to stay fixed at some value above zero. How must $\beta$ change with $a$? Give the leading behavior of $e^{-2\beta}$.
 
 ## What it teaches for the next rung
 

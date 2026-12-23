@@ -2,6 +2,8 @@
 
 If you are attempting a rung, stop here and go back to `content/ladder/`. These files are kept off the website and out of `content/` so that nobody meets them by accident.
 
+Graded attempts are in `attempts/`. They give the answers away too.
+
 There is one key per solved rung, with the same file name as its question. The last rung, `the-real-mountain`, has no key because nobody knows the answer.
 
 ## How to grade
