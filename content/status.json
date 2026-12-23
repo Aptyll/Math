@@ -1,0 +1,11 @@
+{
+  "problem": "The forces that hold atoms together follow a rule called Yang-Mills. Computers and experiments suggest that even the smallest ripple in it costs a fixed amount of energy. Nobody has proved it. This notebook is where we try.",
+  "start": "the-problem-in-plain-words",
+  "checked": "2026-12-23",
+  "parts": [
+    { "name": "A real theory exists", "state": "Proof checked by a panel", "open": false, "entry": "where-the-problem-stands",
+      "says": "OpenAI submitted a computer-checked proof in October 2026, and a panel of leading physicists backed it in November. We found no journal review yet." },
+    { "name": "It has a mass gap", "state": "Open", "open": true, "entry": "what-a-mass-gap-is",
+      "says": "The panel says that proof does not show a gap, and gives no evidence for or against one. This is the part left to solve." }
+  ]
+}

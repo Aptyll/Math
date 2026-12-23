@@ -1,0 +1,18 @@
+{
+  "shelves": [
+    { "id": "notes", "name": "Notes", "about": "Things we learned, in plain words.", "status": false },
+    { "id": "ideas", "name": "Ideas", "about": "Plans of attack, with the hard step named.", "status": true },
+    { "id": "experiments", "name": "Experiments", "about": "Things we ran, and what the numbers said.", "status": true },
+    { "id": "questions", "name": "Questions", "about": "What we do not know yet. Pick one up.", "status": true },
+    { "id": "ladder", "name": "Ladder", "about": "Practice problems, easiest first, climbing toward the real one.", "status": true, "steps": true },
+    { "id": "library", "name": "Library", "about": "Papers, books and pages worth trusting.", "status": false },
+    { "id": "gallery", "name": "Gallery", "about": "Pictures, charts and things we made.", "status": false }
+  ],
+  "statuses": {
+    "proven": "There is a proof that experts have checked.",
+    "tested": "A computer or experiment says so. That is evidence, not proof.",
+    "guess": "We think so, but have not shown it.",
+    "open": "Nobody knows yet.",
+    "failed": "We tried it and it does not work. Worth keeping."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "yang-mills-notebook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "new": "node new.mjs"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "markdown-it": "^15.2.1"
+  }
+}
