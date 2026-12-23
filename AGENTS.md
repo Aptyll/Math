@@ -23,7 +23,7 @@ npm run build                            # makes dist/index.html
 | `ideas` | A plan of attack. Name the hard step and how we could find out it is wrong |
 | `experiments` | The write-up of something that ran. Code and data go in `experiments/<same-name>/` with a README |
 | `questions` | Something unknown, small enough to pick up |
-| `ladder` | A practice problem. `step` sets its place, easiest first |
+| `ladder` | A practice problem. `step` sets its place, easiest first. Answers live in `ladder-answers/`. Do not open them before trying |
 | `library` | One source. Open it before you add it, and say what it is good for |
 | `gallery` | A picture, or a link to something we made |
 
@@ -42,7 +42,7 @@ tags: grid, mass gap
 
 - `status` is needed on ideas, experiments, questions and the ladder, and optional elsewhere. The list is below.
 - `link` (an https address) and `image` with `alt` are optional.
-- `skeptic` (optional) is the skeptic's one-line verdict on an idea, such as "wounded: step 2 needs a finite box".
+- `skeptic` (optional) is the skeptic's one-line verdict on an idea, such as "wounded: step 2 needs a finite box". Every new idea should get one: [ideas/README.md](ideas/README.md) says how.
 - `step` (ladder only) is a whole number. Leave gaps (10, 20, 30) so rungs can be added between.
 - `date` is when the content was last checked. Change it when you recheck.
 - Values are plain text on one line. Quotes and lists have no special meaning. Separate tags with commas.
