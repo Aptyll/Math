@@ -2,6 +2,8 @@
 
 A notebook for an honest, just-for-fun attempt at the Yang-Mills existence and mass gap problem, kept by a person and some AI helpers.
 
+**Read it here: https://aptyll.github.io/Math/** It updates by itself when `main` changes.
+
 Everything in it is a plain text file in `content/`. One command turns those files into one web page.
 
 ```
