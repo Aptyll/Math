@@ -42,7 +42,7 @@ tags: grid, mass gap
 
 - `status` is needed on ideas, experiments, questions and the ladder, and optional elsewhere. The list is below.
 - `link` (an https address) and `image` with `alt` are optional.
-- `skeptic` (optional) is the skeptic's one-line verdict on an idea, such as "wounded: step 2 needs a finite box".
+- `skeptic` (optional) is the skeptic's one-line verdict on an idea, such as "wounded: step 2 needs a finite box". Every new idea should get one: [ideas/README.md](ideas/README.md) says how.
 - `step` (ladder only) is a whole number. Leave gaps (10, 20, 30) so rungs can be added between.
 - `date` is when the content was last checked. Change it when you recheck.
 - Values are plain text on one line. Quotes and lists have no special meaning. Separate tags with commas.
