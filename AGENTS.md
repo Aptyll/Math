@@ -67,6 +67,7 @@ In the text:
 - A proof written by us or by an AI is a `guess` until someone independent has checked it.
 - Say what you did not check.
 - Computer-checked proofs count only if you also say which statement was checked.
+- To check a Lean proof, read `lean/README.md`. `ACCEPTED` covers only the exact statement in `Challenge.lean`, so someone else must also read that statement.
 
 ## How to write
 

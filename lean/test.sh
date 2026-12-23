@@ -14,6 +14,13 @@ bad_extra_axiom|1|Illegal axiom detected: '\''wishful_thinking'\''
 bad_changed_statement|1|theorem statement do not match
 bad_changed_definition|1|Const does not match between challenge and target '\''Special'\''
 bad_skip_kernel|1|Lean default kernel rejected the solution'
+if [ -d /opt/lean/mathlib/.lake/build ]; then
+  cases+='
+good_mathlib_proof|0|Lean default kernel accepts the solution
+bad_mathlib_sorry|1|Illegal axiom detected: '\''sorryAx'\'''
+else
+  echo "skip  the two Mathlib examples (run lean/install-mathlib.sh to include them)"
+fi
 
 while IFS='|' read -r name _ _; do
   { code=0; ./check.sh "examples/$name" >"$logs/$name" 2>&1 || code=$?; echo "$code" >"$logs/$name.code"; } &

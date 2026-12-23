@@ -8,6 +8,7 @@ wrong, so a proof of ours should pass this checker before anyone leans on it.
 
 ```sh
 lean/install.sh                      # once per machine, about 3.3 GB
+lean/install-mathlib.sh              # only for proofs that import Mathlib, about 8 GB
 lean/check.sh lean/examples/good_proof
 lean/test.sh                         # checks the checker
 ```
@@ -50,6 +51,7 @@ Each trick has an example in `examples/`, and `test.sh` makes sure it is still c
 | `bad_changed_statement` | An easier statement is proven under the same name |
 | `bad_changed_definition` | The statement looks the same, but a word in it was redefined |
 | `bad_skip_kernel` | Lean's own final check is switched off |
+| `bad_mathlib_sorry` | A true Mathlib statement, but with the proof missing |
 
 Only Lean's three standard axioms are allowed: `propext`, `Quot.sound` and
 `Classical.choice`.
@@ -69,5 +71,7 @@ check it makes a fresh copy, writes the settings itself, drops from root to a
 user with no privileges, builds inside a sandbox with no network, and runs with
 `--paranoid`, which makes the other checkers bundled with Lean agree too.
 
-It works with core Lean only. Mathlib, the big library of known math, is not
-connected yet, and serious Yang-Mills statements will need it.
+Proofs may `import Mathlib`, the big library of known math. Its prebuilt files
+come from the Mathlib team's server (`cache.mathlib.org`), and we trust them. A
+Mathlib check takes about a minute, and a core Lean check about five seconds.
+Lean prints a warning about "the module system" for these. It is harmless.
