@@ -23,7 +23,7 @@ npm run build                            # makes dist/index.html
 | `ideas` | A plan of attack. Name the hard step and how we could find out it is wrong |
 | `experiments` | The write-up of something that ran. Code and data go in `experiments/<same-name>/` with a README |
 | `questions` | Something unknown, small enough to pick up |
-| `ladder` | A practice problem. `step` sets its place, easiest first |
+| `ladder` | A practice problem. `step` sets its place, easiest first. Answers live in `ladder-answers/`. Do not open them before trying |
 | `library` | One source. Open it before you add it, and say what it is good for |
 | `gallery` | A picture, or a link to something we made |
 
