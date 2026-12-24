@@ -63,6 +63,7 @@ const planted = [
     '[[gone]] does not match any page', 'the link to #gone leads nowhere', 'the link to ../ideas/x.md leads nowhere', 'blob/main/gone.md leads nowhere'],
   ['content/notes/good-links.md', page('[[good]] [a](#good) [b](#shelf-ideas) [c](#everything) https://example.org [d](https://github.com/Aptyll/Math/blob/main/ideas/README.md#two-words) $F[U](x)$')],
   ['content/notes/bad-math.md', page('$\\nope$ and ![](images/gone.png)'), 'math "\\nope"', 'no picture at content/images/gone.png', 'a picture has no description'],
+  ['content/notes/bad-video.md', page('', 'video: videos/gone.mp4'), 'no video at content/videos/gone.mp4', '"video" needs an "image" too'],
   ['content/images/big.png', Buffer.alloc(1.2e6), '1.2 MB is too big'],
   ['content/notes/private.md', page(`${mail}\n${claude}/code/x\n${claude}/artifact/x\n${id}`), ':8: has an email address', ':9: has a claude.ai link', ':10: has a claude.ai link', ':11: has a private thread or session id'],
   ['content/notes/dash.md', page('One \u2014 two'), ':8: has an em dash'],
@@ -83,11 +84,11 @@ const planted = [
 ];
 test(`it finds ${planted.flatMap(p => p.slice(2)).length} planted mistakes, and nothing that is fine`, () => {
   for (const [file, text] of planted) write(file, text);
-  write('content/status.json', '{ "tour": ["good", "gone"], "parts": [{ "entry": "gone" }] }');
+  write('content/status.json', '{ "watch": "good", "tour": ["good", "gone"], "parts": [{ "entry": "gone" }] }');
   write('content/workflow.json', '{ "looked": "today", "threads": [{ "id": "a", "turns": [] }], "messages": [] }');
   const said = complaints(), missed = [];
   for (const [file, , ...wants] of [...planted,
-    ['content/status.json', '', 'tour stop "gone"', '"gone" does not match any page'],
+    ['content/status.json', '', '"watch" must name a page with a video', 'tour stop "gone"', '"gone" does not match any page'],
     ['content/workflow.json', '', '"looked" must be a UTC time', 'has no "title"', 'has no "model"', 'has no "did"', 'needs a state', 'has no turns']]) {
     const place = file.replace(/^((?:experiments|lean\/proofs)\/lost\/).*/, '$1');
     for (const want of wants) {

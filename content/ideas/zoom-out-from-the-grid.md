@@ -64,3 +64,5 @@ Our own check, using the list in the [skeptic's brief](https://github.com/Aptyll
 ## Next step
 
 Prove a steady loss of stiffness for an exact blurring step, first on fine grids and then through the middle: [[can-the-zoom-stall]]. Then say exactly how close to a coarse grid is close enough for the coarse proof.
+
+Work paused on 2026-12-24. Two unchecked pieces wait to be picked up: an easier crossing, on [[a-gap-on-a-stretched-grid|a stretched grid]], and [[why-the-arrow-trick-stops-at-glue|why the newest trick for arrows does not carry over]].

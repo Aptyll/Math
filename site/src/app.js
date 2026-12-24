@@ -26,6 +26,8 @@ const verdict = e => {
   const word = (e.skeptic || '').split(':')[0].trim();
   return Object.hasOwn(verdicts, word) ? word : '';
 };
+// The words of a film are on its page, so the player only needs a name.
+const film = e => `<video src="${esc(e.video)}" poster="${esc(e.image)}" aria-label="${esc(e.alt)}" controls playsinline preload="none"></video>`;
 const inShelf = s => {
   const all = entries.filter(e => e.shelf === s.id);
   if (s.steps) all.sort((a, b) => a.step - b.step).forEach((e, i) => { e.place = i + 1; });
@@ -59,7 +61,7 @@ function home() {
   const ideas = entries.filter(e => e.shelf === 'ideas');
   const proofs = entries.filter(e => e.shelf === 'proofs').slice(0, 3);
   const tests = entries.filter(e => e.shelf === 'experiments').slice(0, 3);
-  const used = Object.keys(statuses);
+  const used = Object.keys(statuses), watch = byId.get(status.watch);
   main.innerHTML = `
   <section class="band cover">
     <svg class="ripples" aria-hidden="true"></svg>
@@ -70,6 +72,8 @@ function home() {
     <div class="toy"><div class="worlds" role="group" aria-label="Choose a world"><button data-m="0" aria-pressed="false">A world like light</button><button data-m="1" aria-pressed="true">A world like the glue</button></div>
       <p id="says" aria-live="polite"></p></div>
   </section>
+
+  ${watch ? `<section class="band"><div class="watch">${film(watch)}<div><h2>Watch the puzzle in one minute</h2><p>${esc(watch.summary)}</p><p><a class="go" href="#${watch.id}">Read what it shows</a></p></div></div></section>` : ''}
 
   <section class="band"><h2>The puzzle in two pictures</h2>
     <div class="halves"><figure>${pictures.zoom}<p>You are made of atoms. In the middle of each atom is a tiny clump, held together by the strongest force we know. It follows a rule from a family called <b>Yang-Mills</b>.</p></figure>
@@ -181,7 +185,7 @@ function entry(e) {
     <h1>${esc(e.title)}</h1><p class="lede">${esc(e.summary)}</p>
     ${e.status ? `<div class="sure">${tag(e)}<p>${esc(means(e))}${v ? ` <b>Skeptic's verdict: ${v}.</b> ${esc(verdicts[v])}` : ''}</p></div>` : ''}
     ${e.plain ? `<div class="plain"><h2>In short</h2><p>${esc(e.plain)}</p></div>` : ''}
-    ${e.image ? `<p><img src="${esc(e.image)}" alt="${esc(e.alt)}"></p>` : ''}${e.link ? `<p><a class="button" href="${esc(e.link)}">Open the original</a></p>` : ''}${e.html}
+    ${e.video ? `<p>${film(e)}</p>` : e.image ? `<p><img src="${esc(e.image)}" alt="${esc(e.alt)}"></p>` : ''}${e.link ? `<p><a class="button" href="${esc(e.link)}">Open the original</a></p>` : ''}${e.html}
     ${on ? `<a class="next" href="#${on.id}"><span>${next ? 'Next stop' : 'Next step up'}</span><b>${esc(on.title)}</b></a>` : stop >= 0 ? '<a class="next" href="#shelf-ideas"><span>That was the tour</span><b>See what we are trying</b></a>' : ''}</div>
     <aside>${e.skeptic ? `<div><h2>The skeptic, in one line</h2>${esc(e.skeptic)}</div>` : ''}
       ${back.length ? `<div><h2>Pages that mention this</h2><ul>${back.map(b => `<li><a href="#${b.id}">${esc(b.title)}</a></li>`).join('')}</ul></div>` : ''}

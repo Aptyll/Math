@@ -29,11 +29,16 @@ export function makeRenderer({ byId, folds, words, hasPicture, leadsNowhere, mis
     state.line = last + 1;
     return true;
   }, { alt: ['paragraph', 'list'] });
-  // $ ... $ inside a sentence. "$5 and $6" stays as money.
+  // $ ... $ inside a sentence. "$5 and $6" stays as money. Browsers cannot break a formula over two lines, so one that
+  // may be wider than a phone scrolls sideways.
+  const shown = html => html.replace(/<annotation.*?<\/annotation>|<[^>]*>/gs, '').replace(/&\w+;/g, ' ').length;
   md.inline.ruler.before('escape', 'math', (state, silent) => {
     const m = state.src.slice(state.pos).match(/^\$(?![\s$])((?:\\.|[^$\\])*?)(?<!\s)\$(?!\d)/);
     if (!m) return false;
-    if (!silent) state.push('html_inline', '', 0).content = math(m[1], false);
+    if (!silent) {
+      const html = math(m[1], false);
+      state.push('html_inline', '', 0).content = shown(html) > 20 ? html.replace('class="katex"', 'class="katex long"') : html;
+    }
     state.pos += m[0].length;
     return true;
   });

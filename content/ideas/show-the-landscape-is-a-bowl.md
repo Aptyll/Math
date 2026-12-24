@@ -1,9 +1,9 @@
 ---
 title: Show the landscape is a bowl
-summary: Picture every state of the field as a landscape, and prove it curves up in every direction.
+summary: Picture every state of the field as a landscape, and prove it curves up in every direction. On two squares our own test found a dent, so the plain form of this idea looks wrong.
 date: 2026-12-24
 by: Claude
-plain: Picture a ball at the bottom of a steep bowl. Any move costs effort, because every direction is uphill. This idea tries to show that empty space sits in a bowl like that. The trouble is that this bowl has endlessly many directions, and nobody knows how to measure it.
+plain: Picture a ball at the bottom of a steep bowl. Any move costs effort, because every direction is uphill. This idea tries to show that empty space sits in a bowl like that. On a toy grid of two squares our computer found a dent in the bowl, so the simplest form of the idea seems not to work. Nobody else has checked that yet.
 status: guess
 skeptic: wounded: the number left after removing infinity can depend on a choice, and fixing that choice may use the gap itself
 tags: energy, shape, mass gap
@@ -25,6 +25,8 @@ With endlessly many directions, the curvature adds up to infinity. It has to be 
 ## What would prove it wrong
 
 The bowl also depends on how empty space spreads over the landscape, and that part could bend the wrong way. Showing that it does would sink this version of the idea.
+
+**It does, on two squares, by our own test.** [[bowl-on-two-squares]] found a spot where the merged landscape curves down, once the strength passes 4.72 for squares that share an edge. Nobody independent has checked that test, so this page stays a guess and is not yet marked as failed.
 
 So would finding that the answer depends on how we chose to tame the infinity.
 
@@ -50,6 +52,13 @@ The skeptic raised a second worry: maybe a gap does not need a bowl at all, so t
 
 This is also the only one of our three ideas that already uses something special to Yang-Mills.
 
+**Added 2026-12-24, after the skeptic's review. No skeptic has seen this part.**
+
+- One square is now more than a computer test. [[the-bowl-holds-on-one-square]] is a short argument that the merged bowl holds there at every strength. It is unchecked.
+- Two squares go the other way. In [[bowl-on-two-squares]] the merged landscape gets a dent, at strength 4.72 when the squares share an edge. The dent deepens toward fine grids. The gap stays healthy, so the bowl asks for more than a gap needs after all. That was the skeptic's second worry.
+- The reason is simple. Merging saved one square by squeezing its far end into a wall. With a second square around, one direction at that far end can no longer be squeezed.
+- The idea is older than the paper we leaned on. [An earlier paper](https://arxiv.org/abs/1809.06318) traces it to a proposal by Singer.
+
 ## Impostor test
 
 Our own check, using the list in the [skeptic's brief](https://github.com/Aptyll/Math/blob/main/ideas/SKEPTIC.md). Not an independent review.
@@ -65,4 +74,8 @@ Stopping an impostor does not make an idea true. The skeptic's objection above s
 
 ## Next step
 
-Repeat the test on two squares that share an edge, with arrangements merged. If the lowest curvature drops as squares are added, the bowl is in trouble before infinity even enters.
+The test this page asked for is done: [[bowl-on-two-squares]]. The lowest curvature drops below zero, so the plain bowl is in trouble before infinity even enters. Work was paused there. To pick it up:
+
+1. **Check the dent.** Have someone independent rerun the two-square test, and ask a skeptic to attack it. If it stands, mark this page as failed in its plain form.
+2. **Try a bowl on average.** The vacuum almost never visits the dent. The two-square page has a bound that only charges for a dent as often as the vacuum is there. On one square it gives up to 98 percent of the true gap. As written it fades when squares are added, and the page says what to try instead. All of that is a guess.
+3. **Do not forget the first wound.** Even a bowl on average must still survive the skeptic's objection above: removing infinity without using the gap itself.
