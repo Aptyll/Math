@@ -44,16 +44,17 @@ for (const [name, width, height] of [['small phone', 320, 640], ['computer', 128
         const tooWide = document.documentElement.scrollWidth > innerWidth
           && [...document.querySelectorAll('main *')].filter(el => el.getBoundingClientRect().right > innerWidth && !cutOff(el)).map(el => el.outerHTML.slice(0, 150));
         const broken = await Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().then(() => '', () => i.src); }));
-        all.push({ id, heading: document.querySelector('main h1')?.textContent, tooWide, broken: broken.filter(Boolean), links: [...document.links].map(a => a.getAttribute('href')) });
+        all.push({ id, heading: document.querySelector('main h1')?.textContent, tooWide, broken: broken.filter(Boolean), films: [...document.querySelectorAll('video')].flatMap(v => [v.getAttribute('src'), v.getAttribute('poster')]), links: [...document.links].map(a => a.getAttribute('href')) });
       }
       return all;
     }, places);
     const home = seen[0].heading, known = new Set([...places, 'main'].map(id => `#${id}`));
-    for (const { id, heading, tooWide, broken, links } of seen) {
+    for (const { id, heading, tooWide, broken, films, links } of seen) {
       if (title.has(id)) assert.equal(heading, title.get(id), `#${id} shows another page`);
       else assert.ok(heading && (id === 'home' || heading !== home), `#${id} shows the front page`);
       assert.equal(tooWide, false, `#${id} is wider than the screen`);
       assert.deepEqual(broken, [], `#${id} has a broken picture`);
+      assert.deepEqual(films.filter(f => !fs.existsSync(at('dist', f))), [], `#${id} has a video with no file`); // some test browsers cannot play mp4
       assert.deepEqual(links.filter(l => !known.has(l) && !/^https?:/.test(l)), [], `#${id} has a link that leads nowhere`);
     }
   });
@@ -80,6 +81,8 @@ for (const [name, width, height] of [['small phone', 320, 640], ['computer', 128
   test('a dotted word shows what it means', async () => {
     await visit(pageWith('class="word"'));
     await page.evaluate(() => unfold());
+    await page.locator('.word').first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200); // scrolling hides the meaning, so let it finish before the click
     await page.locator('.word').first().click();
     const box = page.locator('#meaning');
     assert.ok(await box.isVisible());
