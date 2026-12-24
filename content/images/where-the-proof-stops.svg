@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Geist, 'Helvetica Neue', Arial, sans-serif">
+<rect width="640" height="400" fill="#1a1c1f"/>
+<g fill="#b4bac4">
+<rect x="20" y="222" width="2" height="16"/><rect x="24" y="222" width="2" height="16"/><rect x="28" y="222" width="3" height="16"/><rect x="33" y="222" width="4" height="16"/><rect x="39" y="222" width="6" height="16"/><rect x="47" y="222" width="8" height="16"/><rect x="57" y="222" width="12" height="16"/><rect x="71" y="222" width="17" height="16"/><rect x="90" y="222" width="25" height="16"/><rect x="117" y="222" width="36" height="16"/>
+</g>
+<g stroke="#f2f3f5" stroke-width="5" stroke-linecap="round" fill="none"><path d="M164 238V172M196 238V172M160 172H200M164 204H196"/></g>
+<path d="M206 230H392" stroke="#b4bac4" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/>
+<g stroke="#5b6068" stroke-width="4" fill="none" stroke-linecap="round">
+<path d="M400 214q9 -9 18 0t18 0t18 0t18 0t18 0"/><path d="M400 230q9 -9 18 0t18 0t18 0t18 0t18 0"/><path d="M400 246q9 -9 18 0t18 0t18 0t18 0t18 0"/>
+</g>
+<g fill="#5b6068"><rect x="500" y="222" width="58" height="16"/><rect x="562" y="222" width="58" height="16"/></g>
+<g stroke="#f2f3f5" stroke-width="4" stroke-linecap="round" fill="#f2f3f5"><path d="M596 220V160" fill="none"/><path d="M596 162L566 172L596 184Z" stroke="none"/></g>
+<g fill="#f2f3f5" font-size="18" font-weight="600">
+<text x="20" y="54">Checked path</text><text x="214" y="54">Not walked yet</text><text x="400" y="54">The river</text><text x="506" y="54">The far side</text>
+</g>
+<g fill="#b4bac4" font-size="15">
+<text x="20" y="78">the new proof,</text><text x="20" y="97">every step</text>
+<text x="214" y="78">3 million more</text><text x="214" y="97">doublings, at least</text>
+<text x="400" y="78">no known</text><text x="400" y="97">way across</text>
+<text x="506" y="78">a gap is proved,</text><text x="506" y="97">for one plain</text><text x="506" y="116">grid rule</text>
+<text x="180" y="158" text-anchor="middle">the gate</text>
+<text x="558" y="152" text-anchor="end">the gap</text>
+</g>
+<g stroke="#5b6068" stroke-width="2" fill="none"><path d="M20 290H614"/><path d="M606 284L614 290L606 296"/></g>
+<g fill="#b4bac4" font-size="15"><text x="20" y="316">tiny distances</text><text x="620" y="316" text-anchor="end">long distances</text>
+<text x="20" y="340">glue is very weak</text><text x="446" y="340" text-anchor="middle">in between</text><text x="620" y="340" text-anchor="end">glue is strong</text></g>
+<text x="20" y="390" fill="#b4bac4" font-size="13">Not to scale. The doublings are our own estimate, for SU(2).</text>
+</svg>

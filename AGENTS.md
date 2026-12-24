@@ -17,6 +17,7 @@ This repo is a website made of small text files, and the workshops behind it. Yo
 | `lean/` | Proofs that a computer checks, and the exact questions we aim at | [lean/README.md](lean/README.md) |
 | `ideas/` | How a skeptic attacks an idea or a proof. The ideas themselves are in `content/ideas/` | [ideas/README.md](ideas/README.md) |
 | `ladder-answers/` | Keys to the practice puzzles. Do not open them before trying one | [ladder-answers/README.md](ladder-answers/README.md) |
+| `film/` | The three.js film on the front page, and how to change it | [film/README.md](film/README.md) |
 | `site/` | The code that turns `content/` into the website, and the Workflow tab's recorder | [site/README.md](site/README.md) |
 
 - One name holds a piece of work together. A claim has its page at `content/proofs/<name>.md`, its Lean version in `lean/proofs/<name>/`, and the code for its numbers in `experiments/<name>/`.
@@ -58,7 +59,7 @@ tags: grid, mass gap
 ```
 
 - `status` is needed on ideas, proofs, experiments, questions and the ladder, and optional elsewhere. The list is below.
-- `link` (an https address) and `image` with `alt` are optional.
+- `link` (an https address) and `image` with `alt` are optional. So is `video`, an .mp4 under 5 MB in `content/videos/`, with an `image` as its cover.
 - `skeptic` (optional) is the skeptic's one-line verdict on an idea or a proof, such as "wounded: step 2 needs a finite box". Every new one should get it: [ideas/README.md](ideas/README.md) says how.
 - `step` (ladder only) is a whole number. Leave gaps (10, 20, 30) so rungs can be added between.
 - `plain` (ideas, proofs and experiments) is the version for someone who does no math: two or three short sentences, no symbols, no jargon. It shows in a box at the top. Never make it sound surer than the page.
