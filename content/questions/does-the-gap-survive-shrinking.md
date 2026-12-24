@@ -23,4 +23,4 @@ It is [[strong-coupling-mass-gap|proved on coarse grids]]. The new existence pro
 
 *Done for one coarse-grid proof:* in [[strong-coupling-mass-gap]] the line that breaks is the balance between the group's curvature, which is fixed, and the pull of the neighbors, which grows as the grid gets finer. See the impostor test in [[make-faraway-places-forget]].
 
-Next: [[can-the-zoom-stall]].
+Next: [[the-missing-pieces]] lists what is left, piece by piece. The hardest one is [[can-the-zoom-stall]].

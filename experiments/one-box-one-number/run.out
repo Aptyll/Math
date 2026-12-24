@@ -1,0 +1,28 @@
+check: box of 2 on coarse grids, against the first term of the series
+  beta 0.3: 0.012 +- 0.002, series 0.012
+  beta 0.5: 0.092 +- 0.003, series 0.090
+  beta 0.7: 0.348 +- 0.006, series 0.332
+box of 4 at beta 1.4, series: 0.00002
+
+the mark: 0.0125. The series puts the box of 2 there at beta 0.30
+
+glue, SU(2)
+beta   box of 2         box of 4         width of the box of 4 (fm)
+1.9    34.22 +- 0.05     0.31 +- 0.19   1.37
+2.0    43.61 +- 0.05     0.51 +- 0.23   1.22
+2.1    52.72 +- 0.06     2.00 +- 0.27   1.04
+2.2    60.28 +- 0.06     9.62 +- 0.32   0.85
+2.3    65.61 +- 0.06    26.71 +- 0.36   0.66
+2.4    69.44 +- 0.06    41.11 +- 0.38   0.49
+2.5    72.56 +- 0.06    48.82 +- 0.39   0.34
+
+same real width, two grids
+  0.66 fm: box of 2 gives 38, box of 4 gives 27
+  0.49 fm: box of 2 gives 55, box of 4 gives 41
+  0.34 fm: box of 2 gives 65, box of 4 gives 49
+
+light without monopoles, lowest over all charges
+  box of 2: 47.8
+  box of 4: 38.2
+  box of 8: 33.9
+  endlessly many squares: 33.0
