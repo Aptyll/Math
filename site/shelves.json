@@ -3,7 +3,7 @@
     { "id": "notes", "name": "Notes", "about": "Things we learned, in plain words.", "status": false },
     { "id": "ideas", "name": "Ideas", "menu": "Our ideas", "about": "Ways we might crack it. Each one says which step nobody knows how to do, and a skeptic tries to break it.", "status": true, "skeptic": true, "plain": true,
       "headings": ["The idea", "The hard step", "What would prove it wrong", "Skeptic", "Our answer", "Impostor test", "Next step"] },
-    { "id": "proofs", "name": "Proofs", "about": "Arguments we wrote out in full, step by step. The label says whether anyone has checked them.", "status": true, "skeptic": true, "plain": true,
+    { "id": "proofs", "name": "Proofs", "menu": "Proof attempts", "about": "Arguments we wrote out in full, step by step. The label says whether anyone has checked them.", "status": true, "skeptic": true, "plain": true,
       "headings": ["The claim", "Why it matters", "The proof", "What was checked", "Skeptic", "Our answer", "Impostor test", "Next step"],
       "statuses": {
         "guess": { "means": "The whole argument is written down, but nobody independent has checked it yet." },

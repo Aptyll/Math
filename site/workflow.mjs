@@ -1,5 +1,5 @@
 // Records what the agents did in content/workflow.json, for the Workflow tab. Run `npm run workflow` for help.
-// Where the numbers come from is explained in AGENTS.md, under "Update the Workflow tab".
+// Where the numbers come from is explained in site/README.md, under "Update the Workflow tab".
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
