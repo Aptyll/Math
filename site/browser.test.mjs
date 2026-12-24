@@ -13,10 +13,10 @@ const places = ['home', 'everything', 'workflow', ...shelves.map(s => `shelf-${s
 const pageWith = html => entries.find(e => e.html.includes(html)).id;
 
 let browser;
-before(async () => { browser = await chromium.launch(fs.existsSync(ours) ? { executablePath: ours } : { channel: 'chrome' }); });
+before(async () => { browser = await chromium.launch({ timeout: 120e3, ...fs.existsSync(ours) ? { executablePath: ours } : { channel: 'chrome' } }); });
 after(() => browser?.close());
 
-for (const [name, width, height] of [['phone', 360, 740], ['computer', 1280, 900]]) describe(`On a ${name}`, () => {
+for (const [name, width, height] of [['small phone', 320, 640], ['computer', 1280, 900]]) describe(`On a ${name}`, () => {
   let page;
   const crashes = [];
   before(async () => {
@@ -27,6 +27,7 @@ for (const [name, width, height] of [['phone', 360, 740], ['computer', 1280, 900
     await page.addInitScript(() => {
       window.visit = id => location.hash === `#${id}` || new Promise(done => { addEventListener('hashchange', done, { once: true }); location.hash = id; });
       window.unfold = () => { for (const fold of document.querySelectorAll('details')) fold.open = true; };
+      window.cutOff = el => el.parentElement !== document.body && (getComputedStyle(el.parentElement).overflowX !== 'visible' || cutOff(el.parentElement));
     });
     await page.goto(pathToFileURL(at('dist/index.html')).href);
   });
@@ -40,7 +41,7 @@ for (const [name, width, height] of [['phone', 360, 740], ['computer', 1280, 900
         await visit(id);
         unfold();
         const tooWide = document.documentElement.scrollWidth > innerWidth
-          && [...document.querySelectorAll('body *')].find(el => el.getBoundingClientRect().right > innerWidth + 1 && !el.closest('.scroll, pre'))?.outerHTML.slice(0, 200);
+          && [...document.querySelectorAll('main *')].filter(el => el.getBoundingClientRect().right > innerWidth && !cutOff(el)).map(el => el.outerHTML.slice(0, 150));
         const broken = await Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().then(() => '', () => i.src); }));
         all.push({ id, heading: document.querySelector('main h1')?.textContent, tooWide, broken: broken.filter(Boolean), links: [...document.links].map(a => a.getAttribute('href')) });
       }
