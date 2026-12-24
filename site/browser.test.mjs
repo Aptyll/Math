@@ -30,6 +30,7 @@ for (const [name, width, height] of [['small phone', 320, 640], ['computer', 128
       window.cutOff = el => el.parentElement !== document.body && (getComputedStyle(el.parentElement).overflowX !== 'visible' || cutOff(el.parentElement));
     });
     await page.goto(pathToFileURL(at('dist/index.html')).href);
+    await page.addStyleTag({ content: ':root{--font:"DejaVu Sans",Verdana,sans-serif}' }); // as wide as a reader's font may get
   });
   afterEach(() => assert.deepEqual(crashes.splice(0), [], 'the script crashed'));
   const visit = id => page.evaluate(id => visit(id), id);
