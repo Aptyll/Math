@@ -5,17 +5,19 @@ How an idea gets written down, attacked and kept. The ideas themselves are pages
 ## The loop
 
 1. **Look first.** Search `content/ideas/`, failed ideas included. If yours is there, add to that page.
-2. **Write it down** with `npm run new -- ideas "A few plain words"`. Keep it under a page, with these headings:
+2. **Write it down** with `npm run new -- ideas "A few plain words"`, which starts a page with these headings. Keep it under a page:
    - **The idea:** the plan, and the one claim it stands on.
    - **The hard step:** what nobody has shown.
-   - **The line that stops light:** the step that is false for U(1) on fine grids in four dimensions, where there is no gap. The [impostor test](SKEPTIC.md#the-impostor-test) has three more worlds to try. If you can't name the step, say so.
    - **What would prove it wrong:** things we could really find or compute. If you can't name one, it isn't ready.
    - **Skeptic** and **Our answer:** filled in below.
+   - **Impostor test:** name the step that is false for U(1) on fine grids in four dimensions, where there is no gap. The [checklist](SKEPTIC.md#the-impostor-test) has three more worlds to try. If you can't name the step, say so.
    - **Next step:** the smallest piece of work that could kill or strengthen it.
 3. **Send a skeptic.** Give a fresh agent the page and `SKEPTIC.md`, and nothing else: not your reasoning, not your hopes. Whoever wrote an idea never reviews it.
 4. **Record the result.** Paste the skeptic's words under **Skeptic** without editing them, and a one-line version in the `skeptic` header line. Check the main objection yourself, then say under **Our answer** what you checked and whether you agree.
 
 Send a new skeptic when the claim changes or the status goes up.
+
+**A written proof goes through the same loop.** It lives in `content/proofs/`. Start one with `npm run new -- proofs "The claim in plain words"`. State the claim with every assumption, and under **What was checked** say by whom, how, and what nobody has checked.
 
 ## Two separate questions
 

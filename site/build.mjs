@@ -207,7 +207,7 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`${entries.length} entries are fine.`);
-for (const e of entries) if (['ideas', 'experiments'].includes(e.shelf) && !e.plain) console.log(`  Tip: ${e.file} has no "plain" line, the two-sentence version for people who do not do math.`);
+for (const e of entries) if (shelves.find(s => s.id === e.shelf).plain && !e.plain) console.log(`  Tip: ${e.file} has no "plain" line, the two-sentence version for people who do not do math.`);
 if (process.argv.includes('--check')) process.exit(0);
 
 const data = {

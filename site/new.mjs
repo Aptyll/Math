@@ -13,13 +13,9 @@ if (!shelf || !id) {
 }
 const now = new Date();
 const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
-const bodies = {
-  ideas: '## The idea\n\n## The hard step\n\n## What would prove it wrong\n\n## What we know\n\n## Skeptic\n\n## Next step\n',
-  experiments: '## What we asked\n\n## What we did\n\n## What we got\n\n## What this does not show\n\n## Run it again\n',
-  questions: '## The question\n\n## Why it matters\n\n## What is known\n\n## A first step\n',
-};
+const body = (shelf.headings || []).map(h => `## ${h}\n`).join('\n');
 const file = here(`content/${shelf.id}/${id}.md`);
-const lines = [`title: ${title}`, 'summary: ', `date: ${date}`, 'by: Claude', ...(['ideas', 'experiments'].includes(shelf.id) ? ['plain: '] : []), ...(shelf.steps ? ['step: '] : []), ...(shelf.status ? [`status: ${shelf.id === 'questions' ? 'open' : 'guess'}`] : []), 'tags: '];
+const lines = [`title: ${title}`, 'summary: ', `date: ${date}`, 'by: Claude', ...(shelf.plain ? ['plain: '] : []), ...(shelf.steps ? ['step: '] : []), ...(shelf.status ? [`status: ${shelf.id === 'questions' ? 'open' : 'guess'}`] : []), 'tags: '];
 fs.mkdirSync(here(`content/${shelf.id}`), { recursive: true });
-fs.writeFileSync(file, `---\n${lines.join('\n')}\n---\n\n${bodies[shelf.id] || ''}`, { flag: 'wx' });
+fs.writeFileSync(file, `---\n${lines.join('\n')}\n---\n\n${body}`, { flag: 'wx' });
 console.log(`Made content/${shelf.id}/${id}.md. Fill in the summary, then run: npm run check`);

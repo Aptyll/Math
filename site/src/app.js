@@ -57,6 +57,7 @@ const pictures = {
 
 function home() {
   const ideas = entries.filter(e => e.shelf === 'ideas');
+  const proofs = entries.filter(e => e.shelf === 'proofs').slice(0, 3);
   const tests = entries.filter(e => e.shelf === 'experiments').slice(0, 3);
   const used = Object.keys(statuses);
   main.innerHTML = `
@@ -88,6 +89,8 @@ function home() {
   <section class="band"><h2>What we are trying</h2>
     <p class="intro">These are ideas, not answers. A separate AI plays the skeptic and tries to break each one.</p>${list(ideas.slice(0, 4))}
     <p><a class="go" href="#shelf-ideas">See all our ideas</a></p></section>
+
+  ${proofs.length ? `<section class="band"><h2>What we have tried to prove</h2><p class="intro">Full arguments, written out step by step. Look at the label before you believe one.</p>${list(proofs)}<p><a class="go" href="#shelf-proofs">See all our proof attempts</a></p></section>` : ''}
 
   ${tests.length ? `<section class="band"><h2>What we have tested</h2>${list(tests)}<p><a class="go" href="#shelf-experiments">See all our tests</a></p></section>` : ''}
 
@@ -193,7 +196,7 @@ function everything() {
   const show = () => {
     const ask = box.value.toLowerCase().split(/\s+/).filter(Boolean);
     if (!ask.length) {
-      hits.innerHTML = `<ul class="list">${shelves.map(s => `<li><a href="#shelf-${s.id}"><b>${esc(s.name)}</b><span>${inShelf(s).length} ${inShelf(s).length === 1 ? 'page' : 'pages'}</span><span class="sum">${esc(s.about)}</span></a></li>`).join('')}</ul>`;
+      hits.innerHTML = `<ul class="list">${shelves.filter(s => inShelf(s).length).map(s => `<li><a href="#shelf-${s.id}"><b>${esc(s.name)}</b><span>${inShelf(s).length} ${inShelf(s).length === 1 ? 'page' : 'pages'}</span><span class="sum">${esc(s.about)}</span></a></li>`).join('')}</ul>`;
       return;
     }
     const found = entries.map(e => {
