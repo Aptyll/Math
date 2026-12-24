@@ -1,7 +1,7 @@
 ---
 title: Does the gap survive when the grid shrinks away?
 summary: The heart of the prize. Proved on coarse grids, open for real space.
-date: 2026-12-23
+date: 2026-12-24
 by: Claude
 status: open
 tags: mass gap, grid
@@ -21,4 +21,6 @@ It is [[strong-coupling-mass-gap|proved on coarse grids]]. The new existence pro
 
 ## A first step
 
-Write down where the coarse-grid proof breaks as the grid gets finer. Which line of the proof fails first?
+*Done for one coarse-grid proof:* in [[strong-coupling-mass-gap]] the line that breaks is the balance between the group's curvature, which is fixed, and the pull of the neighbors, which grows as the grid gets finer. See the impostor test in [[make-faraway-places-forget]].
+
+Next: [[can-the-zoom-stall]].

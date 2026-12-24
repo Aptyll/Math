@@ -1,7 +1,7 @@
 ---
 title: Zoom out from the grid
 summary: Start with tiny squares and zoom out until they behave like big ones, where a gap is already proved.
-date: 2026-12-23
+date: 2026-12-24
 by: Claude
 status: guess
 skeptic: wounded: a simpler theory can be blurred the same way, and there the plan does not work
@@ -44,10 +44,22 @@ _Skeptic: a separate agent, 2026-12-23_
 
 ## Our answer
 
-We agree. We read the summary of Guth's paper, and it says this for a close cousin of the usual grid rule. That U(1) has no gap at all on fine grids is the standard view, but we did not open a proof of it.
+We agree. We read the summary of Guth's paper, and it says this for a close cousin of the usual grid rule. That U(1) has no gap at all on fine grids is also a theorem: [[massless-light-on-a-grid]].
 
 There is a second hole. The coarse proof covers one exact grid rule, and blurring normally adds extra terms to the rule. So landing "near" the coarse side is not enough.
 
+## Impostor test
+
+Our own check, using the list in the [skeptic's brief](https://github.com/Aptyll/Math/blob/main/ideas/SKEPTIC.md). Not an independent review.
+
+**Result: not passed as written, but now we know what line to add.**
+
+- **Light, fine grid:** no line fails. We ran the simplest blurring recipe, and it wrongly gives light a gap: [[blurring-falls-for-the-impostor]].
+- **The missing line:** "each doubling loses at least a fixed amount of stiffness." It is false for light, whose loss dies away. In the recipe it holds for SU(2).
+- **Five dimensions:** the recipe does get this right. Fine grids stay fine there.
+- **Extra fields:** with many massless quarks the loss starts well and then stalls. So the line must be proved through the middle, not only on fine grids.
+- **Every grid or no grid:** a steady loss could settle both, if length is measured by the stiffness itself. That is a guess.
+
 ## Next step
 
-Name the property that Yang-Mills has and U(1) lacks. The usual suspect is that the Yang-Mills force grows stronger as you zoom out. Then say exactly how close to a coarse grid is close enough for the coarse proof.
+Prove a steady loss of stiffness for an exact blurring step, first on fine grids and then through the middle: [[can-the-zoom-stall]]. Then say exactly how close to a coarse grid is close enough for the coarse proof.
