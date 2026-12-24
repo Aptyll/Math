@@ -93,6 +93,7 @@ for (const [name, width, height] of [['small phone', 320, 640], ['computer', 128
   });
 
   test('a folded section opens by click and shuts by keyboard', async () => {
+    await visit('home'); // the test above may have left this same page open, with every fold unfolded
     await visit(pageWith('<details'));
     const fold = page.locator('details').first(), top = fold.locator('summary');
     await top.click();
