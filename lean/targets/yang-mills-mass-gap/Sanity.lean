@@ -28,11 +28,11 @@ theorem target_of_existence_and_every
     (exist : ∀ g : GaugeGroup, g.IsSimple → g.IsConnectedGroup →
       ∃ C : WilsonFamily g, WilsonRegularity C ∧ C.IsAsymptoticallyFree ∧
       ∃ order : ℕ → ℕ, StrictMono order ∧
-      ∃ T : Hierarchy C, T.Properties order ∧ T.HasAllLocalFields)
+      ∃ T : Hierarchy C, T.IsYangMills order)
     (every : EveryTheoryHasGap) : ExistenceAndMassGap := by
   intro g hs hc
-  obtain ⟨C, hr, hf, o, ho, T, hp, hl⟩ := exist g hs hc
-  exact ⟨C, hr, hf, o, ho, T, hp, hl, every g hs hc C hr hf o ho T hp hl⟩
+  obtain ⟨C, hr, hf, o, ho, T, hp⟩ := exist g hs hc
+  exact ⟨C, hr, hf, o, ho, T, hp, every g hs hc C hr hf o ho T hp⟩
 
 section Vacuum
 variable {H : HilbertSpace} {L : FieldLabels} (T : WightmanTheory H L)

@@ -14,7 +14,8 @@ and `set_option` lines are removed, and the last definition, `JointExistence`, i
 left out because Part B replaces it.
 
 **Part B is ours.** It adds what the copied statement does not say: the mass gap,
-the exact speed of asymptotic freedom, and that every local field is present.
+the exact speed of asymptotic freedom, that every phase is a real theory, that every
+local field is present, and the stress tensor.
 Start reading at "Part B".
 -/
 
@@ -790,17 +791,73 @@ def Hierarchy.HasAllLocalFields {g : GaugeGroup} {C : WilsonFamily g} (T : Hiera
     Submodule.span ℂ (Set.range q) = ⊤ ∧
     Nonempty (T.Field D ≃ₗ[ℂ] onShellFields g D)
 
+/-! ## Every phase is a real theory
+
+The grid limit may be a blend of several phases, and the copied conditions ask only
+the selected one to obey the axioms. A selected "phase" that is not a true part of the
+blend would be a loophole, so we ask all of them. -/
+
+/-- Each phase, not only the selected one, comes from a theory with all the axioms.
+The last three conditions repeat `analytic`, `root` and `boundary` for that phase. -/
+def Hierarchy.EveryPhaseIsATheory {g : GaugeGroup} {C : WilsonFamily g}
+    (T : Hierarchy C) : Prop :=
+  ∀ s : T.Character, ∃ (H : HilbertSpace) (L : FieldLabels) (theory : WightmanTheory H L)
+    (label : ∀ d, T.Field d →ₗ[ℂ] L.carrier)
+    (W : ∀ n : ℕ, (Fin n → T.Tag) → (Fin n → ℂ) → (Fin n → Space) → ℂ),
+    theory.Axioms ∧
+    (∀ n v space, DifferentiableOn ℂ (fun z => W n v z space) (Hierarchy.orderedTube n)) ∧
+    (∀ n v (x : Points n), (StrictMono fun i => time (x i)) →
+      W n v (Hierarchy.imaginaryTimes x) (Hierarchy.spatialPoints x) =
+        T.correlation (some s) v x) ∧
+    (∀ n v (height : Fin n → ℝ), StrictMono height → ∀ tests : Fin n → TestFunction,
+      Tendsto (fun r => ∫ x : Points n, W n v (Hierarchy.complexShift r height x)
+          (Hierarchy.spatialPoints x) * Hierarchy.tensorTest tests x) (𝓝[>] 0)
+        (𝓝 (theory.fields.vacuumExpectation (fun i => label (v i).1 (v i).2) tests)))
+
+/-! ## The stress tensor -/
+
+/-- `f'` is the derivative of the test function `f` along axis `a`. -/
+def IsDerivative (a : Axis) (f f' : TestFunction) : Prop :=
+  ∀ x, f' x = fderiv ℝ f x (unitStep a)
+
+/-- Among the fields of degree 4 there is a stress tensor `θ`: symmetric, conserved,
+and adding it up over all of space gives energy and momentum. The last part is said
+without infinite sums. `f` is `α(time)` on a ball of radius `R` and is anything
+outside it; far-away parts commute with `φ(h)`, so they do not matter. The sign is `+`
+for energy and `-` for momentum because `U(x) = exp(i(tH - x·P))`. -/
+def Hierarchy.HasStressTensor {g : GaugeGroup} {C : WilsonFamily g} (T : Hierarchy C) : Prop :=
+  ∃ θ : Axis → Axis → T.Field 4,
+    let Θ := fun a b => T.theory.fields.field (T.toLabel 4 (θ a b))
+    (∀ a b, θ a b = θ b a) ∧
+    (∀ b (f : TestFunction) (f' : Axis → TestFunction), (∀ a, IsDerivative a f (f' a)) →
+      ∑ a, Θ a b (f' a) = 0) ∧
+    (∀ b (h h' : TestFunction), HasCompactSupport h → IsDerivative b h h' →
+      ∃ R : ℝ, ∀ (α : ℝ → ℂ) (f : TestFunction), ∫ t, α t = 1 →
+        (∀ x, 1 ≤ |time x| → f x = 0) → (∀ x, ‖spatial x‖ ≤ R → f x = α (time x)) →
+        ∀ (l : T.labels.carrier) (ψ : T.theory.fields.domain),
+          Θ timeAxis b f (T.theory.fields.field l h ψ) -
+            T.theory.fields.field l h (Θ timeAxis b f ψ) =
+          ((if b = timeAxis then 1 else -1) * Complex.I) • T.theory.fields.field l h' ψ)
+
 /-! ## The target -/
+
+/-- Everything asked for except the gap. -/
+structure Hierarchy.IsYangMills {g : GaugeGroup} {C : WilsonFamily g} (T : Hierarchy C)
+    (order : ℕ → ℕ) : Prop where
+  properties : T.Properties order
+  phases : T.EveryPhaseIsATheory
+  allFields : T.HasAllLocalFields
+  stress : T.HasStressTensor
 
 /-- **Yang-Mills existence and mass gap.** For every compact, connected, simple
 gauge group there is a quantum field theory that obeys the Wightman axioms, is the
 limit of Wilson's lattice theory with asymptotic freedom, is not free, contains all
-the local fields, and has a mass gap. -/
+the local fields and a stress tensor, and has a mass gap. -/
 def ExistenceAndMassGap : Prop :=
   ∀ g : GaugeGroup, g.IsSimple → g.IsConnectedGroup →
   ∃ C : WilsonFamily g, WilsonRegularity C ∧ C.IsAsymptoticallyFree ∧
   ∃ order : ℕ → ℕ, StrictMono order ∧
-  ∃ T : Hierarchy C, T.Properties order ∧ T.HasAllLocalFields ∧ T.theory.HasMassGap
+  ∃ T : Hierarchy C, T.IsYangMills order ∧ T.theory.HasMassGap
 
 /-- A stronger form: every theory built this way has a gap, not only one of them.
 Together with an existence proof for the same conditions it gives the target. -/
@@ -808,7 +865,7 @@ def EveryTheoryHasGap : Prop :=
   ∀ g : GaugeGroup, g.IsSimple → g.IsConnectedGroup →
   ∀ C : WilsonFamily g, WilsonRegularity C → C.IsAsymptoticallyFree →
   ∀ order : ℕ → ℕ, StrictMono order →
-  ∀ T : Hierarchy C, T.Properties order → T.HasAllLocalFields → T.theory.HasMassGap
+  ∀ T : Hierarchy C, T.IsYangMills order → T.theory.HasMassGap
 
 theorem existence_and_mass_gap : ExistenceAndMassGap := by
   sorry
