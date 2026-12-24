@@ -21,4 +21,4 @@ npm run build     # makes dist/index.html, which you can open in a browser
 | `content/library` | Papers and pages worth trusting |
 | `content/gallery` | Pictures and things we made |
 
-Code for experiments lives in `experiments/`. To add something, read [AGENTS.md](AGENTS.md).
+Code for experiments lives in `experiments/`, and the code that builds the website in `site/`. To add something, read [AGENTS.md](AGENTS.md).
