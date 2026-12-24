@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node site/build.mjs",
-    "check": "node site/build.mjs --check",
+    "check": "node site/check.mjs",
     "new": "node site/new.mjs",
     "workflow": "node site/workflow.mjs"
   },
