@@ -85,11 +85,15 @@ with $K,\kappa$ the same for all late $p$ and fine $N$. Then the assumption of p
 - **4b.** From $g_1^2$, a number of further blurring steps that does not depend on $N$ or $p$ leads to a rule where one fixed box passes a mixing test (its edge barely affects its middle).
 - **4c.** That test, passed by a rule with endlessly many small terms, gives the bound in piece 3.
 
-**5.** With $\Delta_{N,p}(s)=16\log Z_{N,p}(2s)-\log Z_{N,p}(4s)$, for each whole number $s\ge2$ the limit of $\Delta_{N,p}(s)$ as $N\to\infty$ exists, and is the same for all late $p$. Weaker, and still useful: it stays bounded.
+**5.** Let
+$$\Delta_{N,p}(s)=16\log Z_{N,p}(2s)-\log Z_{N,p}(4s).$$
+For each whole number $s\ge2$, the limit of $\Delta_{N,p}(s)$ as $N\to\infty$ exists, and is the same for all late $p$. Weaker, and still useful: it stays bounded.
 
 **6.** There is a whole number $s\ge2$ so that for arbitrarily late $p$, and then for arbitrarily fine $N$, $\Delta_{N,p}(s)\le\frac1{1000}$. By our own bookkeeping $\frac1{80}$ is enough: [[one-good-box-makes-bigger-boxes-good]].
 
-**Echoes.** With $A(s)$ the two-point function of the energy density at time distance $s$, there are $K,m>0$ with $A(n)-2A(n+1)+A(n+2)\le Ke^{-mn}$ for arbitrarily large whole $n$.
+**Echoes.** Let $A(s)$ be the two-point function of the energy density at time distance $s$. There are $K,m>0$ with
+$$A(n)-2A(n+1)+A(n+2)\le Ke^{-mn}$$
+for arbitrarily large whole $n$.
 
 **7.** The averages converge along the full list $L_p\to\infty$, with no picking.
 
