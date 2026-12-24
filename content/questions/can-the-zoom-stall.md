@@ -30,3 +30,5 @@ Real blurring creates endlessly many new terms, so one number called stiffness i
 ## A first step
 
 State the claim for an exact blurring step, not the simplified one. Then say which terms must stay small, and how small, for the coarse proof to take over.
+
+*Done, as a statement only:* hypothesis X in [[the-chain-to-a-mass-gap]]. The zoom must end in a thin gas of rare patches, with the same local rule in two boxes. Then the grid passes [[does-one-box-pass-the-test|the box test]], and a gap follows. Crossing the middle is still open.
