@@ -27,5 +27,7 @@ On other pages, these words have a dotted line under them. Tap one to see its me
 - **U(1).** The set of turns behind light. Turns like a clock hand. Light has no mass gap, so U(1) is a good test for ideas that claim too much.
 - **Curvature.** How sharply something bends. A bowl curves up, a hilltop curves down.
 - **Eigenvalue.** A special number that says how much something grows or shrinks each time you repeat a step.
+- **Settling speed.** How quickly a shaken system calms down and forgets how it started. Big means quick.
+- **Torus.** A box whose opposite walls are glued together, so it has no edges.
 - **Asymptotic freedom.** The closer you look, the weaker the force gets, at a speed that can be worked out exactly.
 - **Lean.** A computer program that checks every step of a proof. See [[our-proof-checker]].
