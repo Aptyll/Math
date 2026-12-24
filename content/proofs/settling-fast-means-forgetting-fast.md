@@ -16,7 +16,9 @@ Think of a crowd passing a rumor. If the crowd goes quiet quickly, the rumor can
 
 - $J(f)=\sum_e \int |\nabla_e f|^2\,d\mu$ is the energy form of link-by-link random jiggling.
 - $\lambda$ is its settling speed: $\mathrm{Var}(f)\le J(f)/\lambda$ for all $f$.
-- $M=\max_e\sum_{e'\ne e}\max\|\partial_e\partial_{e'}S\|$ says how closely neighbors listen.
+- $M$ says how closely neighbors listen. It is the largest value, over all links $e$, of
+
+$$\sum_{e'\ne e}\max\|\partial_e\partial_{e'}S\| .$$
 
 **Claim 1, link by link.** If $F$ and $G$ are smooth and depend on links at distance $r\ge1$ from each other, then
 
@@ -47,7 +49,7 @@ The skeptic of [[make-faraway-places-forget]] asked for exactly this: a sharper 
 
 **Claim 1.** Let $L$ be the generator with $-\int fLf\,d\mu=J(f)$, and $P_u=e^{uL}$. Write $\hat F=F-\int F$.
 
-*Step 1.* Since $\frac{d}{du}\langle\hat F,P_u\hat G\rangle=-\langle\nabla F,\nabla P_uG\rangle$,
+*Step 1.* The change of $\langle\hat F,P_u\hat G\rangle$ per unit of $u$ is $-\langle\nabla F,\nabla P_uG\rangle$. So
 
 $$\mathrm{Cov}(F,G)=\langle\hat F,P_t\hat G\rangle+\int_0^t\langle\nabla F,\nabla P_uG\rangle\,du ,\qquad |\langle\hat F,P_t\hat G\rangle|\le e^{-\lambda t}\sigma_F\sigma_G .$$
 
@@ -61,9 +63,11 @@ It is nonnegative on **all** one-forms, not only on those of the form $df$. This
 
 $$\tfrac12\tfrac{d}{du}\|\eta\|^2=-\langle\eta,\square\eta\rangle+\sum_{e\neq e'}\langle\eta_e,S_{ee'}\eta_{e'}\rangle\big(1-e^{\psi(e)-\psi(e')}\big).$$
 
-Swap $e$ and $e'$ and average. The bracket becomes $1-\cosh(\psi(e)-\psi(e'))$, so the sum is at most $M(\cosh\alpha-1)\|\eta\|^2$. Hence $\|W\omega_u\|\le e^{M(\cosh\alpha-1)u}\|W\omega_0\|$.
+Swap $e$ and $e'$ and average. The bracket becomes $1-\cosh(\psi(e)-\psi(e'))$, so the sum is at most $M(\cosh\alpha-1)\|\eta\|^2$. Hence
 
-*Step 4.* Take $\psi(e)=\alpha\min(\mathrm{dist}(e,\mathrm{supp}\,G),r)$. It is $0$ where $G$ lives and $\alpha r$ where $F$ lives. So on the links of $F$,
+$$\|W\omega_u\|\le e^{M(\cosh\alpha-1)u}\,\|W\omega_0\| .$$
+
+*Step 4.* Let $d(e)$ be the distance from $e$ to the links of $G$, and take $\psi(e)=\alpha\min(d(e),r)$. It is $0$ where $G$ lives and $\alpha r$ where $F$ lives. So on the links of $F$,
 
 $$\|\nabla P_uG\|\le e^{-\alpha r+M(\cosh\alpha-1)u}\,\|\nabla G\| .$$
 
@@ -81,7 +85,11 @@ Thus $\|R\hat f\|^2\le\kappa\|\hat f\|^2$ with $\kappa=1/(1+\gamma/g^2)$. This i
 
 *Step 2, a slow-moving front.* Order $R$ color by color and let $K=R^*R$. It is $2c-1$ layers of boxes that do not touch. Take $j\le n$ and look at $\langle F,K^jG\rangle$. A box that the growing region around $G$ has not reached leaves things unchanged, so drop it. Each layer grows the region by at most $D+1$. After $(2c-1)j$ layers it has not reached $F$, so the remaining boxes can be moved onto $F$, where they also do nothing. Hence $\langle F,K^jG\rangle=\langle F,G\rangle$, and $\langle\hat F,p(K)\hat G\rangle=\mathrm{Cov}(F,G)$ for every polynomial $p$ of degree at most $n$ with $p(1)=1$.
 
-*Step 3.* On functions of mean zero, $K$ has its spectrum in $[0,\kappa]$. The best $p$ is a Chebyshev polynomial, with maximum $1/\cosh(n\,\mathrm{arccosh}(2/\kappa-1))$ on that interval, and $\mathrm{arccosh}(2/\kappa-1)=2\,\mathrm{arcsinh}(\sqrt\gamma/g)$. Use $1/\cosh x\le2e^{-x}$. ∎
+*Step 3.* On functions of mean zero, $K$ has its spectrum in $[0,\kappa]$. The best $p$ is a Chebyshev polynomial. On that interval its size is at most $1/\cosh(n\beta)$, where
+
+$$\beta=\mathrm{arccosh}(2/\kappa-1)=2\,\mathrm{arcsinh}(\sqrt\gamma/g).$$
+
+Use $1/\cosh x\le2e^{-x}$. ∎
 
 ## What was checked
 

@@ -28,7 +28,7 @@ plus a term that vanishes as the box grows. Here $I_0,I_1$ are Bessel functions.
 
 ## Why it matters
 
-- With [[settling-fast-means-forgetting-fast]], Claim 1 gives a forgetting distance of at most about $26\sqrt B$ squares. Since $B=4/g^2$ with $g$ in grid units, that is about $52/g$: one fixed real-world distance on every fine grid. So the plan in [[make-faraway-places-forget]] works from start to finish in a flat world.
+- With [[settling-fast-means-forgetting-fast]], Claim 1 gives a forgetting distance of at most about $26\sqrt B$ squares. Since $B=4/g^2$ with $g$ in grid units, that is about $52/g$: one fixed real-world distance on every fine grid. So if both arguments hold, the plan in [[make-faraway-places-forget]] works from start to finish in a flat world.
 - It is **only a test of the method**. In a flat world the squares are independent, so we already knew that they forget each other.
 - [A 2026 preprint](https://arxiv.org/abs/2610.35286) proves a stronger kind of settling (log-Sobolev) in two dimensions, on a torus, with a guarantee that gets worse on fine grids. Ours is the weaker kind (Poincaré), with free edges, and does not get worse. We have not found that written elsewhere, but we did not search everywhere.
 
@@ -38,7 +38,7 @@ We prove a version for any compact connected $G$ whose Lie algebra is simple, wi
 
 - $C_P$: the Poincaré constant of the weight $w$ on one copy of $G$.
 - $I=\frac1{\dim G}\int|\nabla\log w|^2w$: how hard the weight pushes.
-- $a=\frac1{\dim G}\int\mathrm{Tr}\,\mathrm{Ad}(g)\,w(g)\,dg$: how much of a color direction survives one square. **For light, Ad does nothing and $a=1$.**
+- $a$, the average of $\frac1{\dim G}\mathrm{Tr}\,\mathrm{Ad}(g)$ under $w$: how much of a color direction survives one square. **For light, Ad does nothing and $a=1$.**
 
 Pick a whole number $H\ge1$ and odds $\pi_m$ on finitely many whole numbers $m$. Put
 
@@ -46,11 +46,17 @@ $$r=\sum_{m,m'}\pi_m\pi_{m'}|a|^{H|m-m'|},\qquad \ell^2=(1+H)^2+\Big(2\sum_m|m|\
 
 (Or take $H=0$, $r=1$, $\ell=1$.)
 
-**Theorem.** If $C_PIr<1$, then every smooth gauge-invariant $f$ has $\mathrm{Var}(f)\le\dfrac{C_P\,\ell^2}{(1-\sqrt{C_PIr})^2}\,J(f)$.
+**Theorem.** If $C_PIr<1$, then every smooth gauge-invariant $f$ has
+
+$$\mathrm{Var}(f)\le\frac{C_P\,\ell^2}{(1-\sqrt{C_PIr})^2}\,J(f).$$
 
 **Step 0. Room to move.** Add $\max|m|$ columns on each side and $H+1$ rows on top. Peel the new squares off from the outside. Each has a link that no remaining square uses, and integrating it gives $\int w=1$. So the odds of the old links do not change.
 
-**Step 1. Independent squares.** Square $(x,y)$ has lower left corner $(x,y)$. Use gauge freedom to set all vertical links and the bottom row to 1. Call the remaining horizontal links $h(x,y)$ and put $g_{(x,y)}=h(x,y)\,h(x,y+1)^{-1}$. These are the turns around single squares. They are independent with density $w$, and
+**Step 1. Independent squares.** Square $(x,y)$ has lower left corner $(x,y)$. Use gauge freedom to set all vertical links and the bottom row to 1. Call the remaining horizontal links $h(x,y)$ and put
+
+$$g_{(x,y)}=h(x,y)\,h(x,y+1)^{-1}.$$
+
+These are the turns around single squares. They are independent with density $w$, and
 
 $$h(x,y+1)=g_{(x,y)}^{-1}\,h(x,y).$$
 
@@ -76,11 +82,15 @@ $$E[A^TA\,|\,\Gamma_p]=\sum_{m,m'}\pi_m\pi_{m'}a^{H|m-m'|}\,\mathrm{Id}\ \le\ r\
 
 This is the line that fails for light: there $r=1$, and spreading the paths gains nothing.
 
-**Step 4. The part that arrives at $q$.** Let $\Theta_k$ be what is known once all rows up to $k$ are seen, and $\bar F_p=E[F|\Theta_{y_0+H},g_q]-E[F|\Theta_{y_0+H}]$. Since $\int\nabla w=0$, we may replace $F$ by $\bar F_p$. By Schur again, $E[\nabla\log w\otimes\nabla\log w]=I\cdot\mathrm{Id}$, and $g_q$ is independent of $\Theta_{y_0+H}$. Cauchy and Schwarz give, summing over an orthonormal set of directions $\delta$,
+**Step 4. The part that arrives at $q$.** Let $\Theta_k$ be what is known once all rows up to $k$ are seen. Put $k=y_0+H$ and
+
+$$\bar F_p=E[F|\Theta_k,g_q]-E[F|\Theta_k].$$
+
+Since $\int\nabla w=0$, we may replace $F$ by $\bar F_p$. By Schur again, $E[\nabla\log w\otimes\nabla\log w]=I\cdot\mathrm{Id}$, and $g_q$ is independent of $\Theta_k$. Cauchy and Schwarz give, summing over an orthonormal set of directions $\delta$,
 
 $$\sum_\delta E\big[\bar F_p\langle\nabla\log w(g_q),A\delta\rangle\big|\Gamma_p\big]^2\le I\,r\,E\big[\bar F_p^2\,\big|\,\Gamma_p\big].$$
 
-For different $q$ in one row the $\bar F_p$ are orthogonal parts of $E[F|\Theta_{y_0+1+H}]-E[F|\Theta_{y_0+H}]$, and these are orthogonal for different rows. So the sum over $p$ is at most $I\,r\,\mathrm{Var}F$.
+For different $q$ in one row the $\bar F_p$ are orthogonal parts of $E[F|\Theta_{k+1}]-E[F|\Theta_k]$, and these are orthogonal for different rows. So the sum over $p$ is at most $I\,r\,\mathrm{Var}F$.
 
 **Step 5. The part spread along the paths.** The horizontal links have total weight $1+H$ and the vertical ones $2\sum|m|\pi_m$. By Cauchy and Schwarz, and because each link sits at each place of the path for only one $p$, the sum over $p$ and $\delta$ of the first term squared is at most $\ell^2\,J(f)$.
 
@@ -88,11 +98,15 @@ For different $q$ in one row the $\bar F_p$ are orthogonal parts of $E[F|\Theta_
 
 **Functions that are not gauge-invariant.** The projection onto gauge-invariant functions commutes with the jiggling, so the two parts can be treated separately. For the rest, use the Poincaré inequality on the gauge group. Turning one corner moves at most 4 links and each link has 2 ends, so $\mathrm{Var}\le\frac{8}{\lambda_G}J$, where $\lambda_G$ is the first eigenvalue of $-\Delta$ on $G$. For SU(2), $8/\lambda_G=8/3$.
 
-**Numbers for SU(2).** Here $I=B\,I_2(B)/I_1(B)\le\dfrac{B^2}{3/2+\sqrt{B^2+9/4}}$ and $0<a=\dfrac{I_3(B)}{I_1(B)}\le\dfrac{1}{(1+\frac{3}{2B})(1+\frac{5}{2B})}$ (Amos 1974, quoted from memory and checked on a fine list of $B$ by computer).
+**Numbers for SU(2).** Here
+
+$$I=\frac{B\,I_2(B)}{I_1(B)}\le\frac{B^2}{\frac32+\sqrt{B^2+\frac94}},\qquad 0<a=\frac{I_3(B)}{I_1(B)}\le\frac{1}{(1+\frac{3}{2B})(1+\frac{5}{2B})}.$$
+
+Both bounds come from Amos (1974). We quote them from memory and checked them on a fine list of $B$ by computer.
 
 *One square:* $1/C_P\ge\max(2,B-\tfrac12)$. Split functions on the sphere by angular momentum. If $\phi>0$, the smallest value of $(-L\phi)/\phi$ is a lower bound (Barta). It may blow up at a pole, because single points have zero capacity. With $s=\sin^2(\theta/2)$:
 
-- Angular momentum 1 or more. $\phi=\tan\frac\theta2$ gives $B+\frac{1}{2(1-s)}\ge B+\frac12$. $\phi=\sin\theta$ gives $3+B\cos\theta$. $\phi=\sin\frac\theta2$ gives $\frac54+\frac1{2(1-s)}+B(1-s)\ge\frac54+\sqrt{2B}$ for $B\ge\frac12$.
+- Angular momentum 1 or more. $\phi=\tan\frac\theta2$ gives $B+\frac{1}{2(1-s)}\ge B+\frac12$. $\phi=\sin\theta$ gives $3+B\cos\theta$. $\phi=\sin\frac\theta2$ gives $\frac54+\frac1{2(1-s)}+B(1-s)$, which is at least $\frac54+\sqrt{2B}$ for $B\ge\frac12$.
 - Functions of $\theta$ alone. Their derivative solves the same equation with $B\cos\theta$ added. $\phi=\sin\theta$ gives $3+2B\cos\theta$. $\phi=\sin\frac\theta2$ gives at least $\frac54+\sqrt{6B}-B$ for $B\ge\frac16$. And $\phi=\sqrt s\,e^{-s/2}/(1-s)$ gives
 
 $$B-\tfrac12+B(1-s)^2+\tfrac14(1-s)(4-s)\ \ge\ B-\tfrac12 .$$
@@ -101,7 +115,11 @@ Together these are at least $\max(2,B-\frac12)$ for every $B>0$.
 
 *If $B\le2.5$:* take $H=0$. Then $C_P\le\frac12$ and $C_PI\le0.71$, so the constant is at most 20.
 
-*If $B\ge2.5$:* let $n=\lceil\sqrt B\,\rceil$, $H=n$, and give $m=-n,0,n$ equal odds. Then $C_PI<1$. Since $n^2\ge B$ and $(1+x/B)^{-B}$ falls as $B$ grows, $a^{n^2}\le(1.6\cdot2)^{-2.5}<0.055$. So $r\le\frac{3+4(0.055)+2(0.055)^2}{9}<0.36$ and the constant is at most $6.3\,\dfrac{(1+n)^2+(4n/3)^2}{B-1/2}$. For $n=2,3,4,5$ this is at most $51,\,58,\,40,\,33$, and it keeps falling. The worst case, $n=3$ just above $B=4$, is $56.8$ with unrounded numbers. ∎
+*If $B\ge2.5$:* let $n=\lceil\sqrt B\,\rceil$, $H=n$, and give $m=-n,0,n$ equal odds. Then $C_PI<1$. Since $n^2\ge B$ and $(1+x/B)^{-B}$ falls as $B$ grows, $a^{n^2}\le3.2^{-2.5}$, which is below $0.055$. Of the nine pairs $(m,m')$, three have distance 0, four have distance $n$ and two have distance $2n$. So $9r<3.23$, which gives $r<0.36$, and the constant is at most
+
+$$6.3\cdot\frac{(1+n)^2+(4n/3)^2}{B-1/2}.$$
+
+For $n=2,3,4,5$ this is at most $51,\,58,\,40,\,33$, and it keeps falling. The worst case, $n=3$ just above $B=4$, is $56.8$ with unrounded numbers. ∎
 
 **Proof of Claim 2.** Let $f=\sum_p\phi(p)\,k(\theta_p)$ with $k$ odd and periodic, and $\phi$ spread slowly over a large box and zero at its edge. Neighboring squares share a link with opposite signs, so
 
