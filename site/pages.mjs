@@ -75,7 +75,7 @@ function leadsNowhere(href) {
   const file = href.match(/^https:\/\/github\.com\/aptyll\/math\/(?:blob|tree)\/main\/([^#?]+)/i)?.[1], id = href.slice(1);
   if (file) return !fs.existsSync(at(file));
   if (href[0] === '#') return !byId.has(id) && !places.includes(id) && !shelves.some(s => id === `shelf-${s.id}`);
-  return !/^https?:\/\//.test(href);
+  return !/^(https?:\/\/|mailto:)/.test(href);
 }
 
 const render = makeRenderer({
