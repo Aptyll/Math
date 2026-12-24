@@ -10,10 +10,11 @@
     },
     {
       "name": "The real theory makes sense",
-      "state": "Proof checked by a panel",
+      "state": "Computer-checked, experts still digesting",
       "open": false,
+      "mark": "tested",
       "entry": "where-the-problem-stands",
-      "says": "With no squares at all, does the math even hold together? OpenAI submitted a computer-checked proof in October 2026, and a panel of leading physicists backed it in November. We found no journal review yet."
+      "says": "With no squares at all, does the math even hold together? A computer has checked a proof from OpenAI that says yes (October 2026). A panel of leading physicists agreed in November, but said they do not fully understand the proof yet. We found no journal review."
     },
     {
       "name": "The smallest wiggle in real space",
