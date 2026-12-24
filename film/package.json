@@ -1,0 +1,13 @@
+{
+  "name": "film",
+  "private": true,
+  "type": "module",
+  "description": "The three.js film on the site. Kept apart so that building the site does not need three.js.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/geist-sans": "^5.3.1",
+    "three": "^0.188.0"
+  }
+}

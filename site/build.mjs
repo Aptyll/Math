@@ -1,4 +1,4 @@
-// npm run build: writes the website into dist/, as one self-contained page plus its pictures.
+// npm run build: writes the website into dist/, as one self-contained page plus its pictures and videos.
 import fs from 'node:fs';
 import { esc } from './markdown.mjs';
 import { at, read, stopIfWrong, shelves, statuses, verdicts, status, flow, words, entries } from './pages.mjs';
@@ -18,6 +18,6 @@ const parts = {
 };
 fs.rmSync(at('dist'), { recursive: true, force: true });
 fs.mkdirSync(at('dist'));
-fs.cpSync(at('content/images'), at('dist/images'), { recursive: true });
+for (const kind of ['images', 'videos']) if (fs.existsSync(at('content', kind))) fs.cpSync(at('content', kind), at('dist', kind), { recursive: true });
 fs.writeFileSync(at('dist/index.html'), read('site/src/page.html').replace(/\{\{(\w+)\}\}/g, (_, k) => parts[k]));
 console.log(`Wrote dist/index.html, ${entries.length} pages.`);

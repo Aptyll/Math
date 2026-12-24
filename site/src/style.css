@@ -47,6 +47,10 @@ nav a[aria-current]{color:var(--bright);text-decoration:underline;text-underline
 .worlds button{flex:1;min-height:44px;padding:4px 14px;border:0;background:none;color:var(--soft);border-radius:99px;font-size:16px;line-height:1.2}
 .worlds button[aria-pressed=true]{background:var(--raised);color:var(--bright)}
 
+.watch{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr;gap:28px 64px;align-items:center}
+.watch p{margin-top:14px}
+video{display:block;width:100%;height:auto;aspect-ratio:1;background:var(--bg);border:1px solid var(--line);border-radius:var(--round)}
+
 .halves{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
 .halves svg{display:block;width:100%;height:auto}
 .halves figure>p{margin-top:16px}
@@ -136,7 +140,7 @@ footer p{max-width:80ch}
 footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px;margin-right:22px}
 
 @media(max-width:820px){
-  .halves,.care,article{grid-template-columns:minmax(0,1fr)}
+  .halves,.care,.watch,article{grid-template-columns:minmax(0,1fr)}
   nav{flex-basis:100%;gap:0 18px}
   .cover{min-height:0;gap:230px;padding-bottom:28px}
   .toy{align-self:stretch;width:auto}
