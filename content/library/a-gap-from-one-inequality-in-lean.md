@@ -9,7 +9,7 @@ tags: lean, mass gap, existence
 
 **Use it for:** Lean proofs of the links between fading and a gap, built on top of the public existence proof. Look here before proving such a link yourself. The code is free to reuse under the MIT license.
 
-It does not claim to solve the problem. It shows that a mass gap would follow from one inequality about a box of finite size, called the seed. **The seed is open.**
+It does not claim to solve the problem. It shows that a mass gap would follow from one inequality about a box of finite size, called the seed. **The seed is open.** It compares a box with one twice as long. That comparison is one of the four parts that add up to the number in [[one-good-box-makes-bigger-boxes-good]].
 
 What we used it for, on [[steady-fading-is-the-same-as-a-gap]] and [[fading-on-the-grid-gives-a-gap]]:
 
