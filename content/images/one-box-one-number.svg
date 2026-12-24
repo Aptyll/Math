@@ -73,118 +73,112 @@ z
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b4bac4" x="417.715926" y="249.35625" transform="rotate(-0 417.715926 249.35625)">1.2</text>
      </g>
     </g>
-    <g id="xtick_7">
-     <g id="line2d_7"/>
-     <g id="text_7">
-      <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b4bac4" x="487.895185" y="249.35625" transform="rotate(-0 487.895185 249.35625)">1.4</text>
-     </g>
-    </g>
-    <g id="text_8">
+    <g id="text_7">
      <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b4bac4" x="268.585" y="315.357187" transform="rotate(-0 268.585 315.357187)">real width of the smaller box, in femtometres (a proton is about 1.7)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
-     <g id="line2d_8">
+     <g id="line2d_7">
       <path d="M 31.73 236.739062 
 L 505.44 236.739062 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #5b6068; stroke-opacity: 0.6; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_9"/>
-     <g id="text_9">
+     <g id="line2d_8"/>
+     <g id="text_8">
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="28.23" y="241.297656" transform="rotate(-0 28.23 241.297656)">0</text>
      </g>
     </g>
     <g id="ytick_2">
-     <g id="line2d_10">
+     <g id="line2d_9">
       <path d="M 31.73 211.501426 
 L 505.44 211.501426 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #5b6068; stroke-opacity: 0.6; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_11"/>
-     <g id="text_10">
+     <g id="line2d_10"/>
+     <g id="text_9">
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="28.23" y="216.06002" transform="rotate(-0 28.23 216.06002)">10</text>
      </g>
     </g>
     <g id="ytick_3">
-     <g id="line2d_12">
+     <g id="line2d_11">
       <path d="M 31.73 186.263789 
 L 505.44 186.263789 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #5b6068; stroke-opacity: 0.6; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_13"/>
-     <g id="text_11">
+     <g id="line2d_12"/>
+     <g id="text_10">
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="28.23" y="190.822383" transform="rotate(-0 28.23 190.822383)">20</text>
      </g>
     </g>
     <g id="ytick_4">
-     <g id="line2d_14">
+     <g id="line2d_13">
       <path d="M 31.73 161.026152 
 L 505.44 161.026152 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #5b6068; stroke-opacity: 0.6; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_15"/>
-     <g id="text_12">
+     <g id="line2d_14"/>
+     <g id="text_11">
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="28.23" y="165.584746" transform="rotate(-0 28.23 165.584746)">30</text>
      </g>
     </g>
     <g id="ytick_5">
-     <g id="line2d_16">
+     <g id="line2d_15">
       <path d="M 31.73 135.788516 
 L 505.44 135.788516 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #5b6068; stroke-opacity: 0.6; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_17"/>
-     <g id="text_13">
+     <g id="line2d_16"/>
+     <g id="text_12">
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="28.23" y="140.347109" transform="rotate(-0 28.23 140.347109)">40</text>
      </g>
     </g>
     <g id="ytick_6">
-     <g id="line2d_18">
+     <g id="line2d_17">
       <path d="M 31.73 110.550879 
 L 505.44 110.550879 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #5b6068; stroke-opacity: 0.6; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_19"/>
-     <g id="text_14">
+     <g id="line2d_18"/>
+     <g id="text_13">
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="28.23" y="115.109473" transform="rotate(-0 28.23 115.109473)">50</text>
      </g>
     </g>
     <g id="ytick_7">
-     <g id="line2d_20">
+     <g id="line2d_19">
       <path d="M 31.73 85.313242 
 L 505.44 85.313242 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #5b6068; stroke-opacity: 0.6; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_21"/>
-     <g id="text_15">
+     <g id="line2d_20"/>
+     <g id="text_14">
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="28.23" y="89.871836" transform="rotate(-0 28.23 89.871836)">60</text>
      </g>
     </g>
     <g id="ytick_8">
-     <g id="line2d_22">
+     <g id="line2d_21">
       <path d="M 31.73 60.075605 
 L 505.44 60.075605 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #5b6068; stroke-opacity: 0.6; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_23"/>
-     <g id="text_16">
+     <g id="line2d_22"/>
+     <g id="text_15">
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="28.23" y="64.634199" transform="rotate(-0 28.23 64.634199)">70</text>
      </g>
     </g>
     <g id="ytick_9">
-     <g id="line2d_24">
+     <g id="line2d_23">
       <path d="M 31.73 34.837969 
 L 505.44 34.837969 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #5b6068; stroke-opacity: 0.6; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
-     <g id="line2d_25"/>
-     <g id="text_17">
+     <g id="line2d_24"/>
+     <g id="text_16">
       <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="28.23" y="39.396562" transform="rotate(-0 28.23 39.396562)">80</text>
      </g>
     </g>
    </g>
-   <g id="line2d_26">
+   <g id="line2d_25">
     <path d="M 31.73 153.454861 
 L 505.44 153.454861 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke-dasharray: 1.5,4.5; stroke-dashoffset: 0; stroke: #b4bac4; stroke-width: 1.5"/>
@@ -261,34 +255,34 @@ L 141.229323 120.731279
 L 117.56796 112.548919 
 " clip-path="url(#pccf251f602)" style="fill: none; stroke: #f2f3f5; stroke-width: 1.5"/>
    </g>
-   <g id="text_18">
+   <g id="text_17">
     <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bac4" x="494.913111" y="149.416839" transform="rotate(-0 494.913111 149.416839)">on fine grids, light never gets below this line</text>
    </g>
-   <g id="text_19">
-    <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #f2f3f5" transform="translate(161.56163 76.18173)">glue, coarse picture</text>
-    <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #f2f3f5" transform="translate(161.56163 90.585012)">(box 2 squares wide)</text>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #f2f3f5" transform="translate(175.597481 73.657967)">glue, coarse picture</text>
+    <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #f2f3f5" transform="translate(175.597481 88.061248)">(box 2 squares wide)</text>
    </g>
-   <g id="text_20">
-    <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #f2f3f5" transform="translate(337.009778 204.893678)">glue, finer picture</text>
-    <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #f2f3f5" transform="translate(337.009778 219.296959)">(box 4 squares wide)</text>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #f2f3f5" transform="translate(340.518741 202.369914)">glue, finer picture</text>
+    <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #f2f3f5" transform="translate(340.518741 216.773195)">(box 4 squares wide)</text>
    </g>
    <g id="patch_4">
-    <path d="M 438.236901 265.251886 
-Q 460.927742 251.53132 482.47051 238.504965 
+    <path d="M 436.385119 265.198804 
+Q 457.409775 251.572014 477.308582 238.674924 
 " style="fill: none; stroke: #b4bac4; stroke-width: 1.2; stroke-linecap: round"/>
-    <path d="M 477.121198 238.934911 
-L 482.47051 238.504965 
-L 479.60488 243.042383 
+    <path d="M 471.975292 239.271601 
+L 477.308582 238.674924 
+L 474.58595 243.299562 
 " style="fill: none; stroke: #b4bac4; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
-   <g id="text_21">
+   <g id="text_20">
     <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #b4bac4" transform="translate(382.743111 278.605405)">the goal is 0.0125,</text>
     <text style="font-size: 12px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #b4bac4" transform="translate(323.884986 293.008687)">too close to zero to see here</text>
    </g>
-   <g id="text_22">
+   <g id="text_21">
     <text style="font-weight: 700; font-size: 13px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f2f3f5" x="31.73" y="22.837969" transform="rotate(-0 31.73 22.837969)">The left-over number falls as the box of glue grows</text>
    </g>
-   <g id="line2d_27">
+   <g id="line2d_26">
     <path d="M 237.482512 150.385286 
 L 211.352473 126.688125 
 L 179.414678 103.686921 
@@ -322,7 +316,7 @@ z
      <use xlink:href="#m1e6258d3e1" x="37.493648" y="46.841345" style="fill: #1a1c1f; stroke: #f2f3f5"/>
     </g>
    </g>
-   <g id="line2d_28">
+   <g id="line2d_27">
     <path d="M 478.324653 235.952388 
 L 454.078831 235.699523 
 L 426.064577 235.460824 
