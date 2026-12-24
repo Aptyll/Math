@@ -1,7 +1,7 @@
 ---
 title: Arrows on a sheet
 summary: The closest small cousin of the real problem. Its main question was only answered in autumn 2026.
-date: 2026-12-23
+date: 2026-12-24
 by: Claude
 step: 50
 status: proven
@@ -31,6 +31,12 @@ At each point $x$ of a finite box in $\mathbb{Z}^2$ with free edges, put a unit 
 **Not graded, in the fog.** Does the sheet of arrows keep a finite gap above zero when the grid is taken away completely? A proof has been claimed, but we found no independent check. Treat it as unsettled.
 
 Full proofs here are research papers. A correct decision with an honest sketch and named gaps earns most of the credit.
+
+## More: twists that memory alone may not answer
+
+- **T1.** Take $N=3$ but change the energy to $\beta\sum_{x\sim y}\big(s_x\cdot s_y+\lambda s^z_xs^z_y\big)$ with a small fixed $\lambda$, in square boxes. What happens for large $\beta$ when $\lambda>0$? When $\lambda<0$? Say for each what is a theorem and what is only expected. (Free edges are symmetric, so be careful about which statement shows that forgetting has stopped.)
+- **T2.** So a tiny $\lambda$ can matter. What does that force any correct proof of part A to use?
+- **T3.** Redo part D for general $N\ge3$: give the exponential and the power of $\beta$. Show how you get both from the first two terms of the beta function, and say which terms you remember and which you work out. What goes strange at $N=2$?
 
 ## What it teaches for the next rung
 

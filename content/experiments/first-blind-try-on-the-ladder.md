@@ -32,4 +32,4 @@ The grader found no wrong answers in the key. It found two loose spots in the qu
 
 ## Run it again
 
-Follow [[how-the-ladder-works]]. The next useful try is [[yang-mills-in-a-flat-world]]. A new version of the first rung with unequal magnets would also be harder to answer from memory. The full attempt is saved in `ladder-answers/attempts/`, away from the site because it contains the answers.
+Follow [[how-the-ladder-works]]. The harder rungs were tried next: [[blind-tries-on-the-harder-rungs]]. A new version of the first rung with unequal magnets would also be harder to answer from memory. The full attempt is saved in `ladder-answers/attempts/`, away from the site because it contains the answers.
