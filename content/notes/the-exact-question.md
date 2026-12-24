@@ -30,19 +30,24 @@ The second is meant to be the prize question. The first is a cousin that is easi
 | Measure distance in grid steps, so the gap vanishes unseen | The rate is compared with the real grid spacing |
 | Pick the spacing to fit the gap | The spacing is a fixed formula from asymptotic freedom |
 | Leave out the fields that have cheap ripples | Every local field must be present |
-| Let the force weaken at any speed one likes | The speed must be the predicted one |
+| Let the force weaken at any speed one likes | The leading speed must be the predicted one |
+| Pick a phase that is not a real theory | Every phase must obey all the axioms |
 
-The existence proof's public statement has no gap in it, and it leaves the last two doors open. Its authors' full proof is said to close them inside, but we have not checked that. See [[can-we-reuse-the-existence-proof]].
+The existence proof's public statement has no gap in it, and it leaves the last three doors open. The longer proof behind it appears to close them. We read those parts, but did not run or check the proof. See [[can-we-reuse-the-existence-proof]].
 
 We also had Lean prove small facts as a test of the wording. If every $\Delta$ counted as a gap, the world would hold only the vacuum. If there is a gap $\Delta$, every state with no vacuum in it has energy at least $\Delta$. On a grid, a rate of zero is always free, so all the content is in "more than zero". And when the grid is as coarse as can be, the rate is as big as you like, which is why we also ask for an upper limit.
 
+## Who tried to break it
+
+Two other AI readers compared the questions with the official text. The first had helped with early advice. It found two real holes: a phase that is not a real theory could slip in, and the stress tensor was missing. We closed both. The second had never seen the drafts. It found no cheap win and no silly mistake, and asked for clearer wording, which we added. Both could be wrong, and no human expert has read this yet. Neither could open the official PDF itself. They read it through a page-reading tool that gives part quotes and part summary.
+
 ## What is still loose
 
-- The official text also asks for a stress tensor and for short-distance behavior that matches the textbook predictions. We ask for the main part of the second, not all of it, and we do not name the stress tensor.
-- The grid question asks a bit more than the prize does: the gap must shrink exactly as the two-step formula predicts. Computers support this, but nobody has proved it.
-- We ask for every way of writing the group as matrices. The prize needs only one.
-- We did not check that the existing existence proof fits our stricter wording. Its rules are close, so we think it can.
-- The version of Lean differs from theirs, so joining the two will take work.
+- **Solving the grid question would not finish the prize.** The constant $K$ may grow as the grid gets finer, and the order of the two limits differs. A proof needs an extra step there.
+- **The no-grid question asks for more than the prize.** The theory must come from Wilson's grid, for every way of writing the group as matrices, and every phase must be a real theory. Someone could win the prize another way and not match our wording.
+- **It asks for less in one place.** The official text wants short-distance behavior to match the textbook predictions. We ask only for the leading part.
+- The grid question says the gap shrinks as the two-step formula predicts. Physicists expect this. Nobody has proved it.
+- We did not check that the existing existence proof fits our stricter wording. We also did not check that all our conditions can hold at once, though both readers looked for a clash and found none.
 
 ## The exact problem
 
@@ -58,6 +63,6 @@ where $d$ is the matrix size and $\kappa$ is the ratio of the Killing form to th
 
 *Claim:* for every compact, connected, simple group there are $0<c<C$ so that for all large $\beta$ the rate is at least $c\,a(\beta)$ and is not at least $C\,a(\beta)$.
 
-**With no grid.** For every compact, connected, simple group there is a theory that obeys the Wightman axioms, is a limit of Wilson's theory with $\beta/\log(1/a)\to b$, is not free, has a quantum partner for every gauge-invariant local polynomial in the curvature, and whose energy operator $H$ has no spectrum in $(0,\Delta)$ for some $\Delta>0$. The largest such $\Delta$ is finite.
+**With no grid.** For every compact, connected, simple group there is a theory that obeys the Wightman axioms, is a limit of Wilson's theory with $\beta/\log(1/a)\to b$, is not free, has a quantum partner for every gauge-invariant local polynomial in the curvature, has a stress tensor, and whose energy operator $H$ has no spectrum in $(0,\Delta)$ for some $\Delta>0$. The largest such $\Delta$ is finite.
 
 The Lean files are in `lean/targets/`, with a README. Large parts of the second one are copied, with credit, from the [public existence proof](https://github.com/yang-mills-group/YM).

@@ -139,7 +139,10 @@ def spacing (b β : ℝ) : ℝ := β ^ (51 / 121 : ℝ) * Real.exp (-β / b)
 
 /-- **The lattice mass gap.** For large `β` the forgetting rate per step is at
 least `c * spacing` (the gap is positive in physical units) and is not as large as
-`C * spacing` (the lightest particle has finite mass). -/
+`C * spacing` (the lightest particle has finite mass).
+
+This does not say that a theory with no grid exists, or that it has a gap. The constant
+`K` in `LatticeGap` may grow with `β`, so the gap is not carried over for free. -/
 def LatticeMassGap : Prop :=
   ∀ g : GaugeGroup, g.IsSimple → g.IsConnectedGroup →
   ∀ haar : Measure g.image, IsProbabilityMeasure haar → haar.IsHaarMeasure →

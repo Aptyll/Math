@@ -14,7 +14,7 @@ and `set_option` lines are removed, and the last definition, `JointExistence`, i
 left out because Part B replaces it.
 
 **Part B is ours.** It adds what the copied statement does not say: the mass gap,
-the exact speed of asymptotic freedom, that every phase is a real theory, that every
+the leading speed of asymptotic freedom, that every phase is a real theory, that every
 local field is present, and the stress tensor.
 Start reading at "Part B".
 -/
@@ -649,9 +649,10 @@ def HasMassGap (theory : WightmanTheory H Labels) : Prop :=
 
 end WightmanTheory
 
-/-! ## The exact speed of asymptotic freedom
+/-! ## The leading speed of asymptotic freedom
 
-The copied condition `WilsonRegularity.running` accepts any positive slope. -/
+The copied condition `WilsonRegularity.running` accepts any positive slope. This fixes
+the slope. It does not fix slower corrections. -/
 
 namespace GaugeGroup
 
@@ -674,7 +675,7 @@ def IsFreedomSlope (g : GaugeGroup) (b : ℝ) : Prop :=
 
 end GaugeGroup
 
-/-- The coupling runs at the speed that asymptotic freedom predicts. -/
+/-- The coupling runs at the leading speed that asymptotic freedom predicts. -/
 def WilsonFamily.IsAsymptoticallyFree {g : GaugeGroup} (C : WilsonFamily g) : Prop :=
   ∃ b : ℝ, 0 < b ∧ g.IsFreedomSlope b ∧ ∀ ε : ℝ, 0 < ε →
     ∀ᶠ N : ℕ in atTop, ∀ p, |C.beta N p / Real.log (C.mesh N)⁻¹ - b| < ε
@@ -778,12 +779,15 @@ def Represents {g : GaugeGroup} (O : LocalObservable g) (d : ℕ) (P : Potential
 the classical fields have a finite spanning list; each has a lattice measurement
 that turns into it; the lattice measurements used by the theory are an invertible
 mix of those (this is renormalization); and no quantum field is lost beyond what the
-classical equation of motion already makes redundant. -/
+classical equation of motion already makes redundant. The list has no repeats or zeros,
+so nothing of higher degree can hide behind an empty entry. `Field D` means degree at
+most `D`, not exactly `D`. -/
 def Hierarchy.HasAllLocalFields {g : GaugeGroup} {C : WilsonFamily g} (T : Hierarchy C) : Prop :=
   ∀ D : ℕ, ∃ (n : ℕ) (deg : Fin n → ℕ) (P : Fin n → Potential g → ℂ)
     (O : Fin n → LocalObservable g) (v : Fin n → C.Token) (q : Fin n → T.Field D)
     (mix : ℕ → ℕ → Matrix (Fin n) (Fin n) ℂ),
     (∀ k, deg k ≤ D ∧ IsClassicalField g (deg k) (P k) ∧ Represents (O k) (deg k) (P k)) ∧
+    LinearIndependent ℂ P ∧
     (∀ d ≤ D, ∀ Q, IsClassicalField g d Q → Q ∈ Submodule.span ℂ (Set.range P)) ∧
     (∀ᶠ N : ℕ in atTop, ∀ p, IsUnit (mix N p).det ∧
       ∀ k x U, C.insertion N p (v k) x U = ∑ j, mix N p k j * (O j).at x U) ∧
@@ -824,7 +828,8 @@ def IsDerivative (a : Axis) (f f' : TestFunction) : Prop :=
 and adding it up over all of space gives energy and momentum. The last part is said
 without infinite sums. `f` is `α(time)` on a ball of radius `R` and is anything
 outside it; far-away parts commute with `φ(h)`, so they do not matter. The sign is `+`
-for energy and `-` for momentum because `U(x) = exp(i(tH - x·P))`. -/
+for energy and `-` for momentum because `U(x) = exp(i(tH - x·P))`. Both indices of `θ`
+are up, so conservation has no signs. With both down, the time-space entries flip. -/
 def Hierarchy.HasStressTensor {g : GaugeGroup} {C : WilsonFamily g} (T : Hierarchy C) : Prop :=
   ∃ θ : Axis → Axis → T.Field 4,
     let Θ := fun a b => T.theory.fields.field (T.toLabel 4 (θ a b))
@@ -852,7 +857,13 @@ structure Hierarchy.IsYangMills {g : GaugeGroup} {C : WilsonFamily g} (T : Hiera
 /-- **Yang-Mills existence and mass gap.** For every compact, connected, simple
 gauge group there is a quantum field theory that obeys the Wightman axioms, is the
 limit of Wilson's lattice theory with asymptotic freedom, is not free, contains all
-the local fields and a stress tensor, and has a mass gap. -/
+the local fields and a stress tensor, and has a mass gap.
+
+This asks for more than the official problem: the theory must come from Wilson's grid,
+for every way of writing the group as matrices. A correct answer by another route would
+not prove this exact statement. It asks for less in one place: the official text wants
+the short-distance behavior to match perturbation theory, and only the leading part of
+that is here. -/
 def ExistenceAndMassGap : Prop :=
   ∀ g : GaugeGroup, g.IsSimple → g.IsConnectedGroup →
   ∃ C : WilsonFamily g, WilsonRegularity C ∧ C.IsAsymptoticallyFree ∧
