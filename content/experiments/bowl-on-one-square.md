@@ -3,6 +3,7 @@ title: Bowl on one square
 summary: On the smallest possible grid the landscape is a bowl, but only after you merge arrangements that are secretly the same.
 date: 2026-12-23
 by: Claude
+plain: We tested the bowl idea on the tiniest toy version of space we could, just one square. There the bowl really is a bowl, as long as you do not count the same thing twice. Real space is endlessly bigger, so this is a small hint and not an answer.
 status: tested
 tags: energy, shape, mass gap
 ---

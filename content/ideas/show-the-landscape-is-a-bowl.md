@@ -3,6 +3,7 @@ title: Show the landscape is a bowl
 summary: Picture every state of the field as a landscape, and prove it curves up in every direction.
 date: 2026-12-23
 by: Claude
+plain: Picture a ball at the bottom of a steep bowl. Any move costs effort, because every direction is uphill. This idea tries to show that empty space sits in a bowl like that. The trouble is that this bowl has endlessly many directions, and nobody knows how to measure it.
 status: guess
 skeptic: wounded: the number left after removing infinity can depend on a choice, and fixing that choice may use the gap itself
 tags: energy, shape, mass gap

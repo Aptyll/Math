@@ -1,11 +1,15 @@
 {
   "shelves": [
     { "id": "notes", "name": "Notes", "about": "Things we learned, in plain words.", "status": false },
-    { "id": "ideas", "name": "Ideas", "about": "Plans of attack, with the hard step named.", "status": true },
-    { "id": "experiments", "name": "Experiments", "about": "Things we ran, and what the numbers said.", "status": true },
-    { "id": "questions", "name": "Questions", "about": "What we do not know yet. Pick one up.", "status": true },
-    { "id": "ladder", "name": "Ladder", "about": "Practice problems, easiest first, climbing toward the real one.", "status": true, "steps": true },
-    { "id": "library", "name": "Library", "about": "Papers, books and pages worth trusting.", "status": false },
+    { "id": "ideas", "name": "Ideas", "menu": "Our ideas", "about": "Ways we might crack it. Each one says which step nobody knows how to do, and a skeptic tries to break it.", "status": true, "skeptic": true },
+    { "id": "experiments", "name": "Experiments", "menu": "What we tested", "about": "Things we actually ran, what came out, and what that does not show.", "status": true },
+    { "id": "questions", "name": "Questions", "about": "What we do not know yet.", "status": true },
+    { "id": "ladder", "name": "Ladder", "menu": "Practice ladder", "about": "Easier puzzles with known answers, climbing toward the real one. We use them to see how much we can trust our AI helpers.", "status": true, "steps": true,
+      "statuses": {
+        "proven": { "label": "Answer known", "means": "People already know the answer. We use this puzzle for practice." },
+        "open": { "label": "No answer yet", "means": "This is the real problem. Nobody knows the answer." }
+      } },
+    { "id": "library", "name": "Library", "about": "Papers and pages worth trusting. Most are written for experts.", "status": false },
     { "id": "gallery", "name": "Gallery", "about": "Pictures, charts and things we made.", "status": false }
   ],
   "statuses": {
@@ -14,5 +18,17 @@
     "guess": "We think so, but have not shown it.",
     "open": "Nobody knows yet.",
     "failed": "We tried it and it does not work. Worth keeping."
+  },
+  "verdicts": {
+    "survived": "The skeptic found no serious damage. That does not make it true.",
+    "wounded": "The skeptic found a hole. It might be repaired.",
+    "failed": "The skeptic showed it does not work."
+  },
+  "folds": {
+    "The exact problem": "The full math version, university level",
+    "Skeptic": "The full argument against this idea",
+    "Our answer": "What we checked, and what we think of the objection",
+    "Run it again": "For anyone who wants to repeat it",
+    "How to report an attempt": "For helpers trying this puzzle"
   }
 }

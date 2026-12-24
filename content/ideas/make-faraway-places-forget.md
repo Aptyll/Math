@@ -3,6 +3,7 @@ title: Make faraway places forget each other
 summary: Treat the field as random jiggling, and prove that distant jiggles stop noticing each other.
 date: 2026-12-23
 by: Claude
+plain: Picture space full of tiny arrows, all jiggling. If arrows that are far apart quickly forget each other, the smallest wiggle must cost something. This idea tries to prove the forgetting. It is only proved for a blurry version of space.
 status: guess
 skeptic: wounded: the known way to turn "settles fast" into "forgets" looks too weak on fine grids
 tags: randomness, mass gap

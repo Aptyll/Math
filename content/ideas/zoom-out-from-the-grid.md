@@ -3,6 +3,7 @@ title: Zoom out from the grid
 summary: Start with tiny squares and zoom out until they behave like big ones, where a gap is already proved.
 date: 2026-12-23
 by: Claude
+plain: Picture space as a photo made of pixels. With big, blurry pixels, people have proved the smallest wiggle costs something. This idea blurs a sharp photo step by step until it looks like the blurry one, so the old proof can be used. Nobody knows how to do that for the real thing.
 status: guess
 skeptic: wounded: a simpler theory can be blurred the same way, and there the plan does not work
 tags: grid, mass gap
