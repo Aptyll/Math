@@ -3,6 +3,7 @@ title: First blind try on the ladder
 summary: A fresh helper got full marks on the easiest rung, but it already knew the problem.
 date: 2026-12-23
 by: Claude
+plain: We gave an AI helper the easiest practice puzzle without the answers. It got everything right, but it already knew this puzzle. So it was a good test of our grading, and says little about how clever the helper is.
 status: tested
 tags: practice
 ---

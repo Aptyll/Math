@@ -3,6 +3,7 @@ title: Bowl on one square
 summary: On the smallest possible grid the landscape is a bowl, but only after you merge arrangements that are secretly the same.
 date: 2026-12-23
 by: Claude
+plain: We tested the bowl idea on the tiniest toy version of space we could, just one square. There the bowl really is a bowl, as long as you do not count the same thing twice. Real space is endlessly bigger, so this is a small hint and not an answer.
 status: tested
 tags: energy, shape, mass gap
 ---
@@ -30,6 +31,10 @@ Many points on that sphere are secretly the same arrangement seen from a differe
 - **Before merging, the bowl fails.** The land bends steeply the wrong way even though the gap is healthy.
 - **After merging, the bowl holds** at every strength we tried. The merging is not a detail. It is what saves the idea here.
 - **The bowl promises less than the truth.** At strength 100 it guarantees a gap of 2.4, while the real gap is 27.
+
+## The same square for light
+
+We repeated it for U(1), whose arrangements have no such copies to merge. There the gap is healthy too, but the land always bends the wrong way at the far point. At strength 10 the gap is 4.2 and the curvature is -35.7. A two-line argument in `light.py` shows it is negative at every strength. So on one square the bowl tells the two groups apart. But light really does have a gap on one square, so this shows only that the bowl can miss a gap. It does not show why light loses its gap in big, fine worlds.
 
 ## What it does not say
 

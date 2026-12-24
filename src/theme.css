@@ -1,0 +1,15 @@
+/* The look: one palette, called Graphite. Change colors, fonts and corners here. Layout lives in style.css. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap");
+:root{
+  color-scheme:dark;
+  --font:Geist,"Helvetica Neue",system-ui,sans-serif;
+  --round:10px;
+  --bg:#111214;      /* page */
+  --panel:#1a1c1f;   /* quiet panels */
+  --raised:#24262a;  /* buttons, pop-ups */
+  --line:#2e3136;    /* thin lines */
+  --glow:#5b6068;    /* the light, and mid tones in pictures */
+  --soft:#b4bac4;    /* quieter text */
+  --text:#d8dbe0;    /* long reading */
+  --bright:#f2f3f5;  /* titles, and the brightest thing in a picture */
+}

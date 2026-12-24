@@ -1,11 +1,33 @@
 {
-  "problem": "The forces that hold atoms together follow a rule called Yang-Mills. Computers and experiments suggest that even the smallest ripple in it costs a fixed amount of energy. Nobody has proved it. This notebook is where we try.",
-  "start": "the-problem-in-plain-words",
   "checked": "2026-12-23",
   "parts": [
-    { "name": "A real theory exists", "state": "Proof checked by a panel", "open": false, "entry": "where-the-problem-stands",
-      "says": "OpenAI submitted a computer-checked proof in October 2026, and a panel of leading physicists backed it in November. We found no journal review yet." },
-    { "name": "It has a mass gap", "state": "Open", "open": true, "entry": "what-a-mass-gap-is",
-      "says": "The panel says that proof does not show a gap, and gives no evidence for or against one. This is the part left to solve." }
+    {
+      "name": "In a blurry version of space",
+      "state": "Proven",
+      "open": false,
+      "entry": "strong-coupling-mass-gap",
+      "says": "If you pretend space is made of big squares, the smallest wiggle does cost something. This is proved for the main families of these forces."
+    },
+    {
+      "name": "The real theory makes sense",
+      "state": "Proof checked by a panel",
+      "open": false,
+      "entry": "where-the-problem-stands",
+      "says": "With no squares at all, does the math even hold together? OpenAI submitted a computer-checked proof in October 2026, and a panel of leading physicists backed it in November. We found no journal review yet."
+    },
+    {
+      "name": "The smallest wiggle in real space",
+      "state": "Open",
+      "open": true,
+      "entry": "does-the-gap-survive-shrinking",
+      "says": "This is the part still missing. The panel says the new proof gives no evidence for or against it."
+    }
+  ],
+  "tour": [
+    "the-problem-in-plain-words",
+    "what-a-mass-gap-is",
+    "where-the-problem-stands",
+    "show-the-landscape-is-a-bowl",
+    "how-the-ladder-works"
   ]
 }

@@ -1,8 +1,9 @@
 ---
 title: Show the landscape is a bowl
 summary: Picture every state of the field as a landscape, and prove it curves up in every direction.
-date: 2026-12-23
+date: 2026-12-24
 by: Claude
+plain: Picture a ball at the bottom of a steep bowl. Any move costs effort, because every direction is uphill. This idea tries to show that empty space sits in a bowl like that. The trouble is that this bowl has endlessly many directions, and nobody knows how to measure it.
 status: guess
 skeptic: wounded: the number left after removing infinity can depend on a choice, and fixing that choice may use the gap itself
 tags: energy, shape, mass gap
@@ -48,6 +49,19 @@ We agree, and we found the quoted words in the paper. The same paper also says t
 The skeptic raised a second worry: maybe a gap does not need a bowl at all, so the plan asks for too much. We tested that in [[bowl-on-one-square]]. The bowl does break if you forget that many arrangements are secretly the same. Once you merge them, it holds. So on this tiny toy the idea survives, though the gap it promises is much smaller than the real one.
 
 This is also the only one of our three ideas that already uses something special to Yang-Mills.
+
+## Impostor test
+
+Our own check, using the list in the [skeptic's brief](https://github.com/Aptyll/Math/blob/main/ideas/SKEPTIC.md). Not an independent review.
+
+**Result: the best of our three. It stops light. One world is unanswered.**
+
+- **Light:** step 2 fails. Light's landscape is flat, so the paper gets only "zero or more". On [[bowl-on-one-square|one square]] light's landscape even bends the wrong way.
+- **Five dimensions:** the paper says its method cannot be set up there, even roughly. So it does use the dimension.
+- **Extra fields:** the page does not say. Adding the balanced "N=4" set leaves the shape of the glue's own landscape alone, yet the gap is gone. So that shape cannot be the whole reason. The proof must also use how empty space spreads out, which is the part the paper leaves for later.
+- **Right place?** A warning. On one square, light fails the bowl test even though it has a gap there. So the bowl may be stopping light for the wrong reason.
+
+Stopping an impostor does not make an idea true. The skeptic's objection above still stands.
 
 ## Next step
 

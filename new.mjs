@@ -19,7 +19,7 @@ const bodies = {
   questions: '## The question\n\n## Why it matters\n\n## What is known\n\n## A first step\n',
 };
 const file = here(`content/${shelf.id}/${id}.md`);
-const lines = [`title: ${title}`, 'summary: ', `date: ${date}`, 'by: Claude', ...(shelf.steps ? ['step: '] : []), ...(shelf.status ? [`status: ${shelf.id === 'questions' ? 'open' : 'guess'}`] : []), 'tags: '];
+const lines = [`title: ${title}`, 'summary: ', `date: ${date}`, 'by: Claude', ...(['ideas', 'experiments'].includes(shelf.id) ? ['plain: '] : []), ...(shelf.steps ? ['step: '] : []), ...(shelf.status ? [`status: ${shelf.id === 'questions' ? 'open' : 'guess'}`] : []), 'tags: '];
 fs.mkdirSync(here(`content/${shelf.id}`), { recursive: true });
 fs.writeFileSync(file, `---\n${lines.join('\n')}\n---\n\n${bodies[shelf.id] || ''}`, { flag: 'wx' });
 console.log(`Made content/${shelf.id}/${id}.md. Fill in the summary, then run: npm run check`);
