@@ -16,6 +16,7 @@ Run them in that order. The raw data (23 MB) is not in the repo, but the random 
 |---|---|
 | `lattice.cpp` | The simulation: Wilson action, heatbath plus overrelaxation, smeared loop operators. Works in 2, 3 or 4 dimensions |
 | `analyze.py` | Variational method, cosh fits, jackknife errors. The recipe, and the one change made to it after seeing output, are at the top |
+| `run.py` | Prints every number on the page from `results/summary.json`, in a second. `run.out` is what it printed |
 | `test_lattice.py` | The checks |
 
 We compare with [Athenodorou and Teper, arXiv:1609.03873](https://arxiv.org/abs/1609.03873), Table A7 and Table B3.
