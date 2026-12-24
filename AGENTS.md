@@ -22,7 +22,7 @@ npm run build                            # makes dist/index.html
 | `notes` | Something learned |
 | `ideas` | A plan of attack. Name the hard step and how we could find out it is wrong |
 | `proofs` | A claim of ours with every step written out, in Markdown with `$math$`. It stays a `guess` until someone independent has checked it. A Lean version goes in `lean/proofs/<same-name>/`, and code that checks its numbers in `experiments/<same-name>/` |
-| `experiments` | The write-up of something that ran. Code and data go in `experiments/<same-name>/` with a README |
+| `experiments` | The write-up of something that ran. Code and data go in `experiments/<same-name>/`: see [experiments/README.md](experiments/README.md) |
 | `questions` | Something unknown, small enough to pick up |
 | `ladder` | A practice problem. `step` sets its place, easiest first. Answers live in `ladder-answers/`. Do not open them before trying |
 | `library` | One source. Open it before you add it, and say what it is good for |

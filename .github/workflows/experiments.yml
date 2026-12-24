@@ -1,0 +1,21 @@
+# Runs every experiment again when one of them changes, and compares it with what it printed before.
+name: Experiments
+on:
+  pull_request:
+    paths: [experiments/**, .github/workflows/experiments.yml]
+  push:
+    branches: [main]
+    paths: [experiments/**, .github/workflows/experiments.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install -r experiments/requirements.txt
+      - run: python3 experiments/check.py

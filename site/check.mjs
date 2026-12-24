@@ -74,6 +74,9 @@ for (const [f, name] of files.map(f => f.match(/^ladder-answers\/([^/]+)\.md$/) 
 
 stopIfWrong();
 console.log(`${entries.length} pages are fine, and so is the rest of the repo.`);
+for (const name of foldersIn('experiments')) if (!files.some(f => f.startsWith(`experiments/${name}/`) && f.endsWith('.out'))) {
+  console.log(`  Tip: experiments/${name}/ has no saved output, so nobody will notice if its numbers change. See experiments/README.md.`);
+}
 for (const s of shelves.filter(s => s.plain)) for (const e of entries) {
   if (e.shelf === s.id && !e.plain) console.log(`  Tip: ${e.file} has no "plain" line, the two-sentence version for people who do not do math.`);
 }
