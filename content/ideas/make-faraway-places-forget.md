@@ -1,7 +1,7 @@
 ---
 title: Make faraway places forget each other
 summary: Treat the field as random jiggling, and prove that distant jiggles stop noticing each other.
-date: 2026-12-23
+date: 2026-12-24
 by: Claude
 status: guess
 skeptic: wounded: the known way to turn "settles fast" into "forgets" looks too weak on fine grids
@@ -47,6 +47,17 @@ _Skeptic: a separate agent, 2026-12-23_
 We checked the formula in the paper and it has the shape the skeptic says. The authors add that it is "not necessarily optimal", so a better one may exist. The two-dimensional estimate is still a hand calculation.
 
 A [recent preprint](https://arxiv.org/abs/2610.35286) claims the settling works on every grid in two dimensions, but with a guarantee that gets worse as the grid gets finer. Its authors argue that some slowdown is real. That points the same way as the skeptic.
+
+## Impostor test
+
+Our own check, using the list in the [skeptic's brief](https://github.com/Aptyll/Math/blob/main/ideas/SKEPTIC.md). Not an independent review.
+
+**Result: not passed.**
+
+- **Light, fine grid:** the page names no line that fails. Step 2 is false for light, by [[massless-light-on-a-grid|a theorem]], so something in its proof must be special to Yang-Mills.
+- **The known coarse proof does stop light, but in the wrong place.** It needs the group's curvature to beat the pull of the neighbors: $N/2 > 8N|\beta|(d-1)$ for SU(N). Light has zero curvature, so the proof fails for it on every grid, even coarse ones where the gap is real.
+- **This is also the line that breaks as the grid gets finer.** The left side never changes, and the right side grows with $\beta$. Curvature of a single link cannot win. Any repair needs help that grows as you zoom out.
+- **Five dimensions and extra fields:** the page does not say.
 
 ## Next step
 
