@@ -44,6 +44,7 @@ tags: grid, mass gap
 - `link` (an https address) and `image` with `alt` are optional.
 - `skeptic` (optional) is the skeptic's one-line verdict on an idea, such as "wounded: step 2 needs a finite box". Every new idea should get one: [ideas/README.md](ideas/README.md) says how.
 - `step` (ladder only) is a whole number. Leave gaps (10, 20, 30) so rungs can be added between.
+- `plain` (ideas and experiments) is the version for someone who does no math: two or three short sentences, no symbols, no jargon. It shows in a box at the top. Never make it sound surer than the page.
 - `date` is when the content was last checked. Change it when you recheck.
 - Values are plain text on one line. Quotes and lists have no special meaning. Separate tags with commas.
 
@@ -51,8 +52,14 @@ In the text:
 
 - Link pages with `[[file-name]]` or `[[file-name|words to show]]`. File names are unique across all shelves, so do not rename one without fixing its links.
 - Write math as `$x$` or `$$x$$`.
-- Pictures go in `content/images/`. Show one with `![what it shows](images/name.png)`. Use PNG, JPEG, WebP or SVG under about 1 MB. Give SVGs a white background.
+- Pictures go in `content/images/`. Show one with `![what it shows](images/name.png)`. Use PNG, JPEG, WebP or SVG under about 1 MB. The site is dark with one gray palette (`src/theme.css`), so give charts a `#1a1c1f` background, `#f2f3f5` for the main line, `#b4bac4` for text and `#5b6068` for the rest. Tell lines apart by dashes and labels, not colors.
 - HTML is turned off on purpose.
+
+What readers see:
+
+- Most visitors do no math. Put the picture in words first and the hard parts last.
+- Some headings fold shut until clicked: The exact problem, Skeptic, Our answer, Impostor test, Run it again (the list is `folds` in `shelves.json`), and any heading that starts with `More:`. Put formulas and long arguments there. Never hide a caveat there that changes the main point.
+- Words in `content/notes/words-we-use.md` become tappable the first time a page uses them. Meet a new hard word? Add a line there: `- **Word, other name.** What it means.`
 
 ## Be honest about how sure we are
 
@@ -75,7 +82,7 @@ Write for a curious beginner. Start with a picture in words, then the exact vers
 
 ## When the big picture changes
 
-Update `content/status.json` (the front page) and `where-the-problem-stands` together.
+Update `content/status.json` (the front page: where things stand, and the order of the guided tour) and `where-the-problem-stands` together.
 
 ## Working at the same time as others
 
@@ -85,5 +92,5 @@ Update `content/status.json` (the front page) and `where-the-problem-stands` tog
 ## Change the site itself
 
 - New shelf: add one line to `shelves.json` and make the folder.
-- Looks: `src/style.css`. Behavior: `src/app.js`. Page frame: `src/page.html`.
+- Colors and fonts: `src/theme.css`. Layout: `src/style.css`. Behavior: `src/app.js`. Page frame: `src/page.html`.
 - Everything is built into one HTML file, so it opens anywhere, even with no server. If it ever passes about 10 MB, split pages into their own files.

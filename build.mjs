@@ -9,9 +9,9 @@ import katex from 'katex';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const at = (...p) => path.join(root, ...p);
 const read = (...p) => fs.readFileSync(at(...p), 'utf8');
-const { shelves, statuses } = JSON.parse(read('shelves.json'));
+const { shelves, statuses, verdicts, folds } = JSON.parse(read('shelves.json'));
 const errors = [];
-const KEYS = ['title', 'summary', 'date', 'by', 'status', 'tags', 'link', 'image', 'alt', 'skeptic', 'step'];
+const KEYS = ['title', 'summary', 'date', 'by', 'status', 'tags', 'link', 'image', 'alt', 'skeptic', 'step', 'plain'];
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 // Entries: front matter is plain `key: value` lines between two `---` lines.
@@ -19,7 +19,7 @@ function parse(file, shelf) {
   const fail = m => errors.push(`${file}: ${m}`);
   const id = path.basename(file, '.md');
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) fail('file name must be lowercase words joined by hyphens');
-  if (/^(shelf|comment)-|^(home|settings|sidebar|customize|upgrade|downloads)$/.test(id)) fail('this file name is reserved, pick another');
+  if (/^(shelf|comment)-|^(home|main|everything|settings|sidebar|customize|upgrade|downloads)$/.test(id)) fail('this file name is reserved, pick another');
   const m = read(file).replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) { fail('must start with a front matter block between --- lines'); return null; }
   const e = { id, shelf: shelf.id, file, body: m[2].trim() };
@@ -38,6 +38,7 @@ function parse(file, shelf) {
   if (e.step && !shelf.steps) fail(`"step" is only for ${shelves.filter(s => s.steps).map(s => s.id).join(', ')}`);
   if (e.status && !Object.hasOwn(statuses, e.status)) fail(`unknown status "${e.status}"`);
   if (e.link && !/^https:\/\//.test(e.link)) fail('"link" must start with https://');
+  if (e.skeptic && shelf.skeptic && !Object.hasOwn(verdicts, e.skeptic.split(':')[0].trim())) fail(`"skeptic" must start with ${Object.keys(verdicts).join(', ')}, then a colon`);
   if (e.image && !e.alt) fail('"image" needs an "alt" that says what the picture shows');
   e.tags = (e.tags || '').split(',').map(t => t.trim()).filter(Boolean);
   return e;
@@ -111,34 +112,115 @@ md.renderer.rules.image = (tokens, i, ...rest) => {
 md.renderer.rules.table_open = () => '<div class="scroll"><table>';
 md.renderer.rules.table_close = () => '</table></div>';
 
+// Headings named in "folds" (shelves.json), or starting with "More:", become sections that open on a click.
+const foldName = Object.fromEntries(Object.entries(folds).map(([k, v]) => [k.toLowerCase(), v]));
+function fold(tokens) {
+  const out = [];
+  let open = null;
+  const close = () => {
+    if (!open) return;
+    const inner = md.renderer.render(open.tokens, md.options, {});
+    const block = new tokens[0].constructor('html_block', '', 0);
+    const note = open.note || (inner.includes('<math') ? 'Has formulas' : '');
+    block.content = `<details class="more"><summary><h2>${esc(open.title)}</h2>${note ? `<span>${esc(note)}</span>` : ''}</summary>${inner}</details>`;
+    out.push(block);
+    open = null;
+  };
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type === 'heading_open' && t.level === 0 && Number(t.tag[1]) <= 2) {
+      close();
+      const title = tokens[i + 1].content.trim(), more = title.match(/^more:\s*(.+)$/i);
+      if (more || Object.hasOwn(foldName, title.toLowerCase())) {
+        open = { title: more ? more[1] : title, note: foldName[title.toLowerCase()], tokens: [] };
+        i += 2;
+        continue;
+      }
+    }
+    (open ? open.tokens : out).push(t);
+  }
+  close();
+  return out;
+}
+
+// The dictionary is the page notes/words-we-use.md, one "- **Word, other word.** Meaning" per line.
+const words = [];
+const dictionary = byId.get('words-we-use');
+for (const m of (dictionary?.body || '').matchAll(/^- \*\*([^*\n]+?)\.\*\* (.+)$/gm)) {
+  const names = m[1].split(',').map(w => w.trim()).filter(Boolean);
+  words.push({ names, text: m[2], page: m[2].match(/\[\[([^\]|]+)/)?.[1] });
+}
+// Marks the first use of each dictionary word on a page, so readers can tap it.
+function markWords(tokens, skip) {
+  const left = new Set(words.map((_, i) => i).filter(i => !skip(words[i])));
+  const all = words.flatMap((w, i) => w.names.map(n => [n, i])).sort((a, b) => b[0].length - a[0].length);
+  if (!all.length) return;
+  const safe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const find = new RegExp(`(?<![\\w-])(${all.map(([n]) => safe(n)).join('|')})(s?)(?![\\w-])`, 'gi');
+  const index = new Map(all.map(([n, i]) => [n.toLowerCase(), i]));
+  tokens.forEach((t, k) => {
+    if (t.type !== 'inline' || tokens[k - 1]?.type === 'heading_open') return;
+    let inLink = 0;
+    t.children = t.children.flatMap(c => {
+      if (c.type === 'link_open') inLink++;
+      if (c.type === 'link_close') inLink--;
+      if (c.type !== 'text' || inLink) return [c];
+      const out = [];
+      const add = (type, content) => { const n = new c.constructor(type, '', 0); n.content = content; out.push(n); };
+      let from = 0;
+      for (const m of c.content.matchAll(find)) {
+        const i = index.get(m[1].toLowerCase());
+        if (!left.delete(i)) continue;
+        add('text', c.content.slice(from, m.index));
+        add('html_inline', `<button type="button" class="word" data-w="${i}">${esc(m[0])}</button>`);
+        from = m.index + m[0].length;
+      }
+      if (!out.length) return [c];
+      add('text', c.content.slice(from));
+      return out;
+    });
+  });
+}
+
 for (const e of entries) e.back = new Set();
 for (const e of entries) {
   current = e;
   if (e.image) needImage(e.image);
-  try { e.html = md.render(e.body); } catch (err) { errors.push(`${e.file}: ${err.message}`); }
+  try {
+    const tokens = md.parse(e.body, {});
+    markWords(tokens, w => e === dictionary || w.page === e.id);
+    e.html = md.renderer.render(fold(tokens), md.options, {});
+    const seen = e.html.replace(/<details[\s\S]*?<\/details>/g, ' ').replace(/<annotation[\s\S]*?<\/annotation>/g, ' ').replace(/<[^>]+>/g, ' ');
+    e.minutes = Math.max(1, Math.round(seen.split(/\s+/).length / 200));
+  } catch (err) { errors.push(`${e.file}: ${err.message}`); }
 }
 
 const status = JSON.parse(read('content/status.json'));
+for (const id of status.tour) if (!byId.has(id)) errors.push(`content/status.json: tour stop "${id}" does not match any entry`);
 for (const s of status.parts) if (!byId.has(s.entry)) errors.push(`content/status.json: "${s.entry}" does not match any entry`);
+
+current = dictionary;
+const meanings = words.map(w => ({ word: w.names[0], html: md.renderInline(w.text) }));
 
 if (errors.length) {
   console.error(`${errors.length} problem(s):\n` + errors.map(e => `  ${e}`).join('\n'));
   process.exit(1);
 }
 console.log(`${entries.length} entries are fine.`);
+for (const e of entries) if (['ideas', 'experiments'].includes(e.shelf) && !e.plain) console.log(`  Tip: ${e.file} has no "plain" line, the two-sentence version for people who do not do math.`);
 if (process.argv.includes('--check')) process.exit(0);
 
 const data = {
-  shelves, statuses, status,
+  shelves, statuses, verdicts, status, words: meanings,
   entries: entries
     .map(({ body, back, ...e }) => ({ ...e, back: [...back], text: body.toLowerCase() }))
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)),
 };
 const parts = {
-  STYLE: read('src/style.css'),
+  STYLE: read('src/theme.css') + read('src/style.css'),
   SCRIPT: read('src/app.js'),
   DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
-  NAV: shelves.map(s => `<a href="#shelf-${s.id}">${esc(s.name)}</a>`).join(''),
+  NAV: `<a href="#${status.tour[0]}">Start here</a>${shelves.filter(s => s.menu).map(s => `<a href="#shelf-${s.id}">${esc(s.menu)}</a>`).join('')}<a href="#everything">Search and browse</a>`,
 };
 fs.rmSync(at('dist'), { recursive: true, force: true });
 fs.mkdirSync(at('dist'));
