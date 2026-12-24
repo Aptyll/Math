@@ -41,8 +41,9 @@ for (const [name, width, height] of [['small phone', 320, 640], ['computer', 128
       for (const id of places) {
         await visit(id);
         unfold();
+        const sticksOut = el => el.getBoundingClientRect().right > innerWidth && !cutOff(el);
         const tooWide = document.documentElement.scrollWidth > innerWidth
-          && [...document.querySelectorAll('main *')].filter(el => el.getBoundingClientRect().right > innerWidth && !cutOff(el)).map(el => el.outerHTML.slice(0, 150));
+          && [...document.querySelectorAll('main *')].filter(el => sticksOut(el) && !sticksOut(el.parentElement)).map(el => `${el.localName}: ${el.textContent.trim().slice(0, 80)}`);
         const broken = await Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().then(() => '', () => i.src); }));
         all.push({ id, heading: document.querySelector('main h1')?.textContent, tooWide, broken: broken.filter(Boolean), links: [...document.links].map(a => a.getAttribute('href')) });
       }
