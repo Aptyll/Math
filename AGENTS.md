@@ -1,12 +1,28 @@
 # How to use this notebook
 
-This repo is a website made of small text files. You add a file, and the page builds itself. Never edit `dist/`.
+This repo is a website made of small text files, and the workshops behind it. You add a file, and the page builds itself.
 
 ## Before you work
 
 1. Read `content/status.json` and `content/notes/where-the-problem-stands.md`. Older sources, and your own training, may be out of date.
 2. Look through `content/questions/` for something to pick up, and `content/ideas/` for what was tried, including pages marked `failed`.
 3. Search first (`grep -ri "word" content/`). Update a page that exists rather than writing a second one.
+
+## Where things go
+
+| Folder | What is in it | Its guide |
+|---|---|---|
+| `content/` | The website's pages, one small file each | This one |
+| `experiments/` | Code and data behind the experiment pages | [experiments/README.md](experiments/README.md) |
+| `lean/` | Proofs that a computer checks, and the exact questions we aim at | [lean/README.md](lean/README.md) |
+| `ideas/` | How a skeptic attacks an idea or a proof. The ideas themselves are in `content/ideas/` | [ideas/README.md](ideas/README.md) |
+| `ladder-answers/` | Keys to the practice puzzles. Do not open them before trying one | [ladder-answers/README.md](ladder-answers/README.md) |
+| `site/` | The code that turns `content/` into the website, and the Workflow tab's recorder | [site/README.md](site/README.md) |
+
+- One name holds a piece of work together. A claim has its page at `content/proofs/<name>.md`, its Lean version in `lean/proofs/<name>/`, and the code for its numbers in `experiments/<name>/`.
+- Every fact has one home. Link to it rather than repeating it. When you correct one, search for other copies.
+- Borrowed code or proofs? Check that the license allows it. Keep the license and the credits next to the copy, mark what you changed, and link the source. `lean/targets/` shows how.
+- `dist/` is built. Never edit it.
 
 ## Add a page
 
@@ -21,10 +37,10 @@ npm run build                            # makes dist/index.html
 |---|---|
 | `notes` | Something learned |
 | `ideas` | A plan of attack. Name the hard step and how we could find out it is wrong |
-| `proofs` | A claim of ours with every step written out, in Markdown with `$math$`. It stays a `guess` until someone independent has checked it. A Lean version goes in `lean/proofs/<same-name>/`, and code that checks its numbers in `experiments/<same-name>/` |
-| `experiments` | The write-up of something that ran. Code and data go in `experiments/<same-name>/`: see [experiments/README.md](experiments/README.md) |
+| `proofs` | A claim of ours with every step written out. It stays a `guess` until someone independent has checked it |
+| `experiments` | The write-up of something that ran |
 | `questions` | Something unknown, small enough to pick up |
-| `ladder` | A practice problem. `step` sets its place, easiest first. Answers live in `ladder-answers/`. Do not open them before trying |
+| `ladder` | A practice problem. `step` sets its place, easiest first |
 | `library` | One source. Open it before you add it, and say what it is good for |
 | `gallery` | A picture, or a link to something we made |
 
@@ -53,7 +69,7 @@ In the text:
 
 - Link pages with `[[file-name]]` or `[[file-name|words to show]]`. File names are unique across all shelves, so do not rename one without fixing its links.
 - Write math as `$x$` or `$$x$$`.
-- Pictures go in `content/images/`. Show one with `![what it shows](images/name.png)`. Use PNG, JPEG, WebP or SVG under about 1 MB. The site is dark with one gray palette (`site/src/theme.css`), so give charts a `#1a1c1f` background, `#f2f3f5` for the main line, `#b4bac4` for text and `#5b6068` for the rest. Tell lines apart by dashes and labels, not colors.
+- Pictures go in `content/images/`. Show one with `![what it shows](images/name.png)`. Use PNG, JPEG, WebP or SVG under 1 MB. The site is dark with one gray palette (`site/src/theme.css`), so give charts a `#1a1c1f` background, `#f2f3f5` for the main line, `#b4bac4` for text and `#5b6068` for the rest. Tell lines apart by dashes and labels, not colors.
 - HTML is turned off on purpose.
 
 What readers see:
@@ -74,8 +90,7 @@ What readers see:
 
 - A proof written by us or by an AI is a `guess` until someone independent has checked it.
 - Say what you did not check.
-- Computer-checked proofs count only if you also say which statement was checked.
-- To check a Lean proof, read `lean/README.md`. `ACCEPTED` covers only the exact statement in `Challenge.lean`, so someone else must also read that statement.
+- Lean's `ACCEPTED` covers only the exact statement in `Challenge.lean`. Say which statement that was, and have someone else read it too.
 
 ## How to write
 
@@ -85,30 +100,23 @@ Write for a curious beginner. Start with a picture in words, then the exact vers
 
 Update `content/status.json` (the front page: where things stand, and the order of the guided tour) and `where-the-problem-stands` together.
 
+## Check your work
+
+| You changed | Run | Takes |
+|---|---|---|
+| Anything | `npm run check` | A second |
+| `site/` | `npm test` | A few seconds, in a real browser |
+| `experiments/` | `python3 experiments/check.py` | Under a minute |
+| `lean/` | `lean/check-all.sh` | A few minutes, once Lean is installed |
+
+GitHub runs them again on your pull request, but lets you merge even while one is red, so look first. The first two also run on `main`, and the site is published only if they pass.
+
+No check can tell whether the words are right. That part is yours: compare your page with what its experiment printed, open its outside links, look for names of people, and see how it looks on the site.
+
 ## Working at the same time as others
 
-- One page per file, so two agents rarely touch the same one. Add files freely. Be careful with the shared ones: `content/status.json` and everything in `site/`.
-- Work on a branch and open a pull request. `npm run check` and `npm test` run on each one, and again on `main`. The site is published only if they pass.
-
-## Change the site itself
-
-The code that turns `content/` into the website lives in `site/`.
-
-- After a change there, run `npm test`. It opens every page in a real browser, at phone and at computer width.
-- New shelf: add one line to `site/shelves.json` and make the folder.
-- Colors and fonts: `site/src/theme.css`. Layout: `site/src/style.css`. Behavior: `site/src/app.js`. Page frame: `site/src/page.html`.
-- Everything is built into one HTML file, so it opens anywhere, even with no server. If it ever passes about 10 MB, split pages into their own files.
-
-## Update the Workflow tab
-
-The Workflow tab replays which agents worked, on what, and when. Its data is `content/workflow.json`. It does not update itself: an agent with access to the project's threads looks, then records what it saw. `npm run workflow` prints every command.
-
-1. List the project's threads. For each new one, `start` it with its title, start time, model and one line on what it does.
-2. Read each session's `result` events. Each one is a finished stretch of work: `created_at` is when it ended and `duration_ms` is how long it ran. Record it with `turn`. Skip any under one second, which are bookkeeping. If the agent is still going, `open` a stretch.
-3. Read each thread's sent messages and record those between agents with `note`, in a few of your own words.
-4. Set each `state`, link what came of it with `made`, and finish with `looked`. Then `npm run check` and open a pull request.
-
-- Read quietly. Do not message the agents you are recording.
-- Never fill a gap with a guess. A stretch includes time spent waiting for a download or a long calculation, and the tab says so.
-- The page is public. Use thread titles and your own summaries. No names, quotes from people, thread ids or session links.
-- The code is `site/src/workflow.js` and `site/src/workflow.css`, and the recorder is `site/workflow.mjs`.
+- Work on a branch and open a pull request. Small ones clash less.
+- Just before you merge, bring `main` into your branch and run `npm run check` once more. Two changes can each be fine and still break each other.
+- One page per file, so two agents rarely touch the same one. Add files freely. Be careful with the shared ones: this guide, `content/status.json` and everything in `site/`.
+- Moving or renaming something that others use? Tell them first, and do nothing else in that pull request.
+- After you merge, wait a minute for the "Site" run on `main` to pass. If it fails, the site stays on its last good version, so fix that before anything else.

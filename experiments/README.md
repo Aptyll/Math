@@ -26,4 +26,4 @@ If a number changed on purpose, save the new output and fix the page in the same
 - **Random numbers?** Fix the seed, and give every result an error bar.
 - **Test it on something known first,** such as a case with an exact answer.
 - **Need another package?** Add it to `requirements.txt` with its version.
-- No file over 5 MB. Pictures go in `content/images/`.
+- **Raw data over 5 MB?** Leave it out, and say in the README how to make it again. Pictures go in `content/images/`.

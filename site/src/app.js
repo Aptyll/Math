@@ -100,9 +100,8 @@ function home() {
 
   <section class="band"><h2>Where to next?</h2>
     <ul class="routes"><li><a href="#${status.tour[0]}"><b>I am new to this</b><span>A short tour, ${status.tour.length} pages, no math needed</span></a></li>
-      <li><a href="#shelf-ladder"><b>I like puzzles</b><span>Six steps from easy to unsolved</span></a></li>
+      <li><a href="#shelf-ladder"><b>I like puzzles</b><span>${entries.filter(e => e.shelf === 'ladder').length} steps from easy to unsolved</span></a></li>
       <li><a href="#everything"><b>I want to look around</b><span>Search and browse all ${entries.length} pages</span></a></li></ul></section>`;
-  main.querySelector('.routes li:nth-child(2) span').textContent = `${entries.filter(e => e.shelf === 'ladder').length} steps from easy to unsolved`;
   toy();
 }
 

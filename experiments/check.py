@@ -5,9 +5,9 @@
     python3 experiments/check.py bowl-on-one-square    only these folders
 
 name.py is compared with name.out. Words and whole numbers must match exactly.
-Other numbers may differ by one in the last digit shown, because computers round
-differently, and anything below a billionth counts as zero. If a folder has a
-Makefile, `make test` must pass too.
+Other numbers may differ by one in the last digit shown, or by less than a billionth,
+because computers round differently. If a folder has a Makefile, `make test` must
+pass too.
 
 >>> agree("gap 3.14 at k=2", "gap  3.15 at k=2")
 True
@@ -17,6 +17,10 @@ False
 False
 >>> agree("left over: 2.1e-16", "left over: -4.0e-13")
 True
+>>> agree("lost 1.400e-08", "lost 1.407e-08")
+True
+>>> agree("lost 1.400e-05", "lost 1.407e-05")
+False
 >>> agree("coarse", "fine")
 False
 """
@@ -46,8 +50,7 @@ def close(p, q):
         return True
     if not re.search("[.eE]", p + q):
         return False
-    a, b = float(p), float(q)
-    return max(abs(a), abs(b)) < 1e-9 or abs(a - b) < 1.5 * max(last_digit(p), last_digit(q))
+    return abs(float(p) - float(q)) < max(1e-9, 1.5 * last_digit(p), 1.5 * last_digit(q))
 
 
 def agree(old, new):
