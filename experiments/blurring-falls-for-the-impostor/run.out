@@ -1,0 +1,35 @@
+1. Where each world ends up
+  d=3 U(1)   B=0.5: ('coarse', 1); B=1: ('coarse', 2); B=2: ('coarse', 3); B=3: ('coarse', 4); B=4: ('coarse', 4); B=6: ('coarse', 5); B=10: ('coarse', 6); B=20: ('coarse', 7)
+  d=3 SU(2)  B=0.5: ('coarse', 1); B=1: ('coarse', 1); B=2: ('coarse', 2); B=3: ('coarse', 2); B=4: ('coarse', 3); B=6: ('coarse', 3); B=10: ('coarse', 4); B=20: ('coarse', 5)
+  d=4 U(1)   B=0.5: ('coarse', 1); B=1: ('coarse', 2); B=2: ('coarse', 5); B=3: ('coarse', 49); B=4: ('coarse', 1398); B=6: ('still fine', 2000); B=10: ('still fine', 2000); B=20: ('still fine', 2000)
+  d=4 SU(2)  B=0.5: ('coarse', 1); B=1: ('coarse', 2); B=2: ('coarse', 2); B=3: ('coarse', 3); B=4: ('coarse', 4); B=6: ('coarse', 6); B=10: ('coarse', 9); B=20: ('coarse', 19)
+  d=5 U(1)   B=0.5: ('coarse', 2); B=1: ('coarse', 3); B=2: ('fine', 7); B=3: ('fine', 6); B=4: ('fine', 6); B=6: ('fine', 5); B=10: ('fine', 4); B=20: ('fine', 3)
+  d=5 SU(2)  B=0.5: ('coarse', 1); B=1: ('coarse', 2); B=2: ('coarse', 3); B=3: ('fine', 11); B=4: ('fine', 7); B=6: ('fine', 6); B=10: ('fine', 5); B=20: ('fine', 4)
+2. Four dimensions: stiffness lost per doubling
+  U(1)   k=  1.0730  drop= 4.172e-01
+  U(1)   k=  1.9275  drop= 4.485e-02
+  U(1)   k=  2.9975  drop= 1.334e-03
+  U(1)   k=  3.9999  drop= 4.400e-05
+  U(1)   k=  5.0000  drop= 1.320e-06
+  U(1)   k=  6.0000  drop= 3.663e-08
+  U(1)   k=  8.0000  drop= 2.325e-11
+  U(1)   k= 10.0000  drop= 1.849e-12
+  U(1)   k= 15.0000  drop=-8.580e-13
+  U(1)   k= 20.0000  drop= 2.451e-12
+  U(1)   k= 30.0000  drop= 5.045e-13
+  U(1)   k= 40.0000  drop= 5.187e-13
+  SU(2)  k=  0.0000  drop= 1.642e-11
+  SU(2)  k=  0.0000  drop= 1.400e-08
+  SU(2)  k=  0.0079  drop= 7.866e-03
+  SU(2)  k=  0.4421  drop= 4.389e-01
+  SU(2)  k=  1.4749  drop= 1.104e+00
+  SU(2)  k=  2.5288  drop= 1.121e+00
+  SU(2)  k=  4.5782  drop= 1.062e+00
+  SU(2)  k=  6.6011  drop= 1.042e+00
+  SU(2)  k= 11.6267  drop= 1.023e+00
+  SU(2)  k= 16.6379  drop= 1.016e+00
+  SU(2)  k= 26.6482  drop= 1.010e+00
+  SU(2)  k= 36.6531  drop= 1.007e+00
+3. Five dimensions: where the two fates split
+  U(1)   B about 1.2653
+  SU(2)  B about 2.9083
