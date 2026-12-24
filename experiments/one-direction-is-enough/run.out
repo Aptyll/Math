@@ -1,0 +1,52 @@
+THE MARK
+  chain(z) = z at z = 0.023229
+  chain(z)/z^2 is 32.00 for tiny z and 43.05 at the mark
+  start at 0.0232: after 1, 2, 3, 4 doublings at most 2.3e-02, 2.3e-02, 2.3e-02, 2.2e-02
+  start at 0.02: after 1, 2, 3, 4 doublings at most 1.6e-02, 1.1e-02, 4.1e-03, 5.6e-04
+  start at 0.01: after 1, 2, 3, 4 doublings at most 3.6e-03, 4.3e-04, 6.1e-06, 1.2e-09
+  start at 0.001: after 1, 2, 3, 4 doublings at most 3.2e-05, 3.4e-08, 3.6e-14, 4.1e-26
+
+MADE-UP WORLDS
+  worlds tried: 5000
+  side doubling is an exact identity: yes
+  time doubling: the closest call used 100% of what the proof allows
+  whole chain:   the closest call used 1.6% of what the proof allows
+
+IMPOSTORS
+  light on fine grids: 1.943, which is 84 times the mark
+  SO(3) in a big box with a gap: log 8 = 2.08, which is 90 times the mark
+
+COARSE GRIDS: the loss of the box n x (2n)^3
+  n  beta  first term  simulated by others
+  2  1.2   0.020       0.021 +- 0.002
+  2  1.3   0.035       0.035 +- 0.001
+  2  1.3   0.035       0.040 +- 0.002
+  2  1.4   0.059       0.071 +- 0.003
+  3  1.6   0.007       0.011 +- 0.006
+  3  1.8   0.021       0.024 +- 0.006
+  3  1.9   0.035       0.055 +- 0.007
+  3  2.0   0.057       0.130 +- 0.010
+  n = 2: the first term passes 0.044 at beta = 1.34
+  n = 3: the first term passes 0.049 at beta = 1.97
+
+HOW BIG A BOX: a rough picture, not a measurement
+  one side, mark 0.0232: small box 0.93 fm (0.91 to 0.99 if the glueballs were 10% lighter or heavier)
+  one side, mark 0.0520: small box 0.87 fm (0.85 to 0.90 if the glueballs were 10% lighter or heavier)
+  one side, mark 0.0580: small box 0.86 fm (0.84 to 0.89 if the glueballs were 10% lighter or heavier)
+  all sides, mark 0.0125: small box 1.46 fm (1.46 to 1.47 if the glueballs were 10% lighter or heavier)
+  the same picture against our own first simulation of the all-sides number:
+    width 1.04 fm: picture 1.21, simulated 2.0 +- 0.3
+    width 1.22 fm: picture 0.22, simulated 0.5 +- 0.2
+    width 1.37 fm: picture 0.04, simulated 0.3 +- 0.2
+
+HOW MANY NUMBERS TO ADD UP OVER: the bigger box, (2n)^4 with 4 links per corner and 3 numbers per link
+  at beta = 2.2 the short side needs 4.4 squares, so 5
+  n = 2: 1024 links, 3072 numbers
+  n = 3: 5184 links, 15552 numbers
+  n = 5: 40000 links, 120000 numbers
+  with squares of 0.05 fm: n = 19, 25 million numbers
+  a rule known only up to an error eps per corner shifts the loss by at most 32 n^4 eps = 20000 eps for n = 5
+
+HOW EXACT THE CROSSING MUST BE
+  SU(2) squares shrink like exp(-2.692 beta), one factor e for every 0.3715 of beta
+  widest strip without zeros that this allows: pi / (2 x 2.692) = 0.584

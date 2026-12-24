@@ -26,7 +26,7 @@ It holds for Wilson's rule with any group and any fineness of the grid.
 
 ## Why it matters
 
-It turns a question about endless space into one number about one box. See [[the-missing-pieces]].
+It turns a question about endless space into one number about one box. See [[the-missing-pieces]]. Testing a single side of the box is enough, too: [[one-direction-is-enough]].
 
 **It is not a gap.** The "if" is the whole difficulty. Nobody has shown that $\Delta$ gets this small for any box once the squares are tiny. Our own first look is in [[one-box-one-number]].
 
