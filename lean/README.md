@@ -26,6 +26,8 @@ The solver must not edit `Challenge.lean` or `theorems.txt`. Copy
 
 The exit code is 0 for accepted, 1 for rejected, and 2 if the check could not run.
 
+The real questions to aim at are in `targets/`. See [targets/README.md](targets/README.md).
+
 ## Rules for agents
 
 1. `ACCEPTED` is needed before a page with a Lean proof says `proven`, and it is

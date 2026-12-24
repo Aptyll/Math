@@ -9,7 +9,7 @@ tags: mass gap, grid
 
 ## The question
 
-On a coarse grid the smallest ripple has a price. As the squares shrink to nothing, does that price stay above zero?
+On a coarse grid the smallest ripple has a price. As the squares shrink to nothing, does that price stay above zero? The strict wording is in [[the-exact-question]].
 
 ## Why it matters
 

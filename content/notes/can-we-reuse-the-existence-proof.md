@@ -23,6 +23,6 @@ What we found in the [working group's repository](https://github.com/yang-mills-
 
 **What we did not check.** We did not build it or run the proof through Lean. A text search is not a proof check. The group's notes say their runs passed, but on a Mac, without the strict sandbox meant for untrusted proofs.
 
-**If we use it later,** the smallest useful step is to read its public statement files (`ChallengeSpec.lean`, `PublicTheory.lean` and `PublicWilson.lean`) and write "this theory has a mass gap" in the same words. That gives us a precise target without importing the million lines. It is still a guess that those files are enough.
+**If we use it later,** the smallest useful step is to read its public statement files (`ChallengeSpec.lean`, `PublicTheory.lean` and `PublicWilson.lean`) and write "this theory has a mass gap" in the same words. That gives us a precise target without importing the million lines. We did this: see [[the-exact-question]].
 
 See also [[working-group-assessment]] and [[our-proof-checker]].

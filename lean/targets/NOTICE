@@ -1,0 +1,15 @@
+Parts of the two Challenge.lean files here are copied from the OpenAI Yang-Mills submission
+of October 2026 (https://github.com/yang-mills-group/YM), Apache License 2.0. Each file says
+which parts, and what we changed. The license text is in LICENSE-APACHE.
+
+The first lines of that submission's own NOTICE:
+
+Wilson Yang–Mills source distribution
+Project license: Apache License, Version 2.0 (see LICENSE).
+
+The public gauge, Wightman and OPE interfaces and portions of the proof adapters
+in PublicTheory.lean, ChallengeSpec.lean, PublicView.lean, WilsonBridge.lean and
+HierarchyBridge.lean adapt earlier challenge and solution sources at revision
+eea94292e31734d46498be7836d7e8fa50ca8cd2. Changes include the explicit
+Wilson limit, geometric Poincaré action, shared spectator hierarchy and the
+projection of the detailed construction.
