@@ -83,7 +83,10 @@ function workflow({ looked, threads, messages }, { main, esc, byId, still }) {
     box = { left: one.left - edge.left, wide: one.width };
     const tick = [5, 10, 15, 30, 60, 120, 240, 480].map(m => m * 60e3).find(d => (to - from) / d <= Math.max(3, one.width / 95)) || 86400e3;
     let marks = '';
-    for (let t = Math.ceil(from / tick) * tick; t < to; t += tick) marks += `<span style="left:${box.left + pct(t) / 100 * box.wide}px">${clock(t)}</span>`;
+    for (let t = Math.ceil(from / tick) * tick; t < to; t += tick) {
+      const x = box.left + pct(t) / 100 * box.wide, half = 36; // half a label. One that would stick out of the screen is left out
+      if (edge.left + x > half && edge.left + x + half < document.documentElement.clientWidth) marks += `<span style="left:${x}px">${clock(t)}</span>`;
+    }
     $('.ticks').innerHTML = marks;
     notes.setAttribute('viewBox', `0 0 ${edge.width} ${edge.height}`);
     notes.innerHTML = sent.map((m, i) => {
