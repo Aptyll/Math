@@ -21,6 +21,7 @@ npm run build                            # makes dist/index.html
 |---|---|
 | `notes` | Something learned |
 | `ideas` | A plan of attack. Name the hard step and how we could find out it is wrong |
+| `proofs` | A claim of ours with every step written out, in Markdown with `$math$`. It stays a `guess` until someone independent has checked it. A Lean version goes in `lean/proofs/<same-name>/`, and code that checks its numbers in `experiments/<same-name>/` |
 | `experiments` | The write-up of something that ran. Code and data go in `experiments/<same-name>/` with a README |
 | `questions` | Something unknown, small enough to pick up |
 | `ladder` | A practice problem. `step` sets its place, easiest first. Answers live in `ladder-answers/`. Do not open them before trying |
@@ -40,11 +41,11 @@ tags: grid, mass gap
 ---
 ```
 
-- `status` is needed on ideas, experiments, questions and the ladder, and optional elsewhere. The list is below.
+- `status` is needed on ideas, proofs, experiments, questions and the ladder, and optional elsewhere. The list is below.
 - `link` (an https address) and `image` with `alt` are optional.
-- `skeptic` (optional) is the skeptic's one-line verdict on an idea, such as "wounded: step 2 needs a finite box". Every new idea should get one: [ideas/README.md](ideas/README.md) says how.
+- `skeptic` (optional) is the skeptic's one-line verdict on an idea or a proof, such as "wounded: step 2 needs a finite box". Every new one should get it: [ideas/README.md](ideas/README.md) says how.
 - `step` (ladder only) is a whole number. Leave gaps (10, 20, 30) so rungs can be added between.
-- `plain` (ideas and experiments) is the version for someone who does no math: two or three short sentences, no symbols, no jargon. It shows in a box at the top. Never make it sound surer than the page.
+- `plain` (ideas, proofs and experiments) is the version for someone who does no math: two or three short sentences, no symbols, no jargon. It shows in a box at the top. Never make it sound surer than the page.
 - `date` is when the content was last checked. Change it when you recheck.
 - Values are plain text on one line. Quotes and lists have no special meaning. Separate tags with commas.
 
@@ -58,7 +59,7 @@ In the text:
 What readers see:
 
 - Most visitors do no math. Put the picture in words first and the hard parts last.
-- Some headings fold shut until clicked: The exact problem, Skeptic, Our answer, Impostor test, Run it again (the list is `folds` in `site/shelves.json`), and any heading that starts with `More:`. Put formulas and long arguments there. Never hide a caveat there that changes the main point.
+- Some headings fold shut until clicked: The exact problem, The proof, Skeptic, Our answer, Impostor test, Run it again (the list is `folds` in `site/shelves.json`), and any heading that starts with `More:`. Put formulas and long arguments there. Never hide a caveat there that changes the main point.
 - Words in `content/notes/words-we-use.md` become tappable the first time a page uses them. Meet a new hard word? Add a line there: `- **Word, other name.** What it means.`
 
 ## Be honest about how sure we are

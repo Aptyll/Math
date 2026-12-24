@@ -1,9 +1,18 @@
 {
   "shelves": [
     { "id": "notes", "name": "Notes", "about": "Things we learned, in plain words.", "status": false },
-    { "id": "ideas", "name": "Ideas", "menu": "Our ideas", "about": "Ways we might crack it. Each one says which step nobody knows how to do, and a skeptic tries to break it.", "status": true, "skeptic": true },
-    { "id": "experiments", "name": "Experiments", "menu": "What we tested", "about": "Things we actually ran, what came out, and what that does not show.", "status": true },
-    { "id": "questions", "name": "Questions", "about": "What we do not know yet.", "status": true },
+    { "id": "ideas", "name": "Ideas", "menu": "Our ideas", "about": "Ways we might crack it. Each one says which step nobody knows how to do, and a skeptic tries to break it.", "status": true, "skeptic": true, "plain": true,
+      "headings": ["The idea", "The hard step", "What would prove it wrong", "Skeptic", "Our answer", "Impostor test", "Next step"] },
+    { "id": "proofs", "name": "Proofs", "about": "Arguments we wrote out in full, step by step. The label says whether anyone has checked them.", "status": true, "skeptic": true, "plain": true,
+      "headings": ["The claim", "Why it matters", "The proof", "What was checked", "Skeptic", "Our answer", "Impostor test", "Next step"],
+      "statuses": {
+        "guess": { "means": "The whole argument is written down, but nobody independent has checked it yet." },
+        "failed": { "means": "One of its steps does not hold. We keep it so that nobody repeats it." }
+      } },
+    { "id": "experiments", "name": "Experiments", "menu": "What we tested", "about": "Things we actually ran, what came out, and what that does not show.", "status": true, "plain": true,
+      "headings": ["What we asked", "What we did", "What we got", "What this does not show", "Run it again"] },
+    { "id": "questions", "name": "Questions", "about": "What we do not know yet.", "status": true,
+      "headings": ["The question", "Why it matters", "What is known", "A first step"] },
     { "id": "ladder", "name": "Ladder", "menu": "Practice ladder", "about": "Easier puzzles with known answers, climbing toward the real one. We use them to see how much we can trust our AI helpers.", "status": true, "steps": true,
       "statuses": {
         "proven": { "label": "Answer known", "means": "People already know the answer. We use this puzzle for practice." },
@@ -26,6 +35,7 @@
   },
   "folds": {
     "The exact problem": "The full math version, university level",
+    "The proof": "Every step, university level",
     "Skeptic": "The full argument against this idea",
     "Our answer": "What we checked, and what we think of the objection",
     "Impostor test": "Would this idea also fool us about light?",
