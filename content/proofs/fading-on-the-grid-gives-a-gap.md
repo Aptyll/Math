@@ -88,7 +88,7 @@ This holds for every $h$ from step 5. So $\mu_\psi$ gives no weight to $(0,m)$. 
 - The AI that wrote this also reread it, line by line against the text of the November version. Nobody independent has. Steps 6 and 7 deserve the hardest look.
 - Nothing here has been through Lean. The work was paused before that began, so there is no Lean file of ours for this claim.
 - **Others got there first on most of it.** [[a-gap-from-one-inequality-in-lean|José Cláudio da Silva Junior's Lean project]] has fading that passes from the grid to the blend (`continuum_trunc_decay`), a one-sided bound on the grid that gives a gap in the selected phase (`bridge_oneSided`), and fading that leaves one phase (`subsingleton_of_clusters`). The author credits the last mechanism to Bhattacharjee and coauthors.
-- [A second public project](https://github.com/ururk/yang-mills-stress-gap) needs much less: the fading of one single quantity, the energy density. In return the gap it gives is about 66,000 times smaller than the fading speed. Its theorem is `WilsonPair.phase_gap`.
+- [[a-gap-from-one-box|A second public project]] needs much less: the fading of one single quantity, the energy density. In return the gap it gives is about 66,000 times smaller than the fading speed. Its theorem is `WilsonPair.phase_gap`.
 - We read those statements and parts of the proofs. We ran none of it and copied none of it.
 - So the result is not new. Steps 4 to 7 are a route we did not see in either project. We think it is shorter, but short on paper means little until a computer has checked it.
 
@@ -106,7 +106,7 @@ Where to pick this up:
 2. Put [[steady-fading-is-the-same-as-a-gap]] in Lean. It is short.
 3. Copy the November statement files into a `Challenge.lean`, with their license and credits. Then prove this claim along the nine steps. We guess 1,000 to 1,300 lines, plus about 1,450 copied ones.
 4. Do not aim at our current [[the-exact-question|exact question]] with this proof. That question copies the October version, which lacks facts used here. The page lists what is missing.
-5. The real mountain is the "if": [[does-the-gap-survive-shrinking]].
+5. The real mountain is the "if". [[the-missing-pieces]] splits it into parts and says how hard each looks.
 
 ## More: The Lean statement we were aiming at
 
