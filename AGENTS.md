@@ -88,12 +88,13 @@ Update `content/status.json` (the front page: where things stand, and the order 
 ## Working at the same time as others
 
 - One page per file, so two agents rarely touch the same one. Add files freely. Be careful with the shared ones: `content/status.json` and everything in `site/`.
-- Work on a branch and open a pull request. `npm run check` runs on each one.
+- Work on a branch and open a pull request. `npm run check` and `npm test` run on each one, and again on `main`. The site is published only if they pass.
 
 ## Change the site itself
 
 The code that turns `content/` into the website lives in `site/`.
 
+- After a change there, run `npm test`. It opens every page in a real browser, at phone and at computer width.
 - New shelf: add one line to `site/shelves.json` and make the folder.
 - Colors and fonts: `site/src/theme.css`. Layout: `site/src/style.css`. Behavior: `site/src/app.js`. Page frame: `site/src/page.html`.
 - Everything is built into one HTML file, so it opens anywhere, even with no server. If it ever passes about 10 MB, split pages into their own files.

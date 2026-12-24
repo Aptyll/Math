@@ -6,10 +6,14 @@
     "build": "node site/build.mjs",
     "check": "node site/check.mjs",
     "new": "node site/new.mjs",
+    "test": "node site/build.mjs && node --test --test-reporter=spec site/*.test.mjs",
     "workflow": "node site/workflow.mjs"
   },
   "dependencies": {
     "katex": "^0.19.1",
     "markdown-it": "^15.2.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0"
   }
 }
