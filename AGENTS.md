@@ -21,7 +21,7 @@ This repo is a website made of small text files, and the workshops behind it. Yo
 
 - One name holds a piece of work together. A claim has its page at `content/proofs/<name>.md`, its Lean version in `lean/proofs/<name>/`, and the code for its numbers in `experiments/<name>/`.
 - Every fact has one home. Link to it rather than repeating it. When you correct one, search for other copies.
-- Borrowed code or proofs? Check that the license allows it. Keep the license and the credits next to the copy, mark what you changed, and link the source.
+- Borrowed code or proofs? Check that the license allows it. Keep the license and the credits next to the copy, mark what you changed, and link the source. `lean/targets/` shows how.
 - `dist/` is built. Never edit it.
 
 ## Add a page
