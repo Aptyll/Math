@@ -1,0 +1,22 @@
+1. Covariance bound, every site talks to every other
+   systems drawn: 600
+   systems that meet the condition (alpha < 1): 528
+   largest alpha among them: 0.995
+   worst |covariance| / bound: 0.968   (the theorem says at most 1)
+   would the bound break with 1/8 in place of 1/4? yes
+   worst influence / tanh(mixed swing / 4): 1.000   (the theorem says at most 1)
+2. Fading with distance, rows of six sites, kappa = 0.5
+   rows drawn: 200
+   rows that meet the weighted condition (alpha_kappa < 1): 161
+   worst D[i, j] / (exp(-kappa d) / (1 - alpha_kappa)): 0.873   (at most 1)
+   worst weighted row sum of D times (1 - alpha_kappa): 0.990   (at most 1)
+   worst end-to-end |covariance| / bound: 0.0008   (at most 1)
+3. Tilting one law, 20000 random cases
+   worst distance / (swing of g / (4 mean of g)): 1.000   (at most 1)
+   worst distance / tanh(swing of log g / 4): 1.000   (at most 1)
+   the case built to reach the tanh bound: 1.000000   (exactly 1)
+4. Plain Wilson rule in four dimensions, 18 neighbors per link
+   18 tanh(beta) < 1 means beta < 0.0556
+   leading-order guess with the exact distance: beta < 0.1309
+   largest mixed swing of the trace in 20000 random tries: 7.09   (at most 8)
+   the case built to reach it: 8.000000   (exactly 8)
