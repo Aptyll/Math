@@ -1,0 +1,42 @@
+1. One SU(2) square: speed, the bound we prove, noise I, colour memory a, and I / speed (must stay below 1)
+   B=1    speed    3.13   proved    2.0   I    0.24   a 0.039   I/speed 0.077
+   B=2    speed    3.52   proved    2.0   I    0.87   a 0.134   I/speed 0.246
+   B=4    speed    4.88   proved    3.5   I    2.63   a 0.342   I/speed 0.540
+   B=8    speed    8.61   proved    7.5   I    6.55   a 0.590   I/speed 0.761
+   B=16   speed   16.54   proved   15.5   I   14.53   a 0.773   I/speed 0.878
+   B=32   speed   32.52   proved   31.5   I   30.51   a 0.881   I/speed 0.938
+   B=64   speed   64.51   proved   63.5   I   62.51   a 0.939   I/speed 0.969
+   B=128  speed  128.50   proved  127.5   I  126.50   a 0.969   I/speed 0.984
+
+2. Constant in the flat-world theorem, largest value on a fine list of B: 38.6
+
+3. The carrying identity, left side against right side
+   try 1: +0.2748 +- 0.0045   +0.2682 +- 0.0041   other squares untouched: True
+   try 2: -0.1119 +- 0.0051   -0.1154 +- 0.0053   other squares untouched: True
+   try 3: -0.0653 +- 0.0055   -0.0619 +- 0.0063   other squares untouched: True
+
+4. Light in the flat world: its speed is at most this
+   B=1   2.96e+00
+   B=2   1.33e+00
+   B=4   1.09e-01
+   B=6   4.84e-03
+   B=8   1.64e-04
+   B=10  4.79e-06
+   B=12  1.28e-07
+
+5. Sums of rectangles in a flat SU(2) box: smallest speed found (a guess of the truth from above)
+   B=4    box 16: 16.1
+   B=8    box 24: 17.7
+   B=16   box 32: 19.5
+   B=32   box 44: 17.9
+
+6. Settling time in sweeps, slowest square loop, and that time over B (flat) or B^2 (one direction more)
+   2D B=4    width 12: 0.51 +- 0.00   12.7 +- 0.1 percent   one square 0.6581, exact 0.6580
+   2D B=8    width 16: 0.61 +- 0.01   7.6 +- 0.1 percent   one square 0.8192, exact 0.8192
+   2D B=16   width 24: 1.06 +- 0.02   6.6 +- 0.1 percent   one square 0.9078, exact 0.9078
+   2D B=32   width 32: 2.22 +- 0.08   6.9 +- 0.3 percent   one square 0.9535, exact 0.9535
+   2D B=64   width 48: 4.44 +- 0.30   6.9 +- 0.5 percent   one square 0.9767, exact 0.9767
+   3D B=3    width 12: 0.77 +- 0.02   8.6 +- 0.2 percent
+   3D B=4.5  width 18: 1.49 +- 0.08   7.4 +- 0.4 percent
+   3D B=6    width 24: 2.56 +- 0.27   7.1 +- 0.8 percent
+   3D B=9    width 36: 7.10 +- 1.07   8.8 +- 1.3 percent
