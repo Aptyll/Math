@@ -82,7 +82,7 @@ function home() {
       <li><b>It has a prize.</b> It is one of seven problems that the Clay Mathematics Institute picked in 2000, with a million dollars for each.</li></ul></div></section>
 
   <section class="band"><h2>How close is anyone?</h2>
-    <ol class="path">${status.parts.map(p => `<li class="${p.open ? 'todo' : 'done'}"><h3>${esc(p.name)}</h3>${badge(p.open ? 'open' : 'proven', p.state)}<p>${esc(p.says)} <a href="#${esc(p.entry)}">Read more</a></p></li>`).join('')}</ol>
+    <ol class="path">${status.parts.map(p => `<li class="${p.open ? 'todo' : 'done'}"><h3>${esc(p.name)}</h3>${badge(p.mark || (p.open ? 'open' : 'proven'), p.state)}<p>${esc(p.says)} <a href="#${esc(p.entry)}">Read more</a></p></li>`).join('')}</ol>
     <p class="meta">Last checked ${day(status.checked)}</p></section>
 
   <section class="band"><h2>What we are trying</h2>
