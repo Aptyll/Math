@@ -22,6 +22,7 @@
 - **New rule for the repo:** add it to `check.mjs`, and plant a mistake for it in `check.test.mjs`. Say what is wrong, where, and what to do instead.
 - **Look:** calm and dark, with one gray palette. Labels differ by shape and word, never by color.
 - If the page ever passes about 10 MB, split the pages into their own files.
+- **Not there yet:** a place for a video or a moving 3D scene. Only `content/images/` is copied to the site. To add one, copy its folder in `build.mjs`, set its size limit in `check.mjs`, and open it in `browser.test.mjs`.
 
 `.github/workflows/site.yml` runs the checks on every pull request. On `main` it runs them again, and publishes only if they pass. To publish again by hand, run "Site" from the Actions tab on GitHub.
 

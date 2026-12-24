@@ -109,7 +109,9 @@ Update `content/status.json` (the front page: where things stand, and the order 
 | `experiments/` | `python3 experiments/check.py` | Under a minute |
 | `lean/` | `lean/check-all.sh` | A few minutes, once Lean is installed |
 
-GitHub runs them again on your pull request. The first two also run on `main`, and the site is published only if they pass.
+GitHub runs them again on your pull request, but lets you merge even while one is red, so look first. The first two also run on `main`, and the site is published only if they pass.
+
+No check can tell whether the words are right. That part is yours: compare your page with what its experiment printed, open its outside links, look for names of people, and see how it looks on the site.
 
 ## Working at the same time as others
 
