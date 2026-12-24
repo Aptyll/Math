@@ -11,6 +11,7 @@ lean/install.sh                      # once per machine, about 3.3 GB
 lean/install-mathlib.sh              # only for proofs that import Mathlib, about 8 GB
 lean/check.sh lean/examples/good_proof
 lean/test.sh                         # checks the checker
+lean/check-all.sh                    # that, our questions, and every proof of ours
 ```
 
 To check your own proof, make a folder `lean/proofs/<name>/` with three files:
@@ -26,6 +27,9 @@ The solver must not edit `Challenge.lean` or `theorems.txt`. Copy
 says in plain words what it proves, `content/proofs/<name>.md`.
 
 The exit code is 0 for accepted, 1 for rejected, and 2 if the check could not run.
+
+On `main`, every folder in `proofs/` must be accepted. GitHub runs `check-all.sh` on
+each pull request that changes something here. Keep unfinished proofs on your branch.
 
 The real questions to aim at are in `targets/`. See [targets/README.md](targets/README.md).
 

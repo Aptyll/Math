@@ -1,0 +1,21 @@
+# Checks every Lean proof when something in lean/ changes. Most of the time goes into fetching Lean and Mathlib.
+name: Lean
+on:
+  pull_request:
+    paths: [lean/**, '!**.md', .github/workflows/lean.yml]
+  push:
+    branches: [main]
+    paths: [lean/**, '!**.md', .github/workflows/lean.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 # so that the checker can build its sandbox
+      - run: sudo lean/install.sh
+      - run: sudo lean/install-mathlib.sh
+      - run: sudo lean/check-all.sh

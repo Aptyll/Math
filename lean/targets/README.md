@@ -9,11 +9,12 @@ Each folder holds one question in Lean. Read the plain version first:
 | `yang-mills-mass-gap` | `YangMills.existence_and_mass_gap` | For every compact simple group there is a theory with no grid, and it has a mass gap |
 
 Each file also names a second theorem. `weak_lattice_gap` is an easier first step.
-`every_theory_has_gap` is a stronger form. They are not judged by default. To aim at
-one, copy the folder and change `theorems.txt`.
+`every_theory_has_gap` is a stronger form. They are not judged by default.
 
-To try one, copy the folder, add `Solution.lean` (the same file with a real proof in
-place of `sorry`), and run `lean/check.sh` on it. Do not edit `Challenge.lean`.
+To try a question, copy its folder to `lean/proofs/<same-name>/`, add `Solution.lean` (the
+same file with a real proof in place of `sorry`), and run `lean/check.sh` on it. Do not
+edit `Challenge.lean` or `theorems.txt`: `lean/check-all.sh` compares them with the ones
+here. To aim at the second theorem, give the copy another name and change `theorems.txt`.
 
 `Sanity.lean` holds small proven facts about the definitions, so we know they are not
 empty or broken. Run them with `lean/targets/sanity.sh`.
