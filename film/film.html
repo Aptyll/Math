@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>How small can a ripple be?</title>
+<style>
+@font-face{font-family:Geist;font-weight:400;src:url(node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2)}
+@font-face{font-family:Geist;font-weight:500;src:url(node_modules/@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff2)}
+body{margin:0;background:#111214;display:grid;place-items:center;height:100vh}
+canvas{max-width:100vmin;max-height:100vmin}
+</style>
+<canvas id="film" width="1080" height="1080"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module" src="film.js"></script>
+</html>

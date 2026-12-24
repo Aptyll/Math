@@ -50,6 +50,7 @@ So most of the pieces below are work. One is a mystery, and it shows up twice.
 
 You do not have to cross the river to help. Each of these would be new, as far as we could find.
 
+- **Cross an easier river.** With two of the four directions stretched, an argument is written down and waits for a skeptic: [[a-gap-on-a-stretched-grid]].
 - **Finish 3 and 5.** Then the river would be the only thing left, written as one clean statement.
 - **Do 4a for real.** Bring the gate from "unimaginably weak" to a strength that a computer can simulate.
 - **Beat light by a hair.** In a world of light, the energy's echo fades like $1/s^8$. Show that the glue's echo fades even slightly faster. It is far short of a gap, but it is the smallest step that light cannot follow.
@@ -105,7 +106,7 @@ for arbitrarily large whole $n$.
 
 **Piece 4a.** See the doubling count in [[what-the-existence-proof-says]].
 
-**Piece 4b.** [[can-the-zoom-stall]] has the details, and why light gets stuck there.
+**Piece 4b.** [[can-the-zoom-stall]] has the details, and why light gets stuck there. [[why-the-arrow-trick-stops-at-glue]] says why the newest tool for arrows does not simply carry over.
 
 **Piece 5.** At each scale the total weight splits into (amount per block) times (number of blocks). In $\Delta$ those amounts cancel between the two boxes, up to effects of going once around the box. For fine scales those are tiny. So the sum should converge. Two things are missing. The written version's Theorem 19.1 leaves out a "field-independent constant not fixed by normalization", which is the amount we need. And its grid strength "may depend on both the cutoff and the period", while $\Delta$ needs one strength for two boxes.
 

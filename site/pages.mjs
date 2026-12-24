@@ -20,7 +20,7 @@ export function stopIfWrong() {
 
 // Addresses on the site that are not pages from content/. Every shelf has one too, #shelf-<id>.
 const places = ['home', 'main', 'everything', 'workflow'];
-const KEYS = ['title', 'summary', 'date', 'by', 'status', 'tags', 'link', 'image', 'alt', 'skeptic', 'step', 'plain'];
+const KEYS = ['title', 'summary', 'date', 'by', 'status', 'tags', 'link', 'image', 'alt', 'video', 'skeptic', 'step', 'plain'];
 // A page starts with plain `key: value` lines between two `---` lines. The rest is Markdown.
 function parse(file, shelf) {
   const fail = m => errors.push(`${file}: ${m}`);
@@ -47,6 +47,8 @@ function parse(file, shelf) {
   if (e.link && !/^https:\/\//.test(e.link)) fail('"link" must start with https://');
   if (e.skeptic && shelf.skeptic && !Object.hasOwn(verdicts, e.skeptic.split(':')[0].trim())) fail(`"skeptic" must start with ${Object.keys(verdicts).join(', ')}, then a colon`);
   if (e.image && !e.alt) fail('"image" needs an "alt" that says what the picture shows');
+  if (e.video && !(/^videos\/[\w-]+\.mp4$/.test(e.video) && fs.existsSync(at('content', e.video)))) fail(`no video at content/${e.video}; put an .mp4 in content/videos/ and write videos/<name>.mp4`);
+  if (e.video && !e.image) fail('"video" needs an "image" too, the still that shows before it plays');
   e.tags = (e.tags || '').split(',').map(t => t.trim()).filter(Boolean);
   return e;
 }
@@ -93,6 +95,7 @@ export const words = found.map(w => ({ word: w.names[0], html: render.line(w.tex
 
 export const status = JSON.parse(read('content/status.json'));
 for (const id of status.tour) if (!byId.has(id)) errors.push(`content/status.json: tour stop "${id}" does not match any page`);
+if (status.watch && !byId.get(status.watch)?.video) errors.push(`content/status.json: "watch" must name a page with a video, and "${status.watch}" is not one`);
 for (const s of status.parts) if (!byId.has(s.entry)) errors.push(`content/status.json: "${s.entry}" does not match any page`);
 
 // The Workflow tab: checks content/workflow.json, the record of which agents worked when.

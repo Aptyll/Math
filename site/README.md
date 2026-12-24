@@ -22,7 +22,8 @@
 - **New rule for the repo:** add it to `check.mjs`, and plant a mistake for it in `check.test.mjs`. Say what is wrong, where, and what to do instead.
 - **Look:** calm and dark, with one gray palette. Labels differ by shape and word, never by color.
 - If the page ever passes about 10 MB, split the pages into their own files.
-- **Not there yet:** a place for a video or a moving 3D scene. Only `content/images/` is copied to the site. To add one, copy its folder in `build.mjs`, set its size limit in `check.mjs`, and open it in `browser.test.mjs`.
+- **Video:** put the .mp4 in `content/videos/` (under 5 MB) and name it in a page's header as `video`, with an `image` as its cover. The front page shows the page that `watch` in `content/status.json` names. How ours was made: [film/README.md](../film/README.md).
+- **Not there yet:** a 3D scene that moves live on the page.
 
 `.github/workflows/site.yml` runs the checks on every pull request. On `main` it runs them again, and publishes only if they pass. To publish again by hand, run "Site" from the Actions tab on GitHub.
 
