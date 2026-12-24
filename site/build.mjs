@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import katex from 'katex';
 
-const root = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...p) => path.join(root, ...p);
 const read = (...p) => fs.readFileSync(at(...p), 'utf8');
-const { shelves, statuses, verdicts, folds } = JSON.parse(read('shelves.json'));
+const { shelves, statuses, verdicts, folds } = JSON.parse(read('site/shelves.json'));
 const errors = [];
 const KEYS = ['title', 'summary', 'date', 'by', 'status', 'tags', 'link', 'image', 'alt', 'skeptic', 'step', 'plain'];
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -112,7 +112,7 @@ md.renderer.rules.image = (tokens, i, ...rest) => {
 md.renderer.rules.table_open = () => '<div class="scroll"><table>';
 md.renderer.rules.table_close = () => '</table></div>';
 
-// Headings named in "folds" (shelves.json), or starting with "More:", become sections that open on a click.
+// Headings named in "folds" (site/shelves.json), or starting with "More:", become sections that open on a click.
 const foldName = Object.fromEntries(Object.entries(folds).map(([k, v]) => [k.toLowerCase(), v]));
 function fold(tokens) {
   const out = [];
@@ -217,13 +217,13 @@ const data = {
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)),
 };
 const parts = {
-  STYLE: read('src/theme.css') + read('src/style.css'),
-  SCRIPT: read('src/app.js'),
+  STYLE: read('site/src/theme.css') + read('site/src/style.css'),
+  SCRIPT: read('site/src/app.js'),
   DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
   NAV: `<a href="#${status.tour[0]}">Start here</a>${shelves.filter(s => s.menu).map(s => `<a href="#shelf-${s.id}">${esc(s.menu)}</a>`).join('')}<a href="#everything">Search and browse</a>`,
 };
 fs.rmSync(at('dist'), { recursive: true, force: true });
 fs.mkdirSync(at('dist'));
 fs.cpSync(at('content/images'), at('dist/images'), { recursive: true });
-fs.writeFileSync(at('dist/index.html'), read('src/page.html').replace(/\{\{(\w+)\}\}/g, (_, k) => parts[k]));
+fs.writeFileSync(at('dist/index.html'), read('site/src/page.html').replace(/\{\{(\w+)\}\}/g, (_, k) => parts[k]));
 console.log('Wrote dist/index.html');

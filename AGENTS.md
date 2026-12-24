@@ -52,13 +52,13 @@ In the text:
 
 - Link pages with `[[file-name]]` or `[[file-name|words to show]]`. File names are unique across all shelves, so do not rename one without fixing its links.
 - Write math as `$x$` or `$$x$$`.
-- Pictures go in `content/images/`. Show one with `![what it shows](images/name.png)`. Use PNG, JPEG, WebP or SVG under about 1 MB. The site is dark with one gray palette (`src/theme.css`), so give charts a `#1a1c1f` background, `#f2f3f5` for the main line, `#b4bac4` for text and `#5b6068` for the rest. Tell lines apart by dashes and labels, not colors.
+- Pictures go in `content/images/`. Show one with `![what it shows](images/name.png)`. Use PNG, JPEG, WebP or SVG under about 1 MB. The site is dark with one gray palette (`site/src/theme.css`), so give charts a `#1a1c1f` background, `#f2f3f5` for the main line, `#b4bac4` for text and `#5b6068` for the rest. Tell lines apart by dashes and labels, not colors.
 - HTML is turned off on purpose.
 
 What readers see:
 
 - Most visitors do no math. Put the picture in words first and the hard parts last.
-- Some headings fold shut until clicked: The exact problem, Skeptic, Our answer, Impostor test, Run it again (the list is `folds` in `shelves.json`), and any heading that starts with `More:`. Put formulas and long arguments there. Never hide a caveat there that changes the main point.
+- Some headings fold shut until clicked: The exact problem, Skeptic, Our answer, Impostor test, Run it again (the list is `folds` in `site/shelves.json`), and any heading that starts with `More:`. Put formulas and long arguments there. Never hide a caveat there that changes the main point.
 - Words in `content/notes/words-we-use.md` become tappable the first time a page uses them. Meet a new hard word? Add a line there: `- **Word, other name.** What it means.`
 
 ## Be honest about how sure we are
@@ -86,11 +86,13 @@ Update `content/status.json` (the front page: where things stand, and the order 
 
 ## Working at the same time as others
 
-- One page per file, so two agents rarely touch the same one. Add files freely. Be careful with `status.json`, `shelves.json`, `src/` and `build.mjs`.
+- One page per file, so two agents rarely touch the same one. Add files freely. Be careful with the shared ones: `content/status.json` and everything in `site/`.
 - Work on a branch and open a pull request. `npm run check` runs on each one.
 
 ## Change the site itself
 
-- New shelf: add one line to `shelves.json` and make the folder.
-- Colors and fonts: `src/theme.css`. Layout: `src/style.css`. Behavior: `src/app.js`. Page frame: `src/page.html`.
+The code that turns `content/` into the website lives in `site/`.
+
+- New shelf: add one line to `site/shelves.json` and make the folder.
+- Colors and fonts: `site/src/theme.css`. Layout: `site/src/style.css`. Behavior: `site/src/app.js`. Page frame: `site/src/page.html`.
 - Everything is built into one HTML file, so it opens anywhere, even with no server. If it ever passes about 10 MB, split pages into their own files.

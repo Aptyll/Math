@@ -2,8 +2,8 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const here = p => fileURLToPath(new URL(p, import.meta.url));
-const { shelves } = JSON.parse(fs.readFileSync(here('shelves.json'), 'utf8'));
+const here = p => fileURLToPath(new URL(`../${p}`, import.meta.url));
+const { shelves } = JSON.parse(fs.readFileSync(here('site/shelves.json'), 'utf8'));
 const [shelfId, title] = process.argv.slice(2);
 const shelf = shelves.find(s => s.id === shelfId);
 const id = (title || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s-]+/g, '-');
