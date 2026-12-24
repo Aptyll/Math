@@ -49,7 +49,7 @@ if (stills.length) {
   const total = Math.round(FPS * await pages[0].evaluate(() => film.LENGTH));
   const save = (name, crf) => ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', crf, '-aq-mode', '3',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', path.join(out, name)];
-  const ffmpeg = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', FPS, '-i', '-', ...save('film.mp4', 18), ...save('small.mp4', 23)],
+  const ffmpeg = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', FPS, '-i', '-', ...save('film.mp4', 18), ...save('small.mp4', 24)],
     { stdio: ['pipe', 'inherit', 'inherit'] });
   const finished = new Promise((ok, no) => ffmpeg.on('close', code => code ? no(new Error(`ffmpeg stopped with ${code}`)) : ok()));
   // Every page draws every fourth frame. They are written in order.
