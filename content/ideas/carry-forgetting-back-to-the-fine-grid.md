@@ -96,20 +96,40 @@ Proof. Since $\mathbb E[a]=\mathbb E[A]$ and $\mathbb E[b]=\mathbb E[B]$,
 
 $$\mathrm{Cov}(A,B)=\big(\mathbb E[AB]-\mathbb E[ab]\big)+\mathrm{Cov}(a,b).$$
 
-The first bracket is $\mathbb E[\mathrm{Cov}(A,B\mid V)]$. For the second, $\mathrm{Cov}(a,b)=\mathrm{Cov}(a',b')+\mathrm{Cov}(a-a',b)+\mathrm{Cov}(a',b-b')$. A covariance is at most the product of the two standard deviations. Here $\sigma(a-a')=\lVert a-a'\rVert_2$ because $a-a'$ has mean zero, and $\sigma(a')\le\sigma(a)$ because $a'=\mathbb E[a\mid\mathcal G_A]$ and averaging never raises the spread.
+The first bracket is $\mathbb E[\mathrm{Cov}(A,B\mid V)]$. For the second,
+
+$$\mathrm{Cov}(a,b)=\mathrm{Cov}(a',b')+\mathrm{Cov}(a-a',b)+\mathrm{Cov}(a',b-b').$$
+
+A covariance is at most the product of the two standard deviations. Here $\sigma(a-a')=\lVert a-a'\rVert_2$ because $a-a'$ has mean zero, and $\sigma(a')\le\sigma(a)$ because $a'=\mathbb E[a\mid\mathcal G_A]$ and averaging never raises the spread.
 
 **With rates.** Let $R$ be the distance between $A$ and $B$ on the unit grid. For $0<r<R/2$ let $\mathcal G_A$ and $\mathcal G_B$ be the information in $V$ within distance $r$ of $A$ and of $B$. Suppose there are numbers $K_A,K_B$, and rates $c_F,c_L,m>0$ and a constant $M$, such that for all such $r$:
 
-- (F) $\big\lvert\mathbb E[AB]-\mathbb E[ab]\big\rvert\le K_AK_B\,e^{-c_FR}$. This is fact 2.
-- (L) $\lVert a-a'\rVert_2\le K_A\,e^{-c_Lr}$ and $\sigma(a)\le K_A$, and the same for $B$. This is fact 3.
-- (M) $\lvert\mathrm{Cov}(F,G)\rvert\le M\,\sigma(F)\,\sigma(G)\,e^{-m(R-2r)}$ whenever $F$ uses only $\mathcal G_A$ and $G$ only $\mathcal G_B$. This is step 1.
+(F) Fact 2:
+
+$$\big\lvert\mathbb E[AB]-\mathbb E[ab]\big\rvert\le K_AK_B\,e^{-c_FR}.$$
+
+(L) Fact 3, and the same for $B$:
+
+$$\lVert a-a'\rVert_2\le K_A\,e^{-c_Lr},\qquad\sigma(a)\le K_A.$$
+
+(M) Step 1, whenever $F$ uses only $\mathcal G_A$ and $G$ only $\mathcal G_B$:
+
+$$\lvert\mathrm{Cov}(F,G)\rvert\le M\,\sigma(F)\,\sigma(G)\,e^{-m(R-2r)}.$$
 
 Then, choosing $r=\frac{m}{2m+c_L}R$,
 
 $$\lvert\mathrm{Cov}(A,B)\rvert\le(3+M)\,K_AK_B\,e^{-cR},\qquad c=\min\Big(c_F,\ \frac{m\,c_L}{2m+c_L}\Big).$$
 
-Proof. Put (F), (L) and (M) into the lemma, with $F=a'$ and $G=b'$. This gives $K_AK_B\big(e^{-c_FR}+M\,e^{-m(R-2r)}+2\,e^{-c_Lr}\big)$. With the stated $r$, both $m(R-2r)$ and $c_Lr$ equal $\frac{m\,c_L}{2m+c_L}R$.
+Proof. Put (F), (L) and (M) into the lemma, with $F=a'$ and $G=b'$. This gives
+
+$$K_AK_B\big(e^{-c_FR}+M\,e^{-m(R-2r)}+2\,e^{-c_Lr}\big).$$
+
+With the stated $r$, both $m(R-2r)$ and $c_Lr$ equal $\frac{m\,c_L}{2m+c_L}R$.
 
 When the unit grid forgets slowly, so that $m$ is much smaller than $c_L$, the rate $c$ is close to $m$. Nothing is lost that matters.
 
-**If step 1 comes in worst-case form.** Suppose instead that (M) reads $\lvert\mathrm{Cov}(F,G)\rvert\le M\,\sup\lvert F\rvert\,\sup\lvert G\rvert\,e^{-m(R-2r)}$, as the finish-line theorem would give. Then the same proof works for bounded $A$ and $B$, with $K_A\ge\sup\lvert A\rvert$, because $\lvert a'\rvert\le\sup\lvert A\rvert$.
+**If step 1 comes in worst-case form.** Suppose instead that (M) reads
+
+$$\lvert\mathrm{Cov}(F,G)\rvert\le M\,\sup\lvert F\rvert\,\sup\lvert G\rvert\,e^{-m(R-2r)},$$
+
+as the finish-line theorem would give. Then the same proof works for bounded $A$ and $B$, with $K_A\ge\sup\lvert A\rvert$, because $\lvert a'\rvert\le\sup\lvert A\rvert$. One caution, found by the skeptic of that theorem: its constant is not one fixed $M$. It grows with the number of links that $F$ and $G$ look at, so here like a power of $r$. That costs a little of the rate $c$, as little as one likes.
