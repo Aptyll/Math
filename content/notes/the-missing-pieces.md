@@ -39,7 +39,7 @@ So most of the pieces below are work. One is a mystery, and it shows up twice.
 | 2 | Forgetting on fine grids survives when the grid is gone | Hard work, mostly done | Written out by hand in [[fading-on-the-grid-gives-a-gap]]. Nobody independent has checked it |
 | 3 | Forgetting at the gate gives forgetting everywhere below it | Hard work | Half of it is inside the existence proof. The other half needs control of rare, wild spots |
 | 4a | Move the gate outward to where the glue is only fairly weak | Hard work, and a lot of it | The proof uses "some constant" where a real number is needed. Then come millions of doublings with no error allowed to pile up |
-| 4b | **Cross the river** | **New idea** | Every known tool depends on the glue being weak, or on it being strong |
+| 4b | **Cross the river** | **New idea** | Every known tool depends on the glue being weak, or on it being strong. We looked at letting [[can-a-computer-cross-the-middle\|a computer]] do it |
 | 4c | Land on the far side | Hard work | Coarse grids are understood for one plain rule. After zooming, the rule has endlessly many small extra terms |
 | 5 | The one-box number settles down as the squares shrink | Hard work | It is about tiny distances, the existence proof's home ground. But that proof throws away the very number we need |
 | 6 | **The one-box number gets small for some box** | **New idea** | This is the river again, seen from the side |
