@@ -31,7 +31,7 @@ def main():
     zero, err = line[1], cov[1, 1] ** 0.5
     pub, dpub = s["published_continuum"]
     print(f"\nsquares of size zero: {zero:.2f} +- {err:.2f} (chi-squared {chi2:.1f} for {len(x) - 2} degrees of freedom)")
-    print(f"published: {pub:.3f} +- {dpub:.3f}, so we are {100 * (zero / pub - 1):.0f}% high, or {(zero - pub) / np.hypot(err, dpub):.1f} error bars")
+    print(f"published: {pub:.4f} +- {dpub:.4f}, so we are {100 * (zero / pub - 1):.0f}% high, or {(zero - pub) / np.hypot(err, dpub):.1f} error bars")
 
     print("\nbox width at beta 6, gap per square")
     for r in s["runs"]:
