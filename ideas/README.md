@@ -8,6 +8,7 @@ How an idea gets written down, attacked and kept. The ideas themselves are pages
 2. **Write it down** with `npm run new -- ideas "A few plain words"`. Keep it under a page, with these headings:
    - **The idea:** the plan, and the one claim it stands on.
    - **The hard step:** what nobody has shown.
+   - **The line that stops light:** the step that is false for U(1) on fine grids in four dimensions, where there is no gap. The [impostor test](SKEPTIC.md#the-impostor-test) has three more worlds to try. If you can't name the step, say so.
    - **What would prove it wrong:** things we could really find or compute. If you can't name one, it isn't ready.
    - **Skeptic** and **Our answer:** filled in below.
    - **Next step:** the smallest piece of work that could kill or strengthen it.
