@@ -35,8 +35,8 @@ So most of the pieces below are work. One is a mystery, and it shows up twice.
 
 | | Piece | How hard it looks | Why we think so |
 |---|---|---|---|
-| 1 | Fast forgetting means a gap | Known | A few lines of textbook math |
-| 2 | Forgetting on fine grids survives when the grid is gone | Hard work, on the easy side | The existence proof already controls the limit. One must check that the constants do not grow |
+| 1 | Fast forgetting means a gap | Known | Textbook math. Written out in [[steady-fading-is-the-same-as-a-gap]] |
+| 2 | Forgetting on fine grids survives when the grid is gone | Hard work, mostly done | Written out by hand in [[fading-on-the-grid-gives-a-gap]]. Nobody independent has checked it |
 | 3 | Forgetting at the gate gives forgetting everywhere below it | Hard work | Half of it is inside the existence proof. The other half needs control of rare, wild spots |
 | 4a | Move the gate outward to where the glue is only fairly weak | Hard work, and a lot of it | The proof uses "some constant" where a real number is needed. Then come millions of doublings with no error allowed to pile up |
 | 4b | **Cross the river** | **New idea** | Every known tool depends on the glue being weak, or on it being strong |
@@ -58,7 +58,7 @@ You do not have to cross the river to help. Each of these would be new, as far a
 
 - The labels are our judgment, not facts. "New idea" means that *we* found no method. One may exist.
 - "Hard work" can hide a trap. Piece 3 worries us most, because rare wild spots have sunk earlier attempts at this kind of thing.
-- Only pieces 5, 6 and the echo road have a written reduction that a computer is said to have checked, in [[a-gap-from-one-box|someone else's project]]. We read it and did not run it.
+- Two other projects say that a computer checked some of the links. [[a-gap-from-one-box|One]] goes from pieces 5 and 6, and from the echo road, to a gap. [[a-gap-from-one-inequality-in-lean|The other]] covers close relatives of pieces 1 and 2. We did not run either one.
 
 ## Where to pick this up
 

@@ -15,4 +15,4 @@ tags: mass gap, lean, existence
 
 It also has a version for groups that rest in several equal states (`Cluster.md`). Every one of these conditions is still open, and the project says so.
 
-**Good to know:** it was written with an AI coding tool. We found no outside review, and no license file, so link to it and do not copy from it. We read the version from 15 December 2026 and did not run it. Our own shorter write-up of the first item is [[one-good-box-makes-bigger-boxes-good]].
+**Good to know:** it was written with an AI coding tool. We found no outside review, and no license file, so link to it and do not copy from it. We read the version from 15 December 2026 and did not run it. Our own shorter write-up of the first item is [[one-good-box-makes-bigger-boxes-good]]. A separate project, [[a-gap-from-one-inequality-in-lean]], starts from its own inequality about a box.
