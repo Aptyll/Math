@@ -1,7 +1,7 @@
 ---
 title: Can we reuse the existence proof?
 summary: Yes, it is public and free to build on, but it is huge and it does not contain a mass gap.
-date: 2026-12-23
+date: 2026-12-24
 by: Claude
 tags: existence, lean, tools
 ---
@@ -24,5 +24,7 @@ What we found in the [working group's repository](https://github.com/yang-mills-
 **What we did not check.** We did not build it or run the proof through Lean. A text search is not a proof check. The group's notes say their runs passed, but on a Mac, without the strict sandbox meant for untrusted proofs.
 
 **If we use it later,** the smallest useful step is to read its public statement files (`ChallengeSpec.lean`, `PublicTheory.lean` and `PublicWilson.lean`) and write "this theory has a mass gap" in the same words. That gives us a precise target without importing the million lines. We did this: see [[the-exact-question]].
+
+**What it says, in detail:** [[what-the-existence-proof-says]]. There is also a [written version](https://github.com/yang-mills-group/OpenAI-informal-20261115) of 1,147 pages, and a [newer Lean release](https://github.com/yang-mills-group/OpenAI-YM-20261104) from November.
 
 See also [[working-group-assessment]] and [[our-proof-checker]].

@@ -33,6 +33,8 @@ These are suggestions, not results. No skeptic has attacked them yet, and the wo
 
 **Helps:** [[make-faraway-places-forget]], and the zoom.
 
+**One exact version** has since been written down, with a first measurement: [[one-good-box-makes-bigger-boxes-good]] and [[one-box-one-number]].
+
 ## 3. Treat the force as light plus a little extra
 
 **The join:** this autumn brought claimed proofs for a simpler cousin, spinning arrows on a flat sheet. [One of them](https://arxiv.org/abs/2611.04908) freezes one part of the arrow. What is left behaves like the light-like case, and the frozen part spoils its long memory. Could we split SU(2) into a light part and the rest?
