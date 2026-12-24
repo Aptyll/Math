@@ -19,6 +19,8 @@ A yes, with proof, is the missing half of the prize.
 
 It is [[strong-coupling-mass-gap|proved on coarse grids]]. The new existence proof [[working-group-assessment|does not settle it]].
 
+One shared fading speed, for all grids and all boxes, would be enough. [[fading-on-the-grid-gives-a-gap]] writes out why. That page is a guess: nobody independent has checked it.
+
 ## A first step
 
 *Done for one coarse-grid proof:* in [[strong-coupling-mass-gap]] the line that breaks is the balance between the group's curvature, which is fixed, and the pull of the neighbors, which grows as the grid gets finer. See the impostor test in [[make-faraway-places-forget]].
