@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "parts": [
     {
       "name": "In a blurry version of space",
@@ -21,7 +21,7 @@
       "state": "Open",
       "open": true,
       "entry": "does-the-gap-survive-shrinking",
-      "says": "This is the part still missing. The panel says the new proof gives no evidence for or against it."
+      "says": "This is the part still missing. The panel says the new proof gives no evidence for or against it. An outside project says it comes down to one test on two boxes of grid. Nobody can pass that test yet."
     }
   ],
   "watch": "how-small-can-a-ripple-be",

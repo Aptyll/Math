@@ -37,3 +37,5 @@ State the claim for an exact blurring step, not the simplified one. Then say whi
 Or aim at a finish line without blurring: show that one number about one box gets small, as in [[one-good-box-makes-bigger-boxes-good]].
 
 Two threads were left loose when work paused on 2026-12-24. The stretched grid has five next steps at the end of its page. The arrow trick needs the three repairs listed on its page.
+
+The same finish line, written as an exact handover and attacked by a skeptic, is hypothesis X in [[the-chain-to-a-mass-gap]].

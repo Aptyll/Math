@@ -14,6 +14,7 @@ Many books and web pages say both halves are open. For the first half, that is o
 | A real theory with no grid | Computer-checked proof, October 2026. A panel agreed in November, but does not fully understand it yet | [[working-group-assessment]] |
 | Only one such theory | Open | [[working-group-assessment]] |
 | The gap survives with no grid | Open | [[status-summary-november-2026]] |
+| The gap, if one box passes a test | An outside project proved the "if" in Lean, December 2026. The test itself is open. We did not rerun their check | [[a-gap-from-one-box]] |
 
 ## What to be careful about
 

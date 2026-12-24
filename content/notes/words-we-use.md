@@ -34,3 +34,6 @@ On other pages, these words have a dotted line under them. Tap one to see its me
 - **Torus.** A box whose opposite walls are glued together, so it has no edges.
 - **Asymptotic freedom.** The closer you look, the weaker the force gets, at a speed that can be worked out exactly.
 - **Lean.** A computer program that checks every step of a proof. See [[our-proof-checker]].
+- **Weight of a box, partition function.** One number for a whole box of grid. It adds up everything the field can do there, counting likely things more.
+- **Box test.** Weigh a box and a box twice as wide. If sixteen small weights match the big one almost exactly, far apart places have forgotten each other. See [[one-good-box-makes-bigger-boxes-good]].
+- **Patch gas, polymer gas.** A way to write the weight of a box as a sum over rare connected patches of grid. It is thin when big patches are very rare.
