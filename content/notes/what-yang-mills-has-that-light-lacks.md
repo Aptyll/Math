@@ -17,7 +17,7 @@ This page says what the guard can look for. The short checklist is in the [skept
 Light's group is U(1), the hands of a clock. In four dimensions, on a grid:
 
 - Coarse squares: there is a gap, just as for Yang-Mills.
-- Fine squares: **there is no gap.** This is a theorem from 1982, not only a belief. See [[massless-light-on-a-grid]].
+- Fine squares: **there is no gap.** This is a theorem from 1982 for one version of the grid rule, called Villain. For the more common Wilson rule, experts expect the same. See [[massless-light-on-a-grid]].
 
 ## Five differences
 
@@ -41,7 +41,7 @@ No single one is known to be enough. "Not enough" means there is another world w
 
 | | World | What happens there | How sure | Which mistake it catches |
 |---|---|---|---|---|
-| A | Light, 4 dimensions, fine grid | No gap | Theorem | Never using that order matters |
+| A | Light, 4 dimensions, fine grid | No gap | Theorem for the Villain rule | Never using that order matters |
 | B | Yang-Mills in 5 dimensions, fine grid | The force lets go of charges, and it looks light-like | [Computer evidence](https://arxiv.org/pdf/1110.4210) | Never using four dimensions |
 | C | Yang-Mills plus a perfectly balanced set of extra fields ("N=4") | No scale at all, so no gap | Standard physics. [Force never changes, to all orders](https://arxiv.org/abs/hep-th/0605164) | Using only that order matters |
 | D | Yang-Mills plus many kinds of massless quark | The force grows, then stalls. No gap | Standard physics, [in a window of quark numbers](https://arxiv.org/pdf/1102.4066) | Using only that the force grows at first |

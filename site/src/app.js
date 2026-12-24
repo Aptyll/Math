@@ -1,5 +1,5 @@
 {
-const { shelves, statuses, verdicts, status, words, entries } = JSON.parse(document.getElementById('data').textContent);
+const { shelves, statuses, verdicts, status, flow, words, entries } = JSON.parse(document.getElementById('data').textContent);
 const main = document.getElementById('main');
 const byId = new Map(entries.map(e => [e.id, e]));
 const shelfOf = id => shelves.find(s => s.id === id);
@@ -57,6 +57,7 @@ const pictures = {
 
 function home() {
   const ideas = entries.filter(e => e.shelf === 'ideas');
+  const proofs = entries.filter(e => e.shelf === 'proofs').slice(0, 3);
   const tests = entries.filter(e => e.shelf === 'experiments').slice(0, 3);
   const used = Object.keys(statuses);
   main.innerHTML = `
@@ -86,8 +87,10 @@ function home() {
     <p class="meta">Last checked ${day(status.checked)}</p></section>
 
   <section class="band"><h2>What we are trying</h2>
-    <p class="intro">These are ideas, not answers. A separate AI plays the skeptic and tries to break each one.</p>${list(ideas.slice(0, 4))}
+    <p class="intro">These are ideas, not answers. A second AI of the same kind plays the skeptic and tries to break each one. It can share the first one's blind spots.</p>${list(ideas.slice(0, 4))}
     <p><a class="go" href="#shelf-ideas">See all our ideas</a></p></section>
+
+  ${proofs.length ? `<section class="band"><h2>What we have tried to prove</h2><p class="intro">Full arguments, written out step by step. Look at the label before you believe one.</p>${list(proofs)}<p><a class="go" href="#shelf-proofs">See all our proof attempts</a></p></section>` : ''}
 
   ${tests.length ? `<section class="band"><h2>What we have tested</h2>${list(tests)}<p><a class="go" href="#shelf-experiments">See all our tests</a></p></section>` : ''}
 
@@ -193,7 +196,7 @@ function everything() {
   const show = () => {
     const ask = box.value.toLowerCase().split(/\s+/).filter(Boolean);
     if (!ask.length) {
-      hits.innerHTML = `<ul class="list">${shelves.map(s => `<li><a href="#shelf-${s.id}"><b>${esc(s.name)}</b><span>${inShelf(s).length} ${inShelf(s).length === 1 ? 'page' : 'pages'}</span><span class="sum">${esc(s.about)}</span></a></li>`).join('')}</ul>`;
+      hits.innerHTML = `<ul class="list">${shelves.filter(s => inShelf(s).length).map(s => `<li><a href="#shelf-${s.id}"><b>${esc(s.name)}</b><span>${inShelf(s).length} ${inShelf(s).length === 1 ? 'page' : 'pages'}</span><span class="sum">${esc(s.about)}</span></a></li>`).join('')}</ul>`;
       return;
     }
     const found = entries.map(e => {
@@ -223,13 +226,13 @@ addEventListener('scroll', () => meaning.matches(':popover-open') && meaning.hid
 function route(moved) {
   const id = location.hash.slice(1);
   if (id === 'main') return;
-  const s = shelves.find(s => `shelf-${s.id}` === id), e = byId.get(id), all = id === 'everything';
+  const s = shelves.find(s => `shelf-${s.id}` === id), e = byId.get(id), all = id === 'everything', agents = id === 'workflow';
   cancelAnimationFrame(frame);
   if (meaning.matches(':popover-open')) meaning.hidePopover();
-  if (s) shelf(s); else if (e) entry(e); else if (all) everything(); else home();
-  const here = e && status.tour.includes(e.id) ? `#${status.tour[0]}` : all ? '#everything' : `#shelf-${(s || e && shelfOf(e.shelf) || {}).id}`;
+  if (s) shelf(s); else if (e) entry(e); else if (all) everything(); else if (agents) workflow(flow, { main, esc, byId, still }); else home();
+  const here = e && status.tour.includes(e.id) ? `#${status.tour[0]}` : all || agents ? `#${id}` : `#shelf-${(s || e && shelfOf(e.shelf) || {}).id}`;
   for (const a of document.querySelectorAll('nav a')) if (a.hash === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-  document.title = s ? `${s.menu || s.name}, Yang-Mills notebook` : e ? e.title : 'Yang-Mills notebook';
+  document.title = s ? `${s.menu || s.name}, Yang-Mills notebook` : e ? e.title : agents ? 'Workflow, Yang-Mills notebook' : 'Yang-Mills notebook';
   if (moved === true) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', () => route(true));

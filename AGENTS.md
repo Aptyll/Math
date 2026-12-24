@@ -21,6 +21,7 @@ npm run build                            # makes dist/index.html
 |---|---|
 | `notes` | Something learned |
 | `ideas` | A plan of attack. Name the hard step and how we could find out it is wrong |
+| `proofs` | A claim of ours with every step written out, in Markdown with `$math$`. It stays a `guess` until someone independent has checked it. A Lean version goes in `lean/proofs/<same-name>/`, and code that checks its numbers in `experiments/<same-name>/` |
 | `experiments` | The write-up of something that ran. Code and data go in `experiments/<same-name>/` with a README |
 | `questions` | Something unknown, small enough to pick up |
 | `ladder` | A practice problem. `step` sets its place, easiest first. Answers live in `ladder-answers/`. Do not open them before trying |
@@ -40,11 +41,11 @@ tags: grid, mass gap
 ---
 ```
 
-- `status` is needed on ideas, experiments, questions and the ladder, and optional elsewhere. The list is below.
+- `status` is needed on ideas, proofs, experiments, questions and the ladder, and optional elsewhere. The list is below.
 - `link` (an https address) and `image` with `alt` are optional.
-- `skeptic` (optional) is the skeptic's one-line verdict on an idea, such as "wounded: step 2 needs a finite box". Every new idea should get one: [ideas/README.md](ideas/README.md) says how.
+- `skeptic` (optional) is the skeptic's one-line verdict on an idea or a proof, such as "wounded: step 2 needs a finite box". Every new one should get it: [ideas/README.md](ideas/README.md) says how.
 - `step` (ladder only) is a whole number. Leave gaps (10, 20, 30) so rungs can be added between.
-- `plain` (ideas and experiments) is the version for someone who does no math: two or three short sentences, no symbols, no jargon. It shows in a box at the top. Never make it sound surer than the page.
+- `plain` (ideas, proofs and experiments) is the version for someone who does no math: two or three short sentences, no symbols, no jargon. It shows in a box at the top. Never make it sound surer than the page.
 - `date` is when the content was last checked. Change it when you recheck.
 - Values are plain text on one line. Quotes and lists have no special meaning. Separate tags with commas.
 
@@ -58,7 +59,7 @@ In the text:
 What readers see:
 
 - Most visitors do no math. Put the picture in words first and the hard parts last.
-- Some headings fold shut until clicked: The exact problem, Skeptic, Our answer, Impostor test, Run it again (the list is `folds` in `site/shelves.json`), and any heading that starts with `More:`. Put formulas and long arguments there. Never hide a caveat there that changes the main point.
+- Some headings fold shut until clicked: The exact problem, The proof, Skeptic, Our answer, Impostor test, Run it again (the list is `folds` in `site/shelves.json`), and any heading that starts with `More:`. Put formulas and long arguments there. Never hide a caveat there that changes the main point.
 - Words in `content/notes/words-we-use.md` become tappable the first time a page uses them. Meet a new hard word? Add a line there: `- **Word, other name.** What it means.`
 
 ## Be honest about how sure we are
@@ -96,3 +97,17 @@ The code that turns `content/` into the website lives in `site/`.
 - New shelf: add one line to `site/shelves.json` and make the folder.
 - Colors and fonts: `site/src/theme.css`. Layout: `site/src/style.css`. Behavior: `site/src/app.js`. Page frame: `site/src/page.html`.
 - Everything is built into one HTML file, so it opens anywhere, even with no server. If it ever passes about 10 MB, split pages into their own files.
+
+## Update the Workflow tab
+
+The Workflow tab replays which agents worked, on what, and when. Its data is `content/workflow.json`. It does not update itself: an agent with access to the project's threads looks, then records what it saw. `npm run workflow` prints every command.
+
+1. List the project's threads. For each new one, `start` it with its title, start time, model and one line on what it does.
+2. Read each session's `result` events. Each one is a finished stretch of work: `created_at` is when it ended and `duration_ms` is how long it ran. Record it with `turn`. Skip any under one second, which are bookkeeping. If the agent is still going, `open` a stretch.
+3. Read each thread's sent messages and record those between agents with `note`, in a few of your own words.
+4. Set each `state`, link what came of it with `made`, and finish with `looked`. Then `npm run check` and open a pull request.
+
+- Read quietly. Do not message the agents you are recording.
+- Never fill a gap with a guess. A stretch includes time spent waiting for a download or a long calculation, and the tab says so.
+- The page is public. Use thread titles and your own summaries. No names, quotes from people, thread ids or session links.
+- The code is `site/src/workflow.js` and `site/src/workflow.css`, and the recorder is `site/workflow.mjs`.

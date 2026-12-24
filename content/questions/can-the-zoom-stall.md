@@ -21,6 +21,7 @@ If yes, and if the errors stay under control, a fine grid reaches the coarse sid
 - **Many massless quarks also stall**, but only in the middle, after a good start. So looking only at fine grids is not enough. This is standard physics, not a theorem. See [[what-yang-mills-has-that-light-lacks]].
 - **In a simplified recipe**, SU(2) loses about 1 unit at every doubling and light loses almost nothing: [[blurring-falls-for-the-impostor]].
 - In the real theory on fine grids, the textbook formula gives a loss of about 0.26 for SU(2), in the same units.
+- **Measured in growing boxes instead of by blurring**, SU(2) loses about 0.28 to 0.32 per doubling, down to a stiffness of about 0.8. That is computer evidence from 1994, for a different definition of stiffness. See [[links-between-the-routes]].
 
 ## What makes it hard
 

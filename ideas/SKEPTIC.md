@@ -6,6 +6,8 @@ You get the idea's page and this brief. If someone also gave you their reasoning
 
 ## Try these, in this order
 
+If the page is a written proof, first read it line by line and name the first step that does not follow. Then:
+
 1. **The impostor test.** Would the same argument "prove" something known to be false? Use the checklist below.
 2. **The hidden assumption.** Which step quietly assumes the answer, or "should" work without a proof?
 3. **The limit.** Does the claim survive as grid squares shrink to nothing and space grows without end? In which units? A number that is positive on every grid can still fade to zero.

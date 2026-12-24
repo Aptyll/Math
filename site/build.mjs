@@ -19,7 +19,7 @@ function parse(file, shelf) {
   const fail = m => errors.push(`${file}: ${m}`);
   const id = path.basename(file, '.md');
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) fail('file name must be lowercase words joined by hyphens');
-  if (/^(shelf|comment)-|^(home|main|everything|settings|sidebar|customize|upgrade|downloads)$/.test(id)) fail('this file name is reserved, pick another');
+  if (/^(shelf|comment)-|^(home|main|everything|settings|workflow|sidebar|customize|upgrade|downloads)$/.test(id)) fail('this file name is reserved, pick another');
   const m = read(file).replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) { fail('must start with a front matter block between --- lines'); return null; }
   const e = { id, shelf: shelf.id, file, body: m[2].trim() };
@@ -199,6 +199,32 @@ const status = JSON.parse(read('content/status.json'));
 for (const id of status.tour) if (!byId.has(id)) errors.push(`content/status.json: tour stop "${id}" does not match any entry`);
 for (const s of status.parts) if (!byId.has(s.entry)) errors.push(`content/status.json: "${s.entry}" does not match any entry`);
 
+// The Workflow tab: checks content/workflow.json, the record of which agents worked when.
+const flow = JSON.parse(read('content/workflow.json'));
+{
+  const bad = m => errors.push(`content/workflow.json: ${m}`);
+  const time = s => typeof s === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s) ? Date.parse(s) : NaN;
+  const looked = time(flow.looked), ids = new Set();
+  if (isNaN(looked)) bad('"looked" must be a UTC time like 2026-12-24T00:10:00Z');
+  for (const t of flow.threads) {
+    if (ids.has(t.id)) bad(`"${t.id}" appears twice`);
+    ids.add(t.id);
+    for (const k of ['id', 'title', 'model', 'did']) if (!t[k]) bad(`"${t.id}" has no "${k}"`);
+    if (!['working', 'waiting', 'done'].includes(t.state)) bad(`"${t.id}" needs a state: working, waiting or done`);
+    if (!t.turns?.length) { bad(`"${t.id}" has no turns`); continue; }
+    let before = time(t.start);
+    if (isNaN(before)) bad(`"${t.id}" has a bad start time`);
+    t.turns.forEach(([a, b], i) => {
+      const end = b === null ? looked : time(b);
+      if (b === null && (i < t.turns.length - 1 || t.state !== 'working')) bad(`"${t.id}": only the last turn of a working agent can be unfinished`);
+      if (!(time(a) >= before && end >= time(a) && looked >= end)) bad(`"${t.id}": turn ${i + 1} is out of order or after "looked"`);
+      before = end;
+    });
+    for (const m of t.made || []) if (m.page ? !byId.has(m.page) : !(m.label && /^https:\/\//.test(m.link))) bad(`"${t.id}": each "made" needs a page on this site, or a label and an https link`);
+  }
+  for (const [at, from, to, what] of flow.messages) if (!(time(at) <= looked) || !ids.has(from) || !ids.has(to) || !what) bad(`message at ${at} needs a time before "looked", two known agents and a few words`);
+}
+
 current = dictionary;
 const meanings = words.map(w => ({ word: w.names[0], html: md.renderInline(w.text) }));
 
@@ -207,20 +233,20 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`${entries.length} entries are fine.`);
-for (const e of entries) if (['ideas', 'experiments'].includes(e.shelf) && !e.plain) console.log(`  Tip: ${e.file} has no "plain" line, the two-sentence version for people who do not do math.`);
+for (const e of entries) if (shelves.find(s => s.id === e.shelf).plain && !e.plain) console.log(`  Tip: ${e.file} has no "plain" line, the two-sentence version for people who do not do math.`);
 if (process.argv.includes('--check')) process.exit(0);
 
 const data = {
-  shelves, statuses, verdicts, status, words: meanings,
+  shelves, statuses, verdicts, status, flow, words: meanings,
   entries: entries
     .map(({ body, back, ...e }) => ({ ...e, back: [...back], text: body.toLowerCase() }))
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)),
 };
 const parts = {
-  STYLE: read('site/src/theme.css') + read('site/src/style.css'),
-  SCRIPT: read('site/src/app.js'),
+  STYLE: ['theme', 'style', 'workflow'].map(f => read(`site/src/${f}.css`)).join(''),
+  SCRIPT: read('site/src/workflow.js') + read('site/src/app.js'),
   DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
-  NAV: `<a href="#${status.tour[0]}">Start here</a>${shelves.filter(s => s.menu).map(s => `<a href="#shelf-${s.id}">${esc(s.menu)}</a>`).join('')}<a href="#everything">Search and browse</a>`,
+  NAV: `<a href="#${status.tour[0]}">Start here</a>${shelves.filter(s => s.menu).map(s => `<a href="#shelf-${s.id}">${esc(s.menu)}</a>`).join('')}<a href="#workflow">Workflow</a><a href="#everything">Search and browse</a>`,
 };
 fs.rmSync(at('dist'), { recursive: true, force: true });
 fs.mkdirSync(at('dist'));
