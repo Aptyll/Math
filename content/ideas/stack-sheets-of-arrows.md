@@ -14,7 +14,7 @@ Take glue in a flatter world: two directions of space and one of time. Cut time 
 
 So glue in three dimensions is a stack of sheets of arrows, each one living in an outside field made by the layers next to it. [[a-bridge-from-glue-to-sheets-of-arrows|Durhuus and Fröhlich]] made this exact in 1980. They showed that if every such sheet forgets at one fixed rate, whatever the outside field, then the charges of the glue are locked together in the flatter world.
 
-In autumn 2026 came [[the-two-twist-proof-for-arrows-on-a-sheet|a proof]] that arrows with three or more components on a flat sheet forget at every stiffness. Four components is the case of SU(2).
+In autumn 2026 came [[arrows-that-always-forget|a proof]] that arrows with three or more components on a flat sheet forget at every stiffness. Four components is the case of SU(2).
 
 **The one claim it stands on:** the new theorem can be fed into the old bridge.
 

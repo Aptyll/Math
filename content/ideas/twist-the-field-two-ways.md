@@ -10,7 +10,7 @@ tags: grid, mass gap, arrows, twist
 
 ## The idea
 
-Arrows on a flat sheet are the closest solved cousin of Yang-Mills: [[arrows-on-a-sheet]]. In both, the force is weak up close and should grow as you zoom out. For arrows with three or more components this was turned into a proof in autumn 2026: [[the-two-twist-proof-for-arrows-on-a-sheet]]. Its engine has three parts.
+Arrows on a flat sheet are the closest solved cousin of Yang-Mills: [[arrows-on-a-sheet]]. In both, the force is weak up close and should grow as you zoom out. For arrows with three or more components this was turned into a proof in autumn 2026: [[arrows-that-always-forget]]. We read the first eleven pages of the paper for three or more components. Its engine has three parts.
 
 1. **Twist across a ring.** Turn all the arrows inside a ring by some angle, and spread the turn smoothly over the ring. Ask how much the total weight changes. Away from the ring nothing changes, because turning every arrow the same way is a symmetry.
 2. **Use two turns that do not commute.** With one kind of turn, the cost of a twist across a ring stays about the same however big the ring is. That is not enough. With two turns about different axes there is an exact formula at fourth order whose main term is a square, so it has a sign. It gives a cost of at most a constant over $\log N$ for a ring of size $N$, which shrinks as the ring grows.
@@ -22,7 +22,7 @@ The plan was to do the same for the gauge field in four dimensions, which is the
 
 ## The hard step
 
-Finding that family. We met three obstacles and found no way around them.
+Finding that family. We met three obstacles and found no way around them. Another part of this project hit the same wall on its own, and wrote the fuller account, with a calculation for the first obstacle: [[why-the-arrow-trick-stops-at-glue]].
 
 1. **The outside twists of glue all commute.** For arrows, any rotation can be used on one side of a wall. For glue, the changes that cost nothing away from a surface are multiplications by the center of the group. For SU(2) the center is just the two numbers $+1$ and $-1$. They are finitely many, so there is no angle to vary. They commute, so the fourth-order formula has nothing to work with. One of the groups the prize covers, G2, has no center at all.
 2. **Inside twists drag the field along.** One can still turn each link a little, link by link. But a turn at one end of a link reaches the other end only through the link itself. So the change in each square depends on the field, and the exact formula with its clean square is lost. We checked this to first order only.
@@ -55,4 +55,4 @@ There is no argument here to test, only a plan that stopped. Two remarks.
 
 ## Next step
 
-None planned. The same collection of AI-written papers holds a study of four-component arrows that follows the model while zooming out, and claims sharp bounds on its gap. We did not read it closely. For the unsolved middle of our problem, that looks like the more useful thing to learn from.
+None planned. The same collection of AI-written papers holds a study of four-component arrows that follows the model while zooming out, and claims sharp bounds on its gap. We did not read it closely. For the unsolved middle of our problem, that looks like the more useful thing to learn from. [[a-gap-on-a-stretched-grid]] already uses it.
