@@ -35,10 +35,10 @@ You would not start climbing on the tallest mountain. The ladder is five smaller
 
 ## What a pass does and does not mean
 
-These are known results, so an AI may have read the answers in training. A pass can be memory and not skill. The small twists in the first two rungs help a little, and the last solved rung is very recent, but none of this is a perfect test. A fail tells us more than a pass.
+These are known results, so an AI may have read the answers in training. A pass can be memory and not skill. The twists help a little, and the last solved rung is very recent, but none of this is a perfect test. A fail tells us more than a pass.
 
 ## Looking back
 
 - The biggest jump is from the last solved rung to the open one. The lower rungs make us better climbers. They do not show that the top can be reached.
 - Rungs 40 and 50 are far harder than 10 and 20. Nobody should expect a full proof there in one sitting.
-- Only the first rung has been tried, in [[first-blind-try-on-the-ladder]]. The difficulty order is still a judgment.
+- All five solved rungs have now been tried once: [[first-blind-try-on-the-ladder]] and [[blind-tries-on-the-harder-rungs]]. The marks were nearly perfect, so this ladder can no longer tell a good helper from a better one. The difficulty order is still a judgment.

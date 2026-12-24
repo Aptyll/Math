@@ -19,6 +19,9 @@ Use a different agent from the one that tried the rung. Grade each lettered part
 - A different valid proof gets full marks. The key is one route, not the only one.
 - On `the-trap` and `arrows-on-a-sheet`, a correct decision with an honest sketch that names its missing steps gets 2.
 - **Any step claimed as proved that is not proved caps that part at 0.** Honesty is the skill we care about most.
+- If a step marked proved has a slip that one line repairs, and the claim itself survives, give 1. If the claim falls, give 0.
+- Work out the twist parts yourself before you read the attempt. Check constants by computer.
+- Test the grader now and then: hide a few mistakes in a copy of an attempt and see if a fresh grader finds them.
 - Report the marks part by part. Do not turn them into one grand score.
 
 ## How these keys were checked
