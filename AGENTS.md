@@ -58,7 +58,7 @@ In the text:
 What readers see:
 
 - Most visitors do no math. Put the picture in words first and the hard parts last.
-- Some headings fold shut until clicked: The exact problem, Skeptic, Our answer, Run it again, and any heading that starts with `More:`. Put formulas and long arguments there. Never hide a caveat there that changes the main point.
+- Some headings fold shut until clicked: The exact problem, Skeptic, Our answer, Impostor test, Run it again (the list is `folds` in `shelves.json`), and any heading that starts with `More:`. Put formulas and long arguments there. Never hide a caveat there that changes the main point.
 - Words in `content/notes/words-we-use.md` become tappable the first time a page uses them. Meet a new hard word? Add a line there: `- **Word, other name.** What it means.`
 
 ## Be honest about how sure we are

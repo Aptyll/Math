@@ -3,6 +3,7 @@ title: Blurring falls for the impostor
 summary: The simplest way to zoom out gives light a mass gap it does not have. But it gets there at a wildly different speed.
 date: 2026-12-24
 by: Claude
+plain: We tried the zoom-out idea on two worlds: the glue, and light, which is known to have no smallest wiggle. The simplest recipe said both have one, so it was fooled about light. But the two got there at very different speeds, and that difference may be a useful clue.
 status: tested
 tags: grid, mass gap, light
 ---
