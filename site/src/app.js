@@ -86,7 +86,7 @@ function home() {
     <p class="meta">Last checked ${day(status.checked)}</p></section>
 
   <section class="band"><h2>What we are trying</h2>
-    <p class="intro">These are ideas, not answers. A separate AI plays the skeptic and tries to break each one.</p>${list(ideas.slice(0, 4))}
+    <p class="intro">These are ideas, not answers. A second AI of the same kind plays the skeptic and tries to break each one. It can share the first one's blind spots.</p>${list(ideas.slice(0, 4))}
     <p><a class="go" href="#shelf-ideas">See all our ideas</a></p></section>
 
   ${tests.length ? `<section class="band"><h2>What we have tested</h2>${list(tests)}<p><a class="go" href="#shelf-experiments">See all our tests</a></p></section>` : ''}

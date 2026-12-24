@@ -13,4 +13,4 @@ Full title: *Massless phases and symmetry restoration in abelian gauge theories 
 
 It shows that for large $\beta$ in four dimensions, static charges are not confined, and that the correlations of the field between two squares do not fade fast enough to be summed. Exponential fading could be summed, so there is no gap.
 
-**Good to know:** the full proof uses the Villain grid rule. The authors say it extends to Wilson's rule, but leave out the long details. We read it through a page-reading tool and did not check the proof.
+**Good to know:** the full proof uses the Villain grid rule. The authors say it extends to Wilson's rule, but leave out the long details, and a footnote warns that one step does not obviously carry over. We read it through a page-reading tool and did not check the proof.
