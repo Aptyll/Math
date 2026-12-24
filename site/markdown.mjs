@@ -5,8 +5,8 @@ import katex from 'katex';
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 // byId: every page by name. folds: headings that fold, with a note for each. words: the dictionary.
-// hasPicture(src) and mistake(message) are supplied by pages.mjs.
-export function makeRenderer({ byId, folds, words, hasPicture, mistake }) {
+// hasPicture(src), leadsNowhere(href) and mistake(message) are supplied by pages.mjs.
+export function makeRenderer({ byId, folds, words, hasPicture, leadsNowhere, mistake }) {
   const md = new MarkdownIt({ html: false, linkify: true, typographer: false });
   let current; // the page being rendered
   const fail = m => mistake(`${current.file}: ${m}`);
@@ -46,13 +46,21 @@ export function makeRenderer({ byId, folds, words, hasPicture, mistake }) {
       const target = byId.get(m[1]);
       if (!target) fail(`[[${m[1]}]] does not match any page`);
       else target.back.add(current.id);
-      state.push('link_open', 'a', 1).attrs = [['href', `#${m[1]}`]];
+      const link = state.push('link_open', 'a', 1);
+      link.attrs = [['href', `#${m[1]}`]];
+      link.meta = 'page';
       state.push('text', '', 0).content = m[2] || target?.title || m[1];
       state.push('link_close', 'a', -1);
     }
     state.pos += m[0].length;
     return true;
   });
+  // Links written any other way.
+  md.renderer.rules.link_open = (tokens, i, options, env, self) => {
+    const href = tokens[i].attrGet('href');
+    if (tokens[i].meta !== 'page' && leadsNowhere(href)) fail(`the link to ${href} leads nowhere. Use [[page-name]] or a full https address`);
+    return self.renderToken(tokens, i, options);
+  };
 
   const needPicture = src => {
     if (!hasPicture(src)) fail(`no picture at content/${src}; put it in content/images/ and write images/<name>`);

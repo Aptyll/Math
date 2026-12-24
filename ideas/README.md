@@ -17,7 +17,7 @@ How an idea gets written down, attacked and kept. The ideas themselves are pages
 
 Send a new skeptic when the claim changes or the status goes up.
 
-**A written proof goes through the same loop.** It lives in `content/proofs/`. Start one with `npm run new -- proofs "The claim in plain words"`. State the claim with every assumption, and under **What was checked** say by whom, how, and what nobody has checked.
+**A written proof goes through the same loop.** It lives at `content/proofs/<name>.md`. Start one with `npm run new -- proofs "The claim in plain words"`. State the claim with every assumption, and under **What was checked** say by whom, how, and what nobody has checked.
 
 ## Two separate questions
 
