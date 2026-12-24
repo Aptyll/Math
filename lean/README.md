@@ -13,7 +13,7 @@ lean/check.sh lean/examples/good_proof
 lean/test.sh                         # checks the checker
 ```
 
-To check your own proof, make a folder in `lean/proofs/` with three files:
+To check your own proof, make a folder `lean/proofs/<name>/` with three files:
 
 | File | What goes in it | Who writes it |
 |---|---|---|
@@ -22,8 +22,8 @@ To check your own proof, make a folder in `lean/proofs/` with three files:
 | `theorems.txt` | Names of the theorems to judge, one per line | Whoever sets the problem |
 
 The solver must not edit `Challenge.lean` or `theorems.txt`. Copy
-`examples/good_proof` to start. If the proof has a page in `content/proofs/`,
-give the folder the same name.
+`examples/good_proof` to start. Give the folder the same name as the page that
+says in plain words what it proves, `content/proofs/<name>.md`.
 
 The exit code is 0 for accepted, 1 for rejected, and 2 if the check could not run.
 

@@ -13,17 +13,20 @@ export const { shelves, statuses, verdicts, folds } = JSON.parse(read('site/shel
 export const errors = [];
 export function stopIfWrong() {
   if (!errors.length) return;
-  console.error(`${errors.length} problem(s):\n` + errors.map(e => `  ${e}`).join('\n'));
+  const all = [...new Set(errors)];
+  console.error(`${all.length} problem(s):\n` + all.map(e => `  ${e}`).join('\n'));
   process.exit(1);
 }
 
+// Addresses on the site that are not pages from content/. Every shelf has one too, #shelf-<id>.
+const places = ['home', 'main', 'everything', 'workflow'];
 const KEYS = ['title', 'summary', 'date', 'by', 'status', 'tags', 'link', 'image', 'alt', 'skeptic', 'step', 'plain'];
 // A page starts with plain `key: value` lines between two `---` lines. The rest is Markdown.
 function parse(file, shelf) {
   const fail = m => errors.push(`${file}: ${m}`);
   const id = path.basename(file, '.md');
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) fail('file name must be lowercase words joined by hyphens');
-  if (/^shelf-|^(home|main|everything|workflow)$/.test(id)) fail('the site uses this name for something else, pick another');
+  if (/^shelf-/.test(id) || places.includes(id)) fail('the site uses this name for something else, pick another');
   const m = read(file).replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) { fail('must start with a front matter block between --- lines'); return null; }
   const e = { id, shelf: shelf.id, file, body: m[2].trim() };
@@ -67,8 +70,16 @@ const found = [...(dictionary?.body || '').matchAll(/^- \*\*([^*\n]+?)\.\*\* (.+
   page: m[2].match(/\[\[([^\]|]+)/)?.[1], // the page about this word, where it needs no explaining
 }));
 
+// A link may lead to the web, to a page or shelf, or to a file in this repo on GitHub.
+function leadsNowhere(href) {
+  const file = href.match(/^https:\/\/github\.com\/aptyll\/math\/(?:blob|tree)\/main\/([^#?]+)/i)?.[1], id = href.slice(1);
+  if (file) return !fs.existsSync(at(file));
+  if (href[0] === '#') return !byId.has(id) && !places.includes(id) && !shelves.some(s => id === `shelf-${s.id}`);
+  return !/^https?:\/\//.test(href);
+}
+
 const render = makeRenderer({
-  byId, folds, words: found,
+  byId, folds, words: found, leadsNowhere,
   hasPicture: src => src.startsWith('images/') && fs.existsSync(at('content', src)),
   mistake: m => errors.push(m),
 });
