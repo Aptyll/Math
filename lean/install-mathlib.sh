@@ -3,7 +3,7 @@
 # Needs lean/install.sh first, and network access to cache.mathlib.org.
 set -euo pipefail
 export PATH=/opt/lean/current/bin:$PATH
-TAG=v4.37.1
+TAG=$(sed 's/.*://' "$(dirname "$0")/lean-toolchain") # Mathlib's versions have the same names as Lean's
 DIR=/opt/lean/mathlib
 COMMIT=58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 

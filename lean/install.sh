@@ -2,7 +2,7 @@
 # Installs the pinned Lean release and the sandbox tool. Safe to run twice.
 # Linux x86_64, Debian/Ubuntu, run as root (the usual cloud agent setup).
 set -euo pipefail
-VERSION=4.37.1
+VERSION=$(sed 's/.*:v//' "$(dirname "$0")/lean-toolchain") # change it there, then the line below
 # Recorded from our first download on 2026-12-23. It catches later changes to
 # the file, but it is not an independent signature from the Lean team.
 SHA256=dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
