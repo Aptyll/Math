@@ -1,0 +1,17 @@
+Part 1. Lowest merged curvature on one square
+strength k          E0   lowest curvature   minus 2     at t
+       0.1    0.099167           2.000000   1.2e-08    1.587
+       0.5    0.479256           2.000007   7.0e-06    1.654
+         1    0.918058           2.000104   1.0e-04    1.733
+         2    1.686720           2.001284   1.3e-03    1.873
+         5    3.404460           2.016948   1.7e-02    2.146
+        10    5.377234           2.058294   5.8e-02    2.359
+        30   10.296543           2.182953   1.8e-01    2.626
+       100   19.895497           2.377398   3.8e-01    2.821
+       300   35.426900           2.588249   5.9e-01    2.936
+      1000   65.767945           2.843270   8.4e-01    3.016
+
+Part 2. The formula behind the proof, at strength 5
+largest difference between the two sides: 2.3e-08
+the left side never increases: True
+its smallest value 0.015478 is at the far wall, where it equals u0'(pi)^2 = 0.015478

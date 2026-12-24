@@ -1,0 +1,17 @@
+Part 1. Shared corner: warped-product formulas against curvature.py, at 8 points
+strength  1: largest difference 9.1e-13   lowest curvature next to the far point 2.0478 and 2.0478
+strength 10: largest difference 9.1e-13   lowest curvature next to the far point -3.7461 and -3.7461
+strength 30: largest difference 2.9e-13   lowest curvature next to the far point -27.1155 and -27.1155
+
+Part 2. Both layouts at strength 10: the Gamma_2 formula against curvature.py, at 5 points
+shared corner at (t1, t2, c) = (2.937, 1.648, 0.95): lowest curvature -2.9627 and -2.9627
+shared corner at (t1, t2, c) = (2.937, 1.648, 0.5): lowest curvature -3.0926 and -3.0926
+shared corner at (t1, t2, c) = (1.2, 2.0, -0.3): lowest curvature 2.5543 and 2.5543
+shared corner at (t1, t2, c) = (3.0, 1.5, 0.0): lowest curvature -3.4285 and -3.4285
+shared corner at (t1, t2, c) = (0.6, 0.9, 0.7): lowest curvature 6.0412 and 6.0412
+shared edge at (t1, t2, c) = (2.937, 1.648, 0.95): lowest curvature -5.2564 and -5.2564
+shared edge at (t1, t2, c) = (2.937, 1.648, 0.5): lowest curvature -4.5265 and -4.5265
+shared edge at (t1, t2, c) = (1.2, 2.0, -0.3): lowest curvature 2.3275 and 2.3275
+shared edge at (t1, t2, c) = (3.0, 1.5, 0.0): lowest curvature -4.0185 and -4.0185
+shared edge at (t1, t2, c) = (0.6, 0.9, 0.7): lowest curvature 5.2499 and 5.2499
+largest difference over all points and all three directions: under 2e-06
