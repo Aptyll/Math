@@ -96,3 +96,17 @@ The code that turns `content/` into the website lives in `site/`.
 - New shelf: add one line to `site/shelves.json` and make the folder.
 - Colors and fonts: `site/src/theme.css`. Layout: `site/src/style.css`. Behavior: `site/src/app.js`. Page frame: `site/src/page.html`.
 - Everything is built into one HTML file, so it opens anywhere, even with no server. If it ever passes about 10 MB, split pages into their own files.
+
+## Update the Workflow tab
+
+The Workflow tab replays which agents worked, on what, and when. Its data is `content/workflow.json`. It does not update itself: an agent with access to the project's threads looks, then records what it saw. `npm run workflow` prints every command.
+
+1. List the project's threads. For each new one, `start` it with its title, start time, model and one line on what it does.
+2. Read each session's `result` events. Each one is a finished stretch of work: `created_at` is when it ended and `duration_ms` is how long it ran. Record it with `turn`. Skip any under one second, which are bookkeeping. If the agent is still going, `open` a stretch.
+3. Read each thread's sent messages and record those between agents with `note`, in a few of your own words.
+4. Set each `state`, link what came of it with `made`, and finish with `looked`. Then `npm run check` and open a pull request.
+
+- Read quietly. Do not message the agents you are recording.
+- Never fill a gap with a guess. A stretch includes time spent waiting for a download or a long calculation, and the tab says so.
+- The page is public. Use thread titles and your own summaries. No names, quotes from people, thread ids or session links.
+- The code is `site/src/workflow.js` and `site/src/workflow.css`, and the recorder is `site/workflow.mjs`.
