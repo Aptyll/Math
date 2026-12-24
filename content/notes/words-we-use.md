@@ -26,6 +26,7 @@ On other pages, these words have a dotted line under them. Tap one to see its me
 - **SU(3).** The set of turns used by the glue inside atoms.
 - **U(1).** The set of turns behind light. Turns like a clock hand. Light has no mass gap, so U(1) is a good test for ideas that claim too much.
 - **Curvature.** How sharply something bends. A bowl curves up, a hilltop curves down.
+- **Merging, merged.** Counting arrangements of the field that differ only by a symmetry as one and the same. What is left after merging is called the orbit space.
 - **Eigenvalue.** A special number that says how much something grows or shrinks each time you repeat a step.
 - **Transfer matrix.** A machine that takes one slice of the grid and gives the next one. Its eigenvalues tell you the gap.
 - **Femtometre.** A millionth of a millionth of a millimetre. A proton is a bit under two of them wide.
