@@ -20,5 +20,6 @@ npm run build     # makes dist/index.html, which you can open in a browser
 | `content/ladder` | Practice problems, easiest first |
 | `content/library` | Papers and pages worth trusting |
 | `content/gallery` | Pictures and things we made |
+| `content/workflow.json` | Who worked on what, and when. Shown in the Workflow tab |
 
-Code for experiments lives in `experiments/`. To add something, read [AGENTS.md](AGENTS.md).
+Code for experiments lives in `experiments/`, and the code that builds the website in `site/`. To add something, read [AGENTS.md](AGENTS.md).
