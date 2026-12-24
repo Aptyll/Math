@@ -47,6 +47,13 @@ Two other AI readers compared the questions with the official text. The first ha
 - **The no-grid question asks for more than the prize.** The theory must come from Wilson's grid, for every way of writing the group as matrices, and every phase must be a real theory. Someone could win the prize another way and not match our wording.
 - **It asks for less in one place.** The official text wants short-distance behavior to match the textbook predictions. We ask only for the leading part.
 - The grid question says the gap shrinks as the two-step formula predicts. Physicists expect this. Nobody has proved it.
+- **The no-grid question should move to the newer version of the existence proof.** We copied the October version. While writing [[fading-on-the-grid-gives-a-gap]] we needed facts that it does not state:
+  - how big the continued measurements can get. The grid is tied to the finished theory through an integral, and Lean counts an integral that does not converge as zero,
+  - that moving a field does not turn it into a different field,
+  - that all phases agree on which field is the mirror image of which,
+  - how far-apart copies of one measurement split up over the phases.
+
+  The [November version](https://github.com/yang-mills-group/OpenAI-YM-20261104) states all four. We found this by reading, and nobody has double-checked it.
 - We did not check that the existing existence proof fits our stricter wording. We also did not check that all our conditions can hold at once, though both readers looked for a clash and found none.
 
 ## The exact problem
