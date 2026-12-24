@@ -10,6 +10,7 @@ On other pages, these words have a dotted line under them. Tap one to see its me
 
 - **Mass gap, gap.** The smallest amount of energy a wiggle can have. If there is a gap, you cannot make a wiggle as gentle as you like. See [[what-a-mass-gap-is]].
 - **Field.** Something that has a value at every place, like temperature on a weather map.
+- **Vacuum.** Empty space: the state with no wiggles and the least energy.
 - **Lattice.** Space drawn as a grid of points joined by links. Each link holds one turn.
 - **Coarse grid.** Space drawn with big squares, like a blurry photo. Proofs are easier here.
 - **Fine grid.** Space drawn with tiny squares, like a sharp photo. Closer to the real world, and harder.
@@ -17,6 +18,8 @@ On other pages, these words have a dotted line under them. Tap one to see its me
 - **Coupling.** How strongly the field pulls on itself. *Strong coupling* goes with coarse grids, where proofs are easier. *Weak coupling* goes with fine grids, which is where the real world is.
 - **Continuum limit.** Shrinking the squares to nothing.
 - **Infinite volume.** Letting the box of space grow forever.
+- **Phase.** One of the versions of empty space that a limit can be a blend of, like ice and water in one glass.
+- **Spectrum.** The list of energies that a world allows. A gap is an empty stretch just above zero.
 - **Glueball.** A particle made only of glue. The lightest one sets the mass gap.
 - **Gauge group.** The set of turns the field can make. The prize covers every "compact simple" group.
 - **SU(2).** The simplest set of turns that the prize covers. Good for practice.
