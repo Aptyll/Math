@@ -12,3 +12,5 @@ tags: official, start here
 It asks for a non-trivial theory on four-dimensional space for any compact simple gauge group, with a mass gap $\Delta > 0$.
 
 **Good to know:** it was written before the 2026 work on existence.
+
+**Our version for a computer:** [[the-exact-question]].
